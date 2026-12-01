@@ -15,7 +15,7 @@
       'flow.2':'Connect','flow.2d':'Which fragments belong together',
       'flow.3':'Weigh','flow.3d':'Against the profile you gave us',
       'flow.4':'Interpret','flow.4d':'Why this company, why now',
-      'map.co':'The company','map.p1':'Likely champion','map.p2':'Likely influencer','map.p3':'Likely budget holder'
+      'map.co':'The company','map.p1':'Champion','map.p2':'Influencer','map.p3':'Budget holder','map.cap':'Likely roles'
     },
     it:{
       'live.top':'ARGUS · lettura in corso','live.count':'aziende lette','live.foot':'Esempio illustrativo · aziende inventate',
@@ -27,7 +27,7 @@
       'flow.2':'Colleghiamo','flow.2d':'Quali frammenti vanno insieme',
       'flow.3':'Pesiamo','flow.3d':'Rispetto al profilo che ci hai dato',
       'flow.4':'Interpretiamo','flow.4d':'Perché questa azienda, perché adesso',
-      'map.co':"L'azienda",'map.p1':'Probabile sostenitore','map.p2':'Probabile influenzatore','map.p3':'Probabile chi firma'
+      'map.co':"L'azienda",'map.p1':'Sostenitore','map.p2':'Influenzatore','map.p3':'Chi firma','map.cap':'Ruoli probabili'
     }
   };
 

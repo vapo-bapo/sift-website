@@ -86,3 +86,23 @@
   .sw-line{width:100%}.sw-bar i{width:var(--v)}.sw-map line{stroke-dashoffset:0}.sw-map .pn{opacity:1}
   .sw-flow .scatter circle,.sw-flow .answer .card{opacity:1;transform:none}.sw-flow .link path{stroke-dashoffset:0}.sw-flow .weigh rect{transform:none}.sw-flow .fx::after{transform:scaleX(1)}
 }
+
+/* ---------- Sezioni più compatte (metodo e prodotti) ---------- */
+.pg-about .method,.pg-products #lynx,.pg-products .page-hero{margin-inline:max(16px,calc((100% - 1200px)/2))!important}
+.pg-about .method{padding-block:clamp(40px,5vw,76px)!important}
+.pg-about .method .tl-step{padding:22px 0!important}
+.pg-about .method .section-lead{margin-bottom:0}
+.pg-products .prow{padding-block:clamp(40px,5vw,76px)!important}
+.pg-products .prow-grid{gap:48px}
+/* Pannelli più bassi */
+.pg-products #argus .prow-row{padding:9px 0}
+.pg-products #argus .sw-bar{margin-top:6px}
+@media(min-width:861px){
+  .pg-products #lynx .prow-panel{display:grid;grid-template-columns:minmax(170px,40%) 1fr;column-gap:24px;align-items:center}
+  .pg-products #lynx .prow-panel>.prow-panel-label{grid-column:1/-1}
+  .pg-products #lynx .prow-panel>.sw-map{grid-column:1;grid-row:2/span 3;margin:0}
+  .pg-products #lynx .prow-panel>.prow-row{grid-column:2;padding:10px 0}
+  .pg-products #lynx .prow-panel>:not(.prow-panel-label):not(.sw-map):not(.prow-row){grid-column:1/-1}
+}
+@media(min-width:861px){.pg-about .method .timeline{display:grid;grid-template-columns:1fr 1fr;column-gap:56px;margin-top:28px}}
+.sw-map .cap{font-size:10.5px;fill:#86D3BA}
