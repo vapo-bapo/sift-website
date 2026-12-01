@@ -338,6 +338,7 @@ p,li,.sub,.lead,.section-lead,.hero-body,.page-hero-desc,.pcard-desc,.prow-body,
 <meta name="twitter:card" content="summary"/>
 <link rel="stylesheet" href="assets/theme.css"/>
 <link rel="stylesheet" href="assets/buttons.css"/>
+<link rel="stylesheet" href="assets/swag.css"/>
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body class="pg-products">
@@ -401,12 +402,12 @@ p,li,.sub,.lead,.section-lead,.hero-body,.page-hero-desc,.pcard-desc,.prow-body,
         <a href="argus.html" class="link-more"><span data-i18n="prod.a.more">Full ARGUS details</span> <span class="arr">→</span></a>
       </div>
     </div>
-    <div class="prow-panel reveal">
+    <div class="prow-panel reveal" data-sw-in>
       <div class="prow-panel-label" data-i18n="prod.a.sample">ARGUS · SAMPLE OUTPUT</div>
-      <div class="prow-row"><div><div class="prow-row-name" data-i18n="prod.a.r1n">VP of Engineering</div><div class="prow-row-tag" data-i18n="prod.a.r1t">Hiring in the engineering team</div></div><div class="prow-score">91</div></div>
-      <div class="prow-row"><div><div class="prow-row-name" data-i18n="prod.a.r2n">Head of Sales Ops</div><div class="prow-row-tag" data-i18n="prod.a.r2t">Funding round closed · expanding abroad</div></div><div class="prow-score">86</div></div>
-      <div class="prow-row"><div><div class="prow-row-name" data-i18n="prod.a.r3n">Sales Director, DACH</div><div class="prow-row-tag" data-i18n="prod.a.r3t">New head of sales appointed recently</div></div><div class="prow-score">79</div></div>
-      <div class="prow-row"><div><div class="prow-row-name" data-i18n="prod.a.r4n">Commercial Director</div><div class="prow-row-tag" data-i18n="prod.a.r4t">Changing its CRM stack</div></div><div class="prow-score">72</div></div>
+      <div class="prow-row"><div><div class="prow-row-name" data-i18n="prod.a.r1n">VP of Engineering</div><div class="prow-row-tag" data-i18n="prod.a.r1t">Hiring in the engineering team</div><span class="sw-bar" aria-hidden="true"><i style="--v:91%"></i></span></div><div class="prow-score">91</div></div>
+      <div class="prow-row"><div><div class="prow-row-name" data-i18n="prod.a.r2n">Head of Sales Ops</div><div class="prow-row-tag" data-i18n="prod.a.r2t">Funding round closed · expanding abroad</div><span class="sw-bar" aria-hidden="true"><i style="--v:86%"></i></span></div><div class="prow-score">86</div></div>
+      <div class="prow-row"><div><div class="prow-row-name" data-i18n="prod.a.r3n">Sales Director, DACH</div><div class="prow-row-tag" data-i18n="prod.a.r3t">New head of sales appointed recently</div><span class="sw-bar" aria-hidden="true"><i style="--v:79%"></i></span></div><div class="prow-score">79</div></div>
+      <div class="prow-row"><div><div class="prow-row-name" data-i18n="prod.a.r4n">Commercial Director</div><div class="prow-row-tag" data-i18n="prod.a.r4t">Changing its CRM stack</div><span class="sw-bar" aria-hidden="true"><i style="--v:72%"></i></span></div><div class="prow-score">72</div></div>
       <div class="ex-note" data-i18n="ex">Example data</div>
     </div>
   </div>
@@ -416,8 +417,14 @@ p,li,.sub,.lead,.section-lead,.hero-body,.page-hero-desc,.pcard-desc,.prow-body,
   <div class="container">
     <div class="blob blob-red" style="width:300px;height:300px;bottom:-40px;right:-60px;"></div>
     <div class="prow-grid">
-      <div class="prow-panel reveal" style="order:1;">
+      <div class="prow-panel reveal" style="order:1;" data-sw-in>
         <div class="prow-panel-label" data-i18n="prod.l.sample">LYNX · ACCOUNT MAP</div>
+        <svg class="sw-map" viewBox="0 0 320 150" aria-hidden="true"><line x1="160" y1="78" x2="30" y2="36"/><line x1="160" y1="78" x2="290" y2="36"/><line x1="160" y1="78" x2="160" y2="128"/>
+          <g class="pn"><circle cx="30" cy="36" r="6" fill="#5CF2B4"/><text x="22" y="16" data-sw="map.p1">Likely champion</text></g>
+          <g class="pn"><circle cx="290" cy="36" r="6" fill="#86D3BA"/><text x="298" y="16" text-anchor="end" data-sw="map.p2">Likely influencer</text></g>
+          <g class="pn"><circle cx="160" cy="128" r="6" fill="#86D3BA"/><text x="174" y="132" data-sw="map.p3">Likely budget holder</text></g>
+          <g class="co"><rect x="110" y="64" width="100" height="28" rx="14" fill="#5CF2B4"/><text x="160" y="82" text-anchor="middle" data-sw="map.co">The company</text></g>
+        </svg>
         <div class="prow-row"><div><div class="prow-row-name" data-i18n="prod.l.r1n">CRO, likely champion</div><div class="prow-row-tag" data-i18n="prod.l.r1t">Open to new tooling per recent commentary</div></div></div>
         <div class="prow-row"><div><div class="prow-row-name" data-i18n="prod.l.r2n">VP Revenue Ops, likely influencer</div><div class="prow-row-tag" data-i18n="prod.l.r2t">Probably owns tooling budget and CRM choices</div></div></div>
         <div class="prow-row"><div><div class="prow-row-name" data-i18n="prod.l.r3n">CFO, likely budget holder</div><div class="prow-row-tag" data-i18n="prod.l.r3t">Likely to approve spend above a set threshold</div></div></div>
@@ -692,6 +699,7 @@ applyLang(savedLang);
 </script>
 <script src="assets/wrap.js" defer></script>
 <script src="assets/motion.js" defer></script>
+<script src="assets/swag.js" defer></script>
 <script src="/assets/cookie-notice.js" defer></script>
 </body>
 </html>
