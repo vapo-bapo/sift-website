@@ -15,7 +15,10 @@
       'flow.2':'Connect','flow.2d':'Which fragments belong together',
       'flow.3':'Weigh','flow.3d':'Against the profile you gave us',
       'flow.4':'Interpret','flow.4d':'Why this company, why now',
-      'map.co':'The company','map.p1':'Champion','map.p2':'Influencer','map.p3':'Budget holder','map.cap':'Likely roles'
+      'map.co':'The company',
+      'dos.k':'Dossier · illustrative sample','dos.t':'Example company, enterprise software','dos.m':'Overview · Stakeholders · Signals','dos.open':'Open the dossier',
+      'ask.label':'Who are you looking for?','ask.ph':'e.g. manufacturers in Veneto that export','ask.go':'Read','ask.now':'reading',
+      'calc.h':'Run the numbers for your team','calc.p':'People looking for clients','calc.o':'Hours a week, each','calc.c':'Cost per hour (€)','calc.hy':'hours a year','calc.ey':'a year','calc.note':'Rough estimate over 42.5 working weeks (1,700 hours a year).','map.p1':'Champion','map.p2':'Influencer','map.p3':'Budget holder','map.cap':'Likely roles'
     },
     it:{
       'live.top':'ARGUS · lettura in corso','live.count':'aziende lette','live.foot':'Esempio illustrativo · aziende inventate',
@@ -27,7 +30,10 @@
       'flow.2':'Colleghiamo','flow.2d':'Quali frammenti vanno insieme',
       'flow.3':'Pesiamo','flow.3d':'Rispetto al profilo che ci hai dato',
       'flow.4':'Interpretiamo','flow.4d':'Perché questa azienda, perché adesso',
-      'map.co':"L'azienda",'map.p1':'Sostenitore','map.p2':'Influenzatore','map.p3':'Chi firma','map.cap':'Ruoli probabili'
+      'map.co':"L'azienda",
+      'dos.k':"Dossier · esempio dimostrativo",'dos.t':'Azienda di esempio, software per le imprese','dos.m':'Panoramica · Stakeholder · Segnali','dos.open':'Apri il dossier',
+      'ask.label':'Chi stai cercando?','ask.ph':'es. manifatturiere venete che esportano','ask.go':'Leggi','ask.now':'leggo',
+      'calc.h':'Fai il conto per il tuo team','calc.p':'Persone che cercano clienti','calc.o':'Ore a settimana, a testa','calc.c':'Costo orario (€)','calc.hy':"ore l'anno",'calc.ey':"l'anno",'calc.note':"Conto indicativo su 42,5 settimane lavorate (1.700 ore l'anno).",'map.p1':'Sostenitore','map.p2':'Influenzatore','map.p3':'Chi firma','map.cap':'Ruoli probabili'
     }
   };
 
@@ -54,6 +60,8 @@
   function paint(){
     var t=T[lang()];
     document.querySelectorAll('[data-sw]').forEach(function(e){var k=e.getAttribute('data-sw');if(t[k]!=null)e.textContent=t[k];});
+    document.querySelectorAll('[data-sw-ph]').forEach(function(e){var k=e.getAttribute('data-sw-ph');if(t[k]!=null)e.setAttribute('placeholder',t[k]);});
+    setTimeout(tips,0);if(window.__swCalc)window.__swCalc();
     if(live&&started)live.restart();
   }
 
@@ -61,7 +69,7 @@
   var live=null, started=false, box=document.getElementById('live');
   if(box){
     var list=box.querySelector('.lv-list'), det=box.querySelector('.lv-detail'), cnt=box.querySelector('.lv-count b');
-    var timers=[], idx=0, read=137;
+    var timers=[], idx=0, read=137, fixed=false, query='', qEl=box.querySelector('.lv-q');
     function later(fn,ms){timers.push(setTimeout(fn,ms));}
     function clear(){timers.forEach(clearTimeout);timers=[];}
     function render(sc){
@@ -80,7 +88,12 @@
       rows[sc.hit].querySelector('.lv-score').textContent=sc.score;det.classList.add('show');
     }
     function run(){
-      var sc=S[lang()][idx%3];render(sc);det.classList.remove('show');box.classList.add('scan');
+      var sc=S[lang()][idx%3];
+      if(fixed&&query){var toks=query.toLowerCase().split(/[^a-zàèéìòù0-9]+/).filter(function(w){return w.length>3;}).map(function(w){return w.slice(0,5);});
+        var k=-1,best=0;sc.rows.forEach(function(r,i){var parts=r[1].toLowerCase().split('·'),city=parts[0]||'',sector=parts[1]||'',name=r[0].toLowerCase(),sc2=0;
+          toks.forEach(function(w){if(sector.indexOf(w)>-1)sc2+=3;if(name.indexOf(w)>-1)sc2+=1;if(city.indexOf(w)>-1)sc2+=1;});if(sc2>best){best=sc2;k=i;}});
+        if(k>-1&&k!==sc.hit){var rows2=sc.rows.slice();var tmp=rows2[k];rows2[k]=rows2[sc.hit];rows2[sc.hit]=tmp;sc=Object.assign({},sc,{rows:rows2});}}
+      render(sc);det.classList.remove('show');box.classList.remove('found');box.classList.add('scan');
       var rows=list.children, step=reduce?0:520;
       if(reduce){finalState(sc);return;}
       for(var i=0;i<rows.length;i++)(function(i){
@@ -89,13 +102,26 @@
           read+=1+Math.floor(Math.random()*3);if(cnt)cnt.textContent=read;
         },300+i*step);
         later(function(){rows[i].classList.remove('on');rows[i].classList.add(i===sc.hit?'hit':'done');
-          if(i===sc.hit){var sEl=rows[i].querySelector('.lv-score'),n=0;var iv=setInterval(function(){n+=7;if(n>=sc.score){n=sc.score;clearInterval(iv);}sEl.textContent=n;},30);timers.push(iv);}
+          if(i===sc.hit){box.classList.add('found');var sEl=rows[i].querySelector('.lv-score'),n=0;var iv=setInterval(function(){n+=7;if(n>=sc.score){n=sc.score;clearInterval(iv);}sEl.textContent=n;},30);timers.push(iv);}
         },300+i*step+step-40);
       })(i);
       later(function(){box.classList.remove('scan');det.classList.add('show');},300+rows.length*step+200);
-      later(function(){idx++;run();},300+rows.length*step+6200);
+      later(function(){if(!fixed)idx++;run();},300+rows.length*step+(fixed?9000:6200));
     }
     live={restart:function(){clear();run();}};
+    var KW={0:['manifatt','fabbric','produtt','industr','meccan','metal','export','esport','fonder','plastic','aliment','food','factory','manufactur','industrial','machin','plant'],
+            1:['servizi','agenzi','consulen','studio','legal','avvocat','commercialist','marketing','comunicaz','hr','service','agency','consult','law','accountant','firm'],
+            2:['startup','start-up','saas','software','tech','fintech','app','digital','scaleup','scale-up','founder']};
+    var form=document.getElementById('lvAsk');
+    if(form)form.addEventListener('submit',function(ev){ev.preventDefault();
+      var q=(form.querySelector('input').value||'').trim().slice(0,80);if(!q)return;
+      var low=q.toLowerCase(),best=-1,bs=0;
+      [0,1,2].forEach(function(k){var n=KW[k].filter(function(w){return low.indexOf(w)>-1;}).length;if(n>bs){bs=n;best=k;}});
+      if(best<0)best=(idx+1)%3;
+      idx=best;fixed=true;started=true;query=q;
+      if(qEl)qEl.textContent=' · '+T[lang()]['ask.now']+': “'+q+'”';
+      live.restart();
+    });
     finalState(S[lang()][0]);
     var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){
       if(e.isIntersecting&&!started){started=true;run();}
@@ -118,6 +144,47 @@
     targets.forEach(function(t){io2.observe(t);});
     setTimeout(function(){targets.forEach(function(t){t.classList.add('sw-in');});},4000);
   }else targets.forEach(function(t){t.classList.add('sw-in');if(t.hasAttribute('data-count'))t.textContent=t.getAttribute('data-count');});
+
+  /* Le frasi della home con il segnale dietro */
+  var TIPS={
+    it:[['annunci di lavoro','Tre annunci per tecnici in due settimane: sta aprendo una linea.'],['bilanci','Ricavi in crescita e debito in calo: ha margine per investire.'],['notizie','Un nuovo responsabile vendite: nei primi mesi rivede i fornitori.']],
+    en:[['job postings','Three ads for technicians in two weeks: a new line is opening.'],['financial statements','Revenue up and debt down: there is room to invest.'],['news','A new head of sales: suppliers get reviewed in the first months.']]
+  };
+  function tips(){
+    var el=document.querySelector('[data-i18n="hero.body"]');if(!el||el.querySelector('.tip'))return;
+    var h=el.innerHTML,n=0;
+    TIPS[lang()].forEach(function(p){var re=new RegExp(p[0].split(' ').join('(?:\\s|&nbsp;|\u00a0)+'));var m=h.match(re);if(!m)return;n++;
+      h=h.slice(0,m.index)+'<span class="tip" tabindex="0">'+m[0]+'<span class="tip-b" role="tooltip">'+p[1]+'</span></span>'+h.slice(m.index+m[0].length);});
+    if(n)el.innerHTML=h;
+  }
+  /* Il conto delle ore */
+  var cP=document.getElementById('cP'),cO=document.getElementById('cO'),cC=document.getElementById('cC');
+  if(cP&&cO&&cC){
+    window.__swCalc=function(){
+      var p=Math.max(0,parseFloat(cP.value)||0),o=Math.max(0,parseFloat((cO.value||'').replace(',','.'))||0),c=Math.max(0,parseFloat(cC.value)||0);
+      var hrs=Math.round(p*o*42.5),eur=Math.round(hrs*c),loc=lang()==='it'?'it-IT':'en-GB';
+      var sep=lang()==='it'?'.':',',fmt=function(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,sep);};
+      document.getElementById('cH').textContent=fmt(hrs);
+      document.getElementById('cE').textContent='€'+fmt(eur);
+    };
+    [cP,cO,cC].forEach(function(i){i.addEventListener('input',window.__swCalc);});
+  }
+
+  /* Il dossier che si apre, con un leggero movimento seguendo il mouse */
+  var dos=document.getElementById('dossier');
+  if(dos){
+    var cover=dos.querySelector('.ds-cover'),stage=dos.querySelector('.ds-stage');
+    function openD(){dos.classList.add('open');}
+    if(cover)cover.addEventListener('click',openD);
+    if(reduce)openD();
+    else if('IntersectionObserver' in window){var io3=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){setTimeout(openD,900);io3.disconnect();}});},{threshold:.55});io3.observe(dos);}
+    else openD();
+    if(!reduce&&window.matchMedia('(hover:hover) and (pointer:fine)').matches){
+      dos.addEventListener('mousemove',function(e){if(!dos.classList.contains('open'))return;var r=dos.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+        stage.style.setProperty('--ry',(-5+x*8).toFixed(2)+'deg');stage.style.setProperty('--rx',(4-y*6).toFixed(2)+'deg');});
+      dos.addEventListener('mouseleave',function(){stage.style.removeProperty('--ry');stage.style.removeProperty('--rx');});
+    }
+  }
 
   paint();
   new MutationObserver(paint).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});

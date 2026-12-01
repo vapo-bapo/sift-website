@@ -303,7 +303,8 @@ h1,h2,h3,h4,blockquote{text-wrap:balance;hyphens:none}p,li{text-wrap:pretty;hyph
       <p class="fine" data-i18n="hero.fine">On the right, how a report reads. The companies are invented.</p>
     </div>
     <article class="live" id="live" aria-label="Example of a report being read, with invented companies" data-aria-en="Example of a report being read, with invented companies" data-aria-it="Esempio di un report letto in diretta, con aziende inventate">
-      <div class="lv-top"><span class="lv-dot" aria-hidden="true"></span><b data-sw="live.top">ARGUS · reading now</b><span class="lv-count" aria-hidden="true"><b>137</b><span data-sw="live.count">companies read</span></span></div>
+      <div class="lv-top"><svg class="lv-mark" viewBox="-80 -64 160 128" aria-hidden="true"><circle r="46" fill="none" stroke="currentColor" stroke-width="9"/><polyline class="l" points="-40,-54 -70,0 -40,54" fill="none" stroke="currentColor" stroke-width="9"/><polyline class="r" points="40,-54 70,0 40,54" fill="none" stroke="currentColor" stroke-width="9"/></svg><b class="lv-title"><span data-sw="live.top">ARGUS · reading now</span><span class="lv-q"></span></b><span class="lv-count" aria-hidden="true"><b>137</b><span data-sw="live.count">companies read</span></span></div>
+      <form class="lv-ask" id="lvAsk" autocomplete="off"><label for="lvQ" class="sw-sr" data-sw="ask.label">Who are you looking for?</label><input id="lvQ" type="text" maxlength="80" data-sw-ph="ask.ph" placeholder="e.g. manufacturers in Veneto that export"><button type="submit" data-sw="ask.go">Read</button></form>
       <ol class="lv-list" aria-hidden="true"></ol>
       <dl class="lv-detail">
         <div class="lv-why"><dt data-sw="live.why">Why now</dt><dd data-k="why"></dd></div>
@@ -334,7 +335,17 @@ h1,h2,h3,h4,blockquote{text-wrap:balance;hyphens:none}p,li{text-wrap:pretty;hyph
 <section class="sw-big" aria-labelledby="sw-big-h">
   <div class="wrap">
     <div class="sw-num-wrap"><span class="sw-num" data-count="290">290</span><span class="sw-unit" data-sw="big.unit">hours a year</span></div>
-    <div><h2 class="sw-big-txt" id="sw-big-h" data-sw="big.txt">That is how long a salesperson spends looking for companies and deciding who to call. It is the work we take off your desk.</h2><div class="sw-line" data-sw-in></div><p class="sw-big-src" data-sw="big.src">17% of the working week (Salesforce, State of Sales 2024) over 1,700 hours worked a year. Our calculation.</p></div>
+    <div><h2 class="sw-big-txt" id="sw-big-h" data-sw="big.txt">That is how long a salesperson spends looking for companies and deciding who to call. It is the work we take off your desk.</h2><div class="sw-line" data-sw-in></div><p class="sw-big-src" data-sw="big.src">17% of the working week (Salesforce, State of Sales 2024) over 1,700 hours worked a year. Our calculation.</p>
+    <div class="sw-calc" id="swCalc">
+      <p class="sw-calc-h" data-sw="calc.h">Run the numbers for your team</p>
+      <div class="sw-calc-in">
+        <label><span data-sw="calc.p">People looking for clients</span><input type="number" id="cP" min="1" max="200" step="1" value="2" inputmode="numeric"></label>
+        <label><span data-sw="calc.o">Hours a week, each</span><input type="number" id="cO" min="0.5" max="40" step="0.5" value="6.8" inputmode="decimal"></label>
+        <label><span data-sw="calc.c">Cost per hour (€)</span><input type="number" id="cC" min="10" max="150" step="1" value="35" inputmode="numeric"></label>
+      </div>
+      <output class="sw-calc-out" for="cP cO cC" aria-live="polite"><span><b id="cH">578</b> <span data-sw="calc.hy">hours a year</span></span><span><b id="cE">€20,230</b> <span data-sw="calc.ey">a year</span></span></output>
+      <p class="sw-calc-note" data-sw="calc.note">Rough estimate over 42.5 working weeks (1,700 hours a year).</p>
+    </div></div>
   </div>
 </section>
 
