@@ -332,6 +332,19 @@ h1,h2,h3,h4,blockquote{text-wrap:balance;hyphens:none}p,li{text-wrap:pretty;hyph
     </div>
   </div>
 </section>
+<section class="sw-vs" aria-labelledby="vs-h">
+  <div class="wrap">
+    <div class="vs-head"><h2 id="vs-h" data-sw="vs.h">The same company, twice.</h2><p data-sw="vs.sub">Switch between the two to see the difference between a row from a bought list and a row from a SIFT report.</p></div>
+    <div class="vs-seg" role="group" data-sw-al="vs.al" aria-label="Compare"><button type="button" aria-pressed="true" data-v="0" data-sw="vs.at">Bought list</button><button type="button" aria-pressed="false" data-v="100" data-sw="vs.bt">SIFT report</button></div>
+    <div class="vs" id="vs" style="--x:0%">
+      <div class="vs-l vs-raw"><p class="vs-tag" data-sw="vs.at">Bought list</p><dl><div><dt data-sw="vs.r1">Company</dt><dd data-sw="vs.a1">Brenta Meccanica S.r.l.</dd></div><div><dt data-sw="vs.r2">Profile</dt><dd data-sw="vs.a2">Machine tools · 50-99 employees · Vicenza</dd></div><div><dt data-sw="vs.r3">Why now</dt><dd data-sw="vs.a3">Not stated</dd></div><div><dt data-sw="vs.r4">Source</dt><dd data-sw="vs.a4">Purchased database, last update unknown</dd></div><div><dt data-sw="vs.r5">Who to write to</dt><dd data-sw="vs.a5">An info@ address and the switchboard</dd></div><div><dt data-sw="vs.r6">How to open</dt><dd data-sw="vs.a6">Not stated</dd></div></dl></div>
+      <div class="vs-l vs-sift"><p class="vs-tag" data-sw="vs.bt">SIFT report</p><dl><div><dt data-sw="vs.r1">Company</dt><dd data-sw="vs.b1">Brenta Meccanica · score 91</dd></div><div><dt data-sw="vs.r2">Profile</dt><dd data-sw="vs.b2">Machine tools, Vicenza. Opening a new line.</dd></div><div><dt data-sw="vs.r3">Why now</dt><dd data-sw="vs.b3">Three ads for maintenance technicians in two weeks: a new line is starting up.</dd></div><div><dt data-sw="vs.r4">Source</dt><dd data-sw="vs.b4">&quot;Careers&quot; page, 12 Nov, with the link</dd></div><div><dt data-sw="vs.r5">Who to write to</dt><dd data-sw="vs.b5">Plant manager</dd></div><div><dt data-sw="vs.r6">How to open</dt><dd data-sw="vs.b6">Start from when the new line goes live.</dd></div></dl></div>
+      <div class="vs-handle" aria-hidden="true"><span></span></div>
+      <input class="vs-range" type="range" min="0" max="100" value="0" step="1" tabindex="-1" aria-hidden="true">
+    </div>
+    <p class="vs-foot" data-sw="vs.foot">Illustrative example · company invented</p>
+  </div>
+</section>
 <section class="sw-big" aria-labelledby="sw-big-h">
   <div class="wrap">
     <div class="sw-num-wrap"><span class="sw-num" data-count="290">290</span><span class="sw-unit" data-sw="big.unit">hours a year</span></div>
@@ -432,5 +445,6 @@ if(sl!=='en')applyLang(sl);
 <script src="assets/motion.js" defer></script>
 <script src="assets/swag.js" defer></script>
 <script src="/assets/cookie-notice.js" defer></script>
+<script src="assets/stato.js" defer></script>
 </body>
 </html>

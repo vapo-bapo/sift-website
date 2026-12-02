@@ -101,5 +101,25 @@
     requestAnimationFrame(function(){root.classList.add('ready');});
   }
   render(false);
+  /* Stampa: tutte e 4 le pagine in A4, una per foglio */
+  function buildPrint(){
+    var d=D[lang()],old=document.getElementById('dzPrint');if(old)old.remove();
+    var logo=document.querySelector('.f-logo svg, .nav-logo svg, .logo svg');
+    var mark=logo?logo.outerHTML:'';
+    var box=document.createElement('div');box.id='dzPrint';box.setAttribute('aria-hidden','true');
+    box.innerHTML=d.tabs.map(function(t,i){
+      return '<article class="dzp-sheet dz"><header class="dzp-top"><span class="dzp-logo">'+mark+'<b>SIFT</b></span><span class="dzp-meta">'+esc(d.head)+' · '+esc(d.file)+' · '+esc(d.date)+'</span></header>'+
+        '<h2 class="dzp-h"><span>0'+(i+1)+'</span>'+esc(t)+'</h2><section class="dz-page">'+page(i,d)+'</section>'+
+        '<footer class="dz-foot"><span>'+esc(d.demo)+'</span><span class="dz-pn">'+esc(d.page)+' '+(i+1)+' '+esc(d.of)+' 4</span></footer></article>';
+    }).join('');
+    document.body.appendChild(box);
+  }
+  window.__dzPrint=function(){
+    buildPrint();document.documentElement.classList.add('dz-printing');
+    var done=function(){document.documentElement.classList.remove('dz-printing');window.removeEventListener('afterprint',done);};
+    window.addEventListener('afterprint',done);
+    setTimeout(function(){window.print();},60);
+  };
+  var pb=document.querySelector('.dz-print');if(pb)pb.addEventListener('click',window.__dzPrint);
   new MutationObserver(function(){render(false);}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 })();

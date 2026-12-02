@@ -16,7 +16,7 @@
       'flow.3':'Weigh','flow.3d':'Against the profile you gave us',
       'flow.4':'Interpret','flow.4d':'Why this company, why now',
       'map.co':'The company',
-      'dz.file':'File 0427','dz.date':'14 Nov 2026','dz.ck':'LYNX · Company analysis','dz.name':'Valtera Software','dz.csub':'Overview · People · Signals · Way in','dz.stamp':'Sample','dos.open':'Open the dossier','dz.ask':'Want a dossier like this on a company you care about?',
+      'dz.file':'File 0427','dz.date':'14 Nov 2026','dz.ck':'LYNX · Company analysis','dz.name':'Valtera Software','dz.csub':'Overview · People · Signals · Way in','dz.stamp':'Sample','dos.open':'Open the dossier','vs.h':"The same company, twice.",'vs.sub':"Switch between the two to see the difference between a row from a bought list and a row from a SIFT report.",'vs.foot':"Illustrative example · company invented",'vs.al':"Compare a bought list with a SIFT report",'vs.r1':"Company",'vs.r2':"Profile",'vs.r3':"Why now",'vs.r4':"Source",'vs.r5':"Who to write to",'vs.r6':"How to open",'vs.at':"Bought list",'vs.a1':"Brenta Meccanica S.r.l.",'vs.a2':"Machine tools · 50-99 employees · Vicenza",'vs.a3':"Not stated",'vs.a4':"Purchased database, last update unknown",'vs.a5':"An info@ address and the switchboard",'vs.a6':"Not stated",'vs.bt':"SIFT report",'vs.b1':"Brenta Meccanica · score 91",'vs.b2':"Machine tools, Vicenza. Opening a new line.",'vs.b3':"Three ads for maintenance technicians in two weeks: a new line is starting up.",'vs.b4':"\"Careers\" page, 12 Nov, with the link",'vs.b5':"Plant manager",'vs.b6':"Start from when the new line goes live.",'trk.1':"Brief",'trk.2':"Signals",'trk.3':"Analysis",'trk.4':"Delivery",'trk.stamp':"Delivered",'dz.print':"Print the sample",'dz.ask':'Want a dossier like this on a company you care about?',
       'ask.label':'Who are you looking for?','ask.ph':'e.g. manufacturers in Veneto that export','ask.go':'Read','ask.now':'reading',
       'calc.h':'Run the numbers for your team','calc.p':'People looking for clients','calc.o':'Hours a week, each','calc.c':'Cost per hour (€)','calc.hy':'hours a year','calc.ey':'a year','calc.note':'Rough estimate over 42.5 working weeks (1,700 hours a year).','map.p1':'Champion','map.p2':'Influencer','map.p3':'Budget holder','map.cap':'Likely roles'
     },
@@ -31,7 +31,7 @@
       'flow.3':'Pesiamo','flow.3d':'Rispetto al profilo che ci hai dato',
       'flow.4':'Interpretiamo','flow.4d':'Perché questa azienda, perché adesso',
       'map.co':"L'azienda",
-      'dz.file':'Fascicolo 0427','dz.date':'14 nov 2026','dz.ck':'LYNX · Analisi azienda','dz.name':'Valtera Software','dz.csub':'Panoramica · Persone · Segnali · Come entrare','dz.stamp':'Esempio','dos.open':'Apri il dossier','dz.ask':'Vuoi un dossier così su un\'azienda che ti interessa?',
+      'dz.file':'Fascicolo 0427','dz.date':'14 nov 2026','dz.ck':'LYNX · Analisi azienda','dz.name':'Valtera Software','dz.csub':'Panoramica · Persone · Segnali · Come entrare','dz.stamp':'Esempio','dos.open':'Apri il dossier','vs.h':"La stessa azienda, due volte.",'vs.sub':"Passa dall'una all'altra per vedere la differenza tra una riga di una lista comprata e una riga di un report SIFT.",'vs.foot':"Esempio illustrativo · azienda inventata",'vs.al':"Confronta una lista comprata con un report SIFT",'vs.r1':"Azienda",'vs.r2':"Profilo",'vs.r3':"Perché adesso",'vs.r4':"Fonte",'vs.r5':"A chi scrivere",'vs.r6':"Come aprire",'vs.at':"Lista comprata",'vs.a1':"Brenta Meccanica S.r.l.",'vs.a2':"Macchine utensili · 50-99 dipendenti · Vicenza",'vs.a3':"Non indicato",'vs.a4':"Database acquistato, aggiornamento sconosciuto",'vs.a5':"Un indirizzo info@ e il centralino",'vs.a6':"Non indicato",'vs.bt':"Report SIFT",'vs.b1':"Brenta Meccanica · punteggio 91",'vs.b2':"Macchine utensili, Vicenza. Sta aprendo una nuova linea.",'vs.b3':"Tre annunci per tecnici di manutenzione in due settimane: sta avviando una nuova linea.",'vs.b4':"Pagina \"lavora con noi\", 12 nov, con il link",'vs.b5':"Responsabile di stabilimento",'vs.b6':"Parti dai tempi di avvio della nuova linea.",'trk.1':"Brief",'trk.2':"Segnali",'trk.3':"Analisi",'trk.4':"Consegna",'trk.stamp':"Consegnato",'dz.print':"Stampa l'esempio",'dz.ask':'Vuoi un dossier così su un\'azienda che ti interessa?',
       'ask.label':'Chi stai cercando?','ask.ph':'es. manifatturiere venete che esportano','ask.go':'Leggi','ask.now':'leggo',
       'calc.h':'Fai il conto per il tuo team','calc.p':'Persone che cercano clienti','calc.o':'Ore a settimana, a testa','calc.c':'Costo orario (€)','calc.hy':"ore l'anno",'calc.ey':"l'anno",'calc.note':"Conto indicativo su 42,5 settimane lavorate (1.700 ore l'anno).",'map.p1':'Sostenitore','map.p2':'Influenzatore','map.p3':'Chi firma','map.cap':'Ruoli probabili'
     }
@@ -60,6 +60,7 @@
   function paint(){
     var t=T[lang()];
     document.querySelectorAll('[data-sw]').forEach(function(e){var k=e.getAttribute('data-sw');if(t[k]!=null)e.textContent=t[k];});
+    document.querySelectorAll('[data-sw-al]').forEach(function(e){var k=e.getAttribute('data-sw-al');if(t[k]!=null)e.setAttribute('aria-label',t[k]);});
     document.querySelectorAll('[data-sw-ph]').forEach(function(e){var k=e.getAttribute('data-sw-ph');if(t[k]!=null)e.setAttribute('placeholder',t[k]);});
     setTimeout(tips,0);if(window.__swCalc)window.__swCalc();
     if(live&&started)live.restart();
@@ -183,6 +184,34 @@
       dos.addEventListener('mousemove',function(e){if(!dos.classList.contains('open'))return;var r=dos.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
         stage.style.setProperty('--ry',(x*5).toFixed(2)+'deg');stage.style.setProperty('--rx',(-y*4).toFixed(2)+'deg');});
       dos.addEventListener('mouseleave',function(){stage.style.removeProperty('--ry');stage.style.removeProperty('--rx');});
+    }
+  }
+
+  /* Come funziona: barra di avanzamento del report che si riempie con lo scorrimento */
+  var tl=document.getElementById('swTl');
+  if(tl){
+    var steps=tl.querySelectorAll('.tl-step'),stops=tl.querySelectorAll('.swt-stop'),tick=false;
+    function prog(){tick=false;
+      var r=tl.getBoundingClientRect(),vh=window.innerHeight,p=reduce?1:(vh*.72-r.top)/Math.max(1,r.height-vh*.1);
+      p=Math.max(0,Math.min(1,p));tl.style.setProperty('--p',p.toFixed(4));
+      stops.forEach(function(s,i){var on=p>=i/3-.001;s.classList.toggle('on',on);if(steps[i])steps[i].classList.toggle('on',on);});
+      tl.classList.toggle('done',p>=.999);}
+    window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(prog);}},{passive:true});
+    window.addEventListener('resize',prog);prog();
+  }
+
+  /* Home: confronto lista comprata / report SIFT. Si trascina col cursore, si sceglie coi due pulsanti. */
+  var vs=document.getElementById('vs');
+  if(vs){
+    var rg=vs.querySelector('.vs-range'),seg=document.querySelectorAll('.vs-seg button');
+    function setX(v,anim){vs.classList.toggle('snap',!!anim&&!reduce);vs.style.setProperty('--x',v+'%');rg.value=v;
+      seg.forEach(function(b){b.setAttribute('aria-pressed',String(+b.getAttribute('data-v')===(v>50?100:0)));});}
+    rg.addEventListener('input',function(){vs.classList.add('used');setX(+rg.value,false);});
+    rg.addEventListener('change',function(){setX(+rg.value>50?100:0,true);});
+    seg.forEach(function(b){b.addEventListener('click',function(){vs.classList.add('used');setX(+b.getAttribute('data-v'),true);});});
+    setX(0,false);
+    if(!reduce&&'IntersectionObserver' in window){
+      var io4=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!vs.classList.contains('used')){vs.classList.add('hint');setTimeout(function(){vs.classList.remove('hint');},1700);io4.disconnect();}});},{threshold:.6});io4.observe(vs);
     }
   }
 
