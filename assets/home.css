@@ -159,3 +159,8 @@ header.wrap nav a.btn{gap:0!important}
 .hero .ctas,.hero .ctas:has(.btn:hover),.hero .ctas:has(.btn:active){background:none!important;border:0!important;box-shadow:none!important;min-height:0!important;padding:0!important;gap:28px!important;margin-top:32px!important}
 .hero .ctas .textlink{color:var(--sw-ink)!important}
 @media(max-width:600px){.hero .ctas{flex-direction:column;align-items:stretch!important;gap:18px!important}.hero .ctas .btn{width:100%}.hero .ctas .textlink{align-self:center}}
+
+/* footer: il claim in maiuscolo, staccato dal logo e dalla descrizione */
+footer .f-claim{display:flex;align-items:center;gap:12px;margin:26px 0 18px!important;font:600 12px/1.4 "Sora",sans-serif!important;letter-spacing:.18em;text-transform:uppercase;color:#5CF2B4!important;max-width:none!important}
+footer .f-claim::before{content:"";flex:none;width:28px;height:2px;border-radius:2px;background:#5CF2B4}
+footer .f-claim+p{margin-top:0!important}
