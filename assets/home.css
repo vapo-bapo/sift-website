@@ -81,24 +81,28 @@ header.wrap nav .dl-x{padding:0!important;margin:0!important}
 header.wrap nav a.btn{gap:0!important}
 .sw-big{padding-bottom:0!important}
 
-/* ---------- Hero con il setaccio: testo a sinistra, setaccio a destra ---------- */
-.hero{display:grid!important;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);column-gap:clamp(32px,5vw,80px);align-items:start}
-.hero>.claim,.hero>h1{grid-column:1}
-.hero h1{font-size:clamp(40px,5.1vw,78px)!important;max-width:none!important}
-.hero h1 span{margin-left:clamp(14px,3vw,56px)!important}
+/* ---------- Hero (02/12/2026, versione A): titolo su due righe a tutta larghezza, sotto il testo breve a sinistra e il setaccio a destra ---------- */
+.hero{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);column-gap:clamp(32px,5vw,80px);align-items:start;padding-top:28px!important}
+.hero>.claim,.hero>h1{grid-column:1/-1}
+.hero{grid-template-rows:auto auto 1fr}.hero>.claim{grid-row:1}.hero>h1{grid-row:2}
+.hero h1{font-size:clamp(46px,6.2vw,100px)!important;line-height:.96!important;max-width:none!important}
+.hero h1 span{display:block!important;margin-left:.12em!important}
 .hero-row{display:contents!important}
-.hero-copy{grid-column:1;padding-top:0!important;margin-top:34px}
-.hero-copy p{max-width:34em!important;font-size:clamp(17px,1.35vw,19px)!important}
+.hero-copy{grid-column:1;grid-row:3;padding-top:0!important;margin-top:clamp(28px,3.4vw,44px);align-self:start}
+.hero-copy p{max-width:28em!important;font-size:clamp(17px,1.4vw,21px)!important;line-height:1.5!important}
 .hero .ctas{max-width:none!important}
-.sieve{grid-column:2;grid-row:1/span 3;align-self:stretch;position:relative;min-height:560px;touch-action:pan-y;background:radial-gradient(70% 60% at 50% 0%,rgba(92,242,180,.10),rgba(92,242,180,0) 70%),#0A5143;border:6px solid var(--frame,#0F7A64);border-radius:14px;overflow:hidden}
+.sieve{grid-column:2;grid-row:2/4;align-self:start;z-index:1;position:relative;height:clamp(400px,calc(100vh - 340px),520px);margin-top:calc(clamp(46px,6.2vw,100px) * .96 + 14px);touch-action:pan-y;background:radial-gradient(70% 60% at 50% 0%,rgba(92,242,180,.10),rgba(92,242,180,0) 70%),#0A5143;border:6px solid var(--frame,#0F7A64);border-radius:14px;overflow:hidden}
 .sieve canvas{position:absolute;left:22px;right:22px;top:18px;bottom:52px;width:calc(100% - 44px);height:calc(100% - 70px);display:block}
 .sv-cap{position:absolute;left:22px;right:22px;bottom:16px;margin:0;display:flex;justify-content:space-between;gap:12px;font-size:12.5px;color:#9FD2C3}
 .sv-cap b{font:600 13px 'Sora',sans-serif;color:#F7FCFA;font-variant-numeric:tabular-nums}
 @media(max-width:900px){
-  .hero{grid-template-columns:1fr}
-  .sieve{grid-column:1;grid-row:auto;min-height:0;height:460px;margin-top:32px;border-width:4px}
+  .hero{grid-template-columns:1fr;grid-template-rows:none}
+  .hero>.claim,.hero>h1,.hero-copy,.sieve{grid-column:1;grid-row:auto}
+  .hero-copy{align-self:start}
+  .sieve{height:440px;margin-top:32px;border-width:4px;align-self:auto}
   .sieve canvas{left:14px;right:14px;width:calc(100% - 28px)}
   .sv-cap{left:14px;right:14px;font-size:11.5px}
+}
 }
 
 /* ---------- La stessa richiesta, due liste ---------- */
