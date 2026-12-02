@@ -10,7 +10,7 @@
       'live.why':'Why now','live.src':'Where we saw it','live.who':'Who to write to','live.open':'How to open',
       'big.unit':'hours a year',
       'big.txt':'That is how long a salesperson spends looking for companies and deciding who to call. It is the work we take off your desk.',
-      'week.l':'hours out of 40, every week','week.k':'One square is one hour','week.d':'Five days, eight hours','big.src':'17% of the working week (Salesforce, State of Sales 2024) over 1,700 hours worked a year. Our calculation.',
+      'week.l':'out of forty, every week','week.k':'Each square is one working hour','week.d':'Five days, eight hours','big.src':'17% of the working week (Salesforce, State of Sales 2024) over 1,700 hours worked a year. Our calculation.',
       'flow.1':'Collect','flow.1d':'Filings, job ads, news, company sites',
       'flow.2':'Connect','flow.2d':'Which fragments belong together',
       'flow.3':'Weigh','flow.3d':'Against the profile you gave us',
@@ -25,7 +25,7 @@
       'live.why':'Perché adesso','live.src':"Dove l'abbiamo visto",'live.who':'A chi scrivere','live.open':'Come aprire',
       'big.unit':"ore l'anno",
       'big.txt':'È il tempo che un commerciale passa a cercare aziende e a decidere chi chiamare. È il lavoro che ti togliamo.',
-      'week.l':'ore su 40, ogni settimana','week.k':'Una casella è un\'ora','week.d':'Cinque giorni da otto ore','big.src':'17% della settimana lavorativa (Salesforce, State of Sales 2024) su 1.700 ore lavorate in un anno. Calcolo nostro.',
+      'week.l':'su quaranta, ogni settimana','week.k':'Ogni casella è un\'ora di lavoro','week.d':'Cinque giorni da otto ore','big.src':'17% della settimana lavorativa (Salesforce, State of Sales 2024) su 1.700 ore lavorate in un anno. Calcolo nostro.',
       'flow.1':'Raccogliamo','flow.1d':'Bilanci, annunci, notizie, siti aziendali',
       'flow.2':'Colleghiamo','flow.2d':'Quali frammenti vanno insieme',
       'flow.3':'Pesiamo','flow.3d':'Rispetto al profilo che ci hai dato',
@@ -248,14 +248,25 @@
     }
   }
 
-  /* Home: la settimana in caselle, una per ora, legata al campo "ore a settimana" */
+  /* Home: la settimana in caselle, una per ora e una colonna per giorno, legata al campo "ore a settimana" */
   var wk=document.getElementById('swWeek');
   if(wk){
-    var wg=wk.querySelector('.sw-week-g'),wh=document.getElementById('swWeekH'),cells=[];
-    for(var d=0;d<5;d++){var day=document.createElement('div');day.className='sw-day';for(var h=0;h<8;h++){var c=document.createElement('i');c.style.setProperty('--n',d*8+h);day.appendChild(c);cells.push(c);}wg.appendChild(day);}
+    var WN={it:['nessuna','un\'ora','due','tre','quattro','cinque','sei','sette','otto','nove','dieci','undici','dodici','tredici','quattordici','quindici','sedici','diciassette','diciotto','diciannove','venti'],
+            en:['no','one hour','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen','twenty']};
+    var DAYS={it:['Lun','Mar','Mer','Gio','Ven'],en:['Mon','Tue','Wed','Thu','Fri']};
+    var wg=wk.querySelector('.sw-week-g'),wh=document.getElementById('swWeekH'),cells=[],dls=[];
+    for(var d=0;d<5;d++){var dw=document.createElement('div');dw.className='sw-dw';var day=document.createElement('div');day.className='sw-day';
+      for(var h=0;h<8;h++){var c=document.createElement('i');c.style.setProperty('--n',d*8+h);day.appendChild(c);cells.push(c);}
+      var dl=document.createElement('span');dl.className='sw-dl';dw.appendChild(day);dw.appendChild(dl);dls.push(dl);wg.appendChild(dw);}
+    function words(v){var L=lang(),r=Math.round(v),w=WN[L];
+      if(r<=0)return L==='it'?'Nessuna ora':'No hours';
+      if(r===1)return L==='it'?'Circa un\'ora':'About one hour';
+      var n=r<=20?w[r]:String(r);return (L==='it'?'Circa '+n+' ore':'About '+n+' hours');}
     function week(){var inp=document.getElementById('cO'),v=inp?parseFloat((inp.value||'').replace(',','.')):6.8;if(!(v>=0))v=0;v=Math.min(40,v);
-      cells.forEach(function(c,i){var f=Math.max(0,Math.min(1,v-i));c.classList.toggle('on',f>0);c.style.setProperty('--f',f.toFixed(2));});
-      wh.textContent=(Math.round(v*10)/10).toLocaleString(lang()==='it'?'it-IT':'en-GB');}
+      var perDay=v/5;
+      cells.forEach(function(c,i){var f=Math.max(0,Math.min(1,perDay-(i%8)));c.classList.toggle('on',f>0);c.style.setProperty('--f',f.toFixed(2));});
+      dls.forEach(function(e,i){e.textContent=DAYS[lang()][i]});
+      wh.textContent=words(v);}
     week();var ci=document.getElementById('cO');if(ci)ci.addEventListener('input',week);
     new MutationObserver(week).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
   }

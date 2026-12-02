@@ -28,9 +28,11 @@ header.wrap nav .dl-x{padding:0!important;margin:0!important}
 
 .sw-week{grid-column:1/-1;display:grid;grid-template-columns:subgrid;align-items:center;margin-top:56px;padding:28px 0;border-top:1px solid #CFE5DC;border-bottom:1px solid #CFE5DC}
 .sw-week-l{grid-column:1/4;grid-row:1/3;align-self:center;margin:0;font:500 15px/1.35 'Sora',sans-serif;color:var(--sw-ink)}
-.sw-week-l b{display:block;font:600 40px/1 'Sora',sans-serif;letter-spacing:-.03em;color:var(--sw-deep);margin-bottom:6px;font-variant-numeric:tabular-nums}
+.sw-week-l b{display:block;font:600 clamp(22px,2.2vw,30px)/1.1 'Sora',sans-serif;letter-spacing:-.03em;color:var(--sw-deep);margin-bottom:6px;font-variant-numeric:tabular-nums}
 .sw-week-g{grid-column:4/-1;grid-row:1;align-self:end;display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.sw-dw{display:grid;gap:8px}
 .sw-day{display:grid;grid-template-columns:repeat(8,1fr);gap:4px}
+.sw-dl{font:600 12px 'Inter',sans-serif;color:#3F5A52;padding-top:6px;border-top:2px solid #CFE5DC}
 .sw-day i{display:block;aspect-ratio:1;border-radius:4px;background:#fff;box-shadow:inset 0 0 0 1px #CFE5DC;position:relative;overflow:hidden}
 .sw-day i::after{content:"";position:absolute;inset:0;background:var(--sw-deep);transform:scaleX(0);transform-origin:0 50%;transition:transform .35s var(--sw-ease);transition-delay:calc(var(--n)*45ms)}
 .sw-week.sw-in .sw-day i.on::after{transform:scaleX(var(--f,1))}
@@ -52,7 +54,8 @@ header.wrap nav .dl-x{padding:0!important;margin:0!important}
   .sw-week,.sw-calc{grid-template-columns:1fr}
   .sw-week-l,.sw-week-g,.sw-week-k,.sw-calc-h,.sw-calc-in,.sw-calc-out,.sw-calc-note{grid-column:1!important;grid-row:auto!important}
   .sw-week{margin-top:40px;row-gap:18px}
-  .sw-week-l b{display:inline;font-size:30px;margin:0 8px 0 0}
+  .sw-week-l b{display:inline;font-size:22px;margin:0 8px 0 0}
+  .sw-dl{font-size:10.5px}
   .sw-week-g{gap:8px}.sw-day{gap:2px}.sw-day i{border-radius:2px}
   .sw-calc-out{flex-direction:row;gap:4px 24px!important;flex-wrap:wrap}
 }
@@ -69,13 +72,15 @@ header.wrap nav a.btn{gap:0!important}
 .hero-copy{grid-column:1;padding-top:0!important;margin-top:34px}
 .hero-copy p{max-width:34em!important;font-size:clamp(17px,1.35vw,19px)!important}
 .hero .ctas{max-width:none!important}
-.sieve{grid-column:2;grid-row:1/span 3;align-self:stretch;position:relative;min-height:560px;touch-action:pan-y}
-.sieve canvas{position:absolute;inset:0 0 32px;width:100%;height:calc(100% - 32px);display:block}
-.sv-cap{position:absolute;left:0;right:0;bottom:0;margin:0;display:flex;justify-content:space-between;gap:12px;font-size:12.5px;color:#5E726C}
-.sv-cap b{font:600 13px 'Sora',sans-serif;color:var(--sw-ink);font-variant-numeric:tabular-nums}
+.sieve{grid-column:2;grid-row:1/span 3;align-self:stretch;position:relative;min-height:560px;touch-action:pan-y;background:radial-gradient(70% 60% at 50% 0%,rgba(92,242,180,.10),rgba(92,242,180,0) 70%),#0A5143;border:6px solid var(--frame,#0F7A64);border-radius:14px;overflow:hidden}
+.sieve canvas{position:absolute;left:22px;right:22px;top:18px;bottom:52px;width:calc(100% - 44px);height:calc(100% - 70px);display:block}
+.sv-cap{position:absolute;left:22px;right:22px;bottom:16px;margin:0;display:flex;justify-content:space-between;gap:12px;font-size:12.5px;color:#9FD2C3}
+.sv-cap b{font:600 13px 'Sora',sans-serif;color:#F7FCFA;font-variant-numeric:tabular-nums}
 @media(max-width:900px){
   .hero{grid-template-columns:1fr}
-  .sieve{grid-column:1;grid-row:auto;min-height:0;height:440px;margin-top:36px}
+  .sieve{grid-column:1;grid-row:auto;min-height:0;height:460px;margin-top:32px;border-width:4px}
+  .sieve canvas{left:14px;right:14px;width:calc(100% - 28px)}
+  .sv-cap{left:14px;right:14px;font-size:11.5px}
 }
 
 /* ---------- La stessa richiesta, due liste ---------- */
@@ -149,3 +154,8 @@ header.wrap nav a.btn{gap:0!important}
   .sw-calc input{padding:0 10px!important;font-size:16px!important}
 }
 @media(max-width:760px) and (prefers-reduced-motion:reduce){.vs-l{animation:none}}
+
+/* pulsanti dell'hero senza riquadro intorno */
+.hero .ctas,.hero .ctas:has(.btn:hover),.hero .ctas:has(.btn:active){background:none!important;border:0!important;box-shadow:none!important;min-height:0!important;padding:0!important;gap:28px!important;margin-top:32px!important}
+.hero .ctas .textlink{color:var(--sw-ink)!important}
+@media(max-width:600px){.hero .ctas{flex-direction:column;align-items:stretch!important;gap:18px!important}.hero .ctas .btn{width:100%}.hero .ctas .textlink{align-self:center}}
