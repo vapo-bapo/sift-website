@@ -9,8 +9,8 @@
       'live.top':'ARGUS · reading now','live.count':'companies read','live.foot':'Illustrative example · companies invented',
       'live.why':'Why now','live.src':'Where we saw it','live.who':'Who to write to','live.open':'How to open',
       'big.unit':'hours a year',
-      'big.txt':'That is how long a salesperson spends looking for companies and deciding who to call. It is the work we take off your desk.',
-      'week.l':'out of forty, every week','week.k':'Each square is one working hour','week.d':'Five days, eight hours','big.src':'17% of the working week (Salesforce, State of Sales 2024) over 1,700 hours worked a year. Our calculation.',
+      'big.txt':'That is how long a salesperson spends looking for companies and working out who to talk to, instead of selling. We give that time back.',
+      'week.l':'every week','big.src':'17% of the working week (Salesforce, State of Sales 2024) over 1,700 hours worked a year. Our calculation.',
       'flow.1':'Collect','flow.1d':'Filings, job ads, news, company sites',
       'flow.2':'Connect','flow.2d':'Which fragments belong together',
       'flow.3':'Weigh','flow.3d':'Against the profile you gave us',
@@ -24,8 +24,8 @@
       'live.top':'ARGUS · lettura in corso','live.count':'aziende lette','live.foot':'Esempio illustrativo · aziende inventate',
       'live.why':'Perché adesso','live.src':"Dove l'abbiamo visto",'live.who':'A chi scrivere','live.open':'Come aprire',
       'big.unit':"ore l'anno",
-      'big.txt':'È il tempo che un commerciale passa a cercare aziende e a decidere chi chiamare. È il lavoro che ti togliamo.',
-      'week.l':'su quaranta, ogni settimana','week.k':'Ogni casella è un\'ora di lavoro','week.d':'Cinque giorni da otto ore','big.src':'17% della settimana lavorativa (Salesforce, State of Sales 2024) su 1.700 ore lavorate in un anno. Calcolo nostro.',
+      'big.txt':'È il tempo che un commerciale passa a cercare aziende e a capire con chi parlare, invece di vendere. Quel tempo te lo restituiamo.',
+      'week.l':'ogni settimana','big.src':'17% della settimana lavorativa (Salesforce, State of Sales 2024) su 1.700 ore lavorate in un anno. Calcolo nostro.',
       'flow.1':'Raccogliamo','flow.1d':'Bilanci, annunci, notizie, siti aziendali',
       'flow.2':'Colleghiamo','flow.2d':'Quali frammenti vanno insieme',
       'flow.3':'Pesiamo','flow.3d':'Rispetto al profilo che ci hai dato',
@@ -248,27 +248,56 @@
     }
   }
 
-  /* Home: la settimana in caselle, una per ora e una colonna per giorno, legata al campo "ore a settimana" */
+  /* Home: la settimana come un calendario. Le ore di ricerca sono sparse in piccoli blocchi; "mettile in fila" le raccoglie dal venerdì. Legata al campo "ore a settimana". */
   var wk=document.getElementById('swWeek');
   if(wk){
-    var WN={it:['nessuna','un\'ora','due','tre','quattro','cinque','sei','sette','otto','nove','dieci','undici','dodici','tredici','quattordici','quindici','sedici','diciassette','diciotto','diciannove','venti'],
-            en:['no','one hour','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen','twenty']};
-    var DAYS={it:['Lun','Mar','Mer','Gio','Ven'],en:['Mon','Tue','Wed','Thu','Fri']};
-    var wg=wk.querySelector('.sw-week-g'),wh=document.getElementById('swWeekH'),cells=[],dls=[];
-    for(var d=0;d<5;d++){var dw=document.createElement('div');dw.className='sw-dw';var day=document.createElement('div');day.className='sw-day';
-      for(var h=0;h<8;h++){var c=document.createElement('i');c.style.setProperty('--n',d*8+h);day.appendChild(c);cells.push(c);}
-      var dl=document.createElement('span');dl.className='sw-dl';dw.appendChild(day);dw.appendChild(dl);dls.push(dl);wg.appendChild(dw);}
-    function words(v){var L=lang(),r=Math.round(v),w=WN[L];
-      if(r<=0)return L==='it'?'Nessuna ora':'No hours';
-      if(r===1)return L==='it'?'Circa un\'ora':'About one hour';
-      var n=r<=20?w[r]:String(r);return (L==='it'?'Circa '+n+' ore':'About '+n+' hours');}
-    function week(){var inp=document.getElementById('cO'),v=inp?parseFloat((inp.value||'').replace(',','.')):6.8;if(!(v>=0))v=0;v=Math.min(40,v);
-      var perDay=v/5;
-      cells.forEach(function(c,i){var f=Math.max(0,Math.min(1,perDay-(i%8)));c.classList.toggle('on',f>0);c.style.setProperty('--f',f.toFixed(2));});
-      dls.forEach(function(e,i){e.textContent=DAYS[lang()][i]});
-      wh.textContent=words(v);}
-    week();var ci=document.getElementById('cO');if(ci)ci.addEventListener('input',week);
-    new MutationObserver(week).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+    var WT={it:{d:['Lun','Mar','Mer','Gio','Ven'],blk:'Ricerca',on:'Mettile in fila',off:'Rimettile com\'erano',
+              sc:function(h){return h+' ore su 40, spezzate in tanti momenti tra lunedì e venerdì. Per questo nessuno se ne accorge.';},
+              ga:function(t){return 'Messe in fila, '+t+'.';}},
+            en:{d:['Mon','Tue','Wed','Thu','Fri'],blk:'Research',on:'Line them up',off:'Spread them back',
+              sc:function(h){return h+' hours out of 40, broken into small pieces between Monday and Friday. That is why nobody notices.';},
+              ga:function(t){return 'Lined up, '+t+'.';}}};
+    var wd=wk.querySelector('.sw-cal-d'),wh=wk.querySelector('.sw-cal-h'),wg=wk.querySelector('.sw-cal-g'),wH=document.getElementById('swWeekH'),wS=document.getElementById('swWeekS'),wT=document.getElementById('swWeekT');
+    for(var i=0;i<5;i++){wd.appendChild(document.createElement('span'));var col=document.createElement('i');col.style.left=(i*20)+'%';wg.appendChild(col);}
+    [9,11,13,15,17].forEach(function(h){var e=document.createElement('span');e.textContent=h+':00';e.style.top=((h-9)/8*100)+'%';wh.appendChild(e);});
+    var OFF=[[.15,.7],[.8,.2],[.35,.9],[.6,.45],[.05,.6]],blocks=[],gathered=false,auto=false;
+    var wx=document.createElement('em');wx.className='sw-cal-x';wg.appendChild(wx);
+    for(var k=0;k<10;k++){var bl=document.createElement('b');bl.style.setProperty('--n',k);wg.appendChild(bl);blocks.push(bl);}
+    function fmt(v,L){var r=Math.round(v*10)/10;return L==='it'?String(r).replace('.',','):String(r);}
+    function clock(hh){var m=Math.round(hh*60),H=9+Math.floor(m/60),M=m%60;return H+':'+(M<10?'0':'')+M;}
+    function head(v,L){var d=v/8,it=L==='it';
+      if(v<=0)return it?'Nessuna ora':'No time';
+      if(d<.35)return it?'Qualche ora':'A few hours';
+      if(d<.65)return it?'Mezza giornata':'Half a day';
+      if(d<.93)return it?'Quasi un giorno intero':'Almost a full day';
+      if(d<1.1)return it?'Un giorno intero':'A full day';
+      if(d<1.9)return it?'Più di un giorno':'More than a day';
+      var n=Math.min(4,Math.floor(d));return it?('Più di '+['','un','due','tre','quattro'][n]+' giorni'):('More than '+['','one','two','three','four'][n]+' days');}
+    function tail(v,L){var it=L==='it',full=Math.min(5,Math.floor(v/8+1e-9)),rest=v-full*8,D=it?['il lunedì','il martedì','il mercoledì','il giovedì','il venerdì']:['Monday','Tuesday','Wednesday','Thursday','Friday'];
+      if(v<=0)return it?'non occupano niente':'they take up nothing';
+      if(full===0)return it?('ti occupano '+D[4]+' dalle 9:00 alle '+clock(rest)):('they fill Friday from 9:00 to '+clock(rest));
+      var days=D.slice(5-full).join(it?' e ':' and ');
+      if(rest<.05||full>=5)return it?('si mangiano tutto '+days):('they eat all of '+days);
+      return it?('si mangiano tutto '+days+' e '+D[4-full]+' fino alle '+clock(rest)):('they eat all of '+days+', and '+D[4-full]+' until '+clock(rest));}
+    function place(){var inp=document.getElementById('cO'),v=inp?parseFloat((inp.value||'').replace(',','.')):6.8;if(!(v>=0))v=0;v=Math.min(40,v);
+      var L=lang(),T=WT[L],len=v/10,col=4,used=0;
+      blocks.forEach(function(bl,k){var x,y;
+        if(gathered){if(used+len>8.001&&col>0){col--;used=0;}x=col;y=used;used+=len;}
+        else{var d=Math.floor(k/2),f=OFF[d][k%2];x=d;y=(k%2?4:0)+f*Math.max(0,4-len);}
+        bl.style.left=(x*20)+'%';bl.style.top=(y/8*100)+'%';bl.style.height=(len/8*100)+'%';
+        bl.textContent=len>=.55&&!gathered?T.blk:'';bl.style.display=len>0?'':'none';});
+      wx.style.height=(Math.min(v,8)/8*100)+'%';wx.textContent=fmt(v,L)+(L==='it'?' ore di ricerca':' hours of research');
+      wk.classList.toggle('is-ga',gathered);
+      Array.prototype.forEach.call(wd.children,function(e,i){e.textContent=T.d[i];});
+      wH.textContent=head(v,L);
+      wS.textContent=gathered?T.ga(tail(v,L)):T.sc(fmt(v,L));
+      wT.textContent=gathered?T.off:T.on;wT.setAttribute('aria-pressed',gathered?'true':'false');}
+    wT.addEventListener('click',function(){gathered=!gathered;auto=true;place();});
+    place();var ci=document.getElementById('cO');if(ci)ci.addEventListener('input',place);
+    new MutationObserver(place).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+    if(!reduce&&'IntersectionObserver' in window){
+      var io5=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){io5.disconnect();setTimeout(function(){if(!auto){gathered=true;place();}},1600);}});},{threshold:.6});io5.observe(wk);
+    }
   }
 
   paint();
