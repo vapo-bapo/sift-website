@@ -16,7 +16,7 @@
       'flow.3':'Weigh','flow.3d':'Against the profile you gave us',
       'flow.4':'Interpret','flow.4d':'Why this company, why now',
       'map.co':'The company',
-      'dz.file':'File 0427','dz.date':'14 Nov 2026','dz.ck':'LYNX · Company analysis','dz.name':'Valtera Software','dz.csub':'Overview · People · Signals · Way in','dz.stamp':'Sample','dos.open':'Open the dossier',
+      'dz.file':'File 0427','dz.date':'14 Nov 2026','dz.ck':'LYNX · Company analysis','dz.name':'Valtera Software','dz.csub':'Overview · People · Signals · Way in','dz.stamp':'Sample','dos.open':'Open the dossier','dz.ask':'Want a dossier like this on a company you care about?',
       'ask.label':'Who are you looking for?','ask.ph':'e.g. manufacturers in Veneto that export','ask.go':'Read','ask.now':'reading',
       'calc.h':'Run the numbers for your team','calc.p':'People looking for clients','calc.o':'Hours a week, each','calc.c':'Cost per hour (€)','calc.hy':'hours a year','calc.ey':'a year','calc.note':'Rough estimate over 42.5 working weeks (1,700 hours a year).','map.p1':'Champion','map.p2':'Influencer','map.p3':'Budget holder','map.cap':'Likely roles'
     },
@@ -31,7 +31,7 @@
       'flow.3':'Pesiamo','flow.3d':'Rispetto al profilo che ci hai dato',
       'flow.4':'Interpretiamo','flow.4d':'Perché questa azienda, perché adesso',
       'map.co':"L'azienda",
-      'dz.file':'Fascicolo 0427','dz.date':'14 nov 2026','dz.ck':'LYNX · Analisi azienda','dz.name':'Valtera Software','dz.csub':'Panoramica · Persone · Segnali · Come entrare','dz.stamp':'Esempio','dos.open':'Apri il dossier',
+      'dz.file':'Fascicolo 0427','dz.date':'14 nov 2026','dz.ck':'LYNX · Analisi azienda','dz.name':'Valtera Software','dz.csub':'Panoramica · Persone · Segnali · Come entrare','dz.stamp':'Esempio','dos.open':'Apri il dossier','dz.ask':'Vuoi un dossier così su un\'azienda che ti interessa?',
       'ask.label':'Chi stai cercando?','ask.ph':'es. manifatturiere venete che esportano','ask.go':'Leggi','ask.now':'leggo',
       'calc.h':'Fai il conto per il tuo team','calc.p':'Persone che cercano clienti','calc.o':'Ore a settimana, a testa','calc.c':'Costo orario (€)','calc.hy':"ore l'anno",'calc.ey':"l'anno",'calc.note':"Conto indicativo su 42,5 settimane lavorate (1.700 ore l'anno).",'map.p1':'Sostenitore','map.p2':'Influenzatore','map.p3':'Chi firma','map.cap':'Ruoli probabili'
     }
