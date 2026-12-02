@@ -301,20 +301,7 @@ h1,h2,h3,h4,blockquote{text-wrap:balance;hyphens:none}p,li{text-wrap:pretty;hyph
     <div class="hero-copy">
       <p data-i18n="hero.body">Lead research for B2B sales teams. From public business sources (company registers, financial statements, job postings, news) we build a list of up to eighty companies that fit your ideal customer, anywhere in the world: for each one, the reason to get in touch now, where we saw it, and the person to write to. Built for teams selling to manufacturers, service companies and startups.</p>
       <div class="ctas"><a class="btn btn-amber" href="contact.html" data-i18n="nav.cta">Get in touch</a><a class="textlink" href="about.html" data-i18n="hero.cta2">See how it works</a></div>
-      <p class="fine" data-i18n="hero.fine">On the right, how a report reads. The companies are invented.</p>
     </div>
-    <article class="live" id="live" aria-label="Example of a report being read, with invented companies" data-aria-en="Example of a report being read, with invented companies" data-aria-it="Esempio di un report letto in diretta, con aziende inventate">
-      <div class="lv-top"><svg class="lv-mark" viewBox="-80 -64 160 128" aria-hidden="true"><circle r="46" fill="none" stroke="currentColor" stroke-width="9"/><polyline class="l" points="-40,-54 -70,0 -40,54" fill="none" stroke="currentColor" stroke-width="9"/><polyline class="r" points="40,-54 70,0 40,54" fill="none" stroke="currentColor" stroke-width="9"/></svg><b class="lv-title"><span data-sw="live.top">ARGUS · reading now</span><span class="lv-q"></span></b><span class="lv-count" aria-hidden="true"><b>137</b><span data-sw="live.count">companies read</span></span></div>
-      <form class="lv-ask" id="lvAsk" autocomplete="off"><label for="lvQ" class="sw-sr" data-sw="ask.label">Who are you looking for?</label><input id="lvQ" type="text" maxlength="80" data-sw-ph="ask.ph" placeholder="e.g. manufacturers in Veneto that export"><button type="submit" data-sw="ask.go">Read</button></form>
-      <ol class="lv-list" aria-hidden="true"></ol>
-      <dl class="lv-detail">
-        <div class="lv-why"><dt data-sw="live.why">Why now</dt><dd data-k="why"></dd></div>
-        <div><dt data-sw="live.src">Where we saw it</dt><dd data-k="src"></dd></div>
-        <div><dt data-sw="live.who">Who to write to</dt><dd data-k="who"></dd></div>
-        <div><dt data-sw="live.open">How to open</dt><dd data-k="open"></dd></div>
-      </dl>
-      <p class="lv-foot" data-sw="live.foot">Illustrative example · companies invented</p>
-    </article>
   </div>
 </div>
 
@@ -335,15 +322,19 @@ h1,h2,h3,h4,blockquote{text-wrap:balance;hyphens:none}p,li{text-wrap:pretty;hyph
 </section>
 <section class="sw-vs" aria-labelledby="vs-h">
   <div class="wrap">
-    <div class="vs-head"><h2 id="vs-h" data-sw="vs.h">The same company, twice.</h2><p data-sw="vs.sub">Switch between the two to see the difference between a row from a bought list and a row from a SIFT report.</p></div>
-    <div class="vs-seg" role="group" data-sw-al="vs.al" aria-label="Compare"><button type="button" aria-pressed="true" data-v="0" data-sw="vs.at">Bought list</button><button type="button" aria-pressed="false" data-v="100" data-sw="vs.bt">SIFT report</button></div>
+    <div class="vs-head"><h2 id="vs-h" data-sw="vs.h">The same request, two lists.</h2><p data-sw="vs.sub">A bought list filters by sector code and region. ARGUS reads what each company is doing and tells you how closely it matches what you asked for. Pick a request.</p></div>
+    <div class="vs-ctrl">
+      <div class="vs-in" role="group" data-sw-al="vs.inal" aria-label="Pick a request"><button type="button" aria-pressed="true" data-q="0" data-sw="vs.q0">Clients</button><button type="button" aria-pressed="false" data-q="1" data-sw="vs.q1">Competitors</button><button type="button" aria-pressed="false" data-q="2" data-sw="vs.q2">Suppliers</button></div>
+      <div class="vs-seg" role="group" data-sw-al="vs.al" aria-label="Compare"><button type="button" aria-pressed="true" data-v="0" data-sw="vs.at">Bought list</button><button type="button" aria-pressed="false" data-v="100">ARGUS</button></div>
+    </div>
+    <p class="vs-ask"><span data-sw="vs.ask">Your request</span><b id="vsAsk"></b></p>
     <div class="vs" id="vs" style="--x:0%">
-      <div class="vs-l vs-raw"><p class="vs-tag" data-sw="vs.at">Bought list</p><dl><div><dt data-sw="vs.r1">Company</dt><dd data-sw="vs.a1">Brenta Meccanica S.r.l.</dd></div><div><dt data-sw="vs.r2">Profile</dt><dd data-sw="vs.a2">Machine tools · 50-99 employees · Vicenza</dd></div><div><dt data-sw="vs.r3">Why now</dt><dd data-sw="vs.a3">Not stated</dd></div><div><dt data-sw="vs.r4">Source</dt><dd data-sw="vs.a4">Purchased database, last update unknown</dd></div><div><dt data-sw="vs.r5">Who to write to</dt><dd data-sw="vs.a5">An info@ address and the switchboard</dd></div><div><dt data-sw="vs.r6">How to open</dt><dd data-sw="vs.a6">Not stated</dd></div></dl></div>
-      <div class="vs-l vs-sift"><p class="vs-tag" data-sw="vs.bt">SIFT report</p><dl><div><dt data-sw="vs.r1">Company</dt><dd data-sw="vs.b1">Brenta Meccanica · score 91</dd></div><div><dt data-sw="vs.r2">Profile</dt><dd data-sw="vs.b2">Machine tools, Vicenza. Opening a new line.</dd></div><div><dt data-sw="vs.r3">Why now</dt><dd data-sw="vs.b3">Three ads for maintenance technicians in two weeks: a new line is starting up.</dd></div><div><dt data-sw="vs.r4">Source</dt><dd data-sw="vs.b4">&quot;Careers&quot; page, 12 Nov, with the link</dd></div><div><dt data-sw="vs.r5">Who to write to</dt><dd data-sw="vs.b5">Plant manager</dd></div><div><dt data-sw="vs.r6">How to open</dt><dd data-sw="vs.b6">Start from when the new line goes live.</dd></div></dl></div>
+      <div class="vs-l vs-raw" id="vsRaw"></div>
+      <div class="vs-l vs-sift" id="vsSift"></div>
       <div class="vs-handle" aria-hidden="true"><span></span></div>
       <input class="vs-range" type="range" min="0" max="100" value="0" step="1" tabindex="-1" aria-hidden="true">
     </div>
-    <p class="vs-foot" data-sw="vs.foot">Illustrative example · company invented</p>
+    <p class="vs-foot" data-sw="vs.foot">Illustrative example · companies invented</p>
   </div>
 </section>
 <section class="sw-big" aria-labelledby="sw-big-h">

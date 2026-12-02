@@ -6,8 +6,6 @@ header.wrap nav .dl-x{padding:0!important;margin:0!important}
 .step h3 mark{background:none!important;color:inherit}
 .prod:nth-child(3){border:0!important;border-radius:14px!important;background:#EAF5F0!important}
 .prod .note{color:var(--sw-deep)!important;font-size:14px}
-.vs .vs-tag{display:none}
-.vs-l{padding-top:20px!important}
 .reading-wrap:before{display:none}
 
 /* "Non vendiamo liste": titolo a sinistra, testo a destra, niente colonna vuota */
@@ -61,3 +59,81 @@ header.wrap nav .dl-x{padding:0!important;margin:0!important}
 @media(prefers-reduced-motion:reduce){.sw-day i::after{transition:none}}
 header.wrap nav a.btn{gap:0!important}
 .sw-big{padding-bottom:0!important}
+
+/* ---------- Hero senza report: il testo si allinea al rientro di "e ti diciamo perché" ---------- */
+.hero-row{grid-template-columns:1fr!important;margin-top:44px!important}
+.hero-copy{margin-left:clamp(14px,6vw,96px);max-width:780px;padding-top:0!important}
+.hero-copy p{max-width:36em!important}
+
+/* ---------- La stessa richiesta, due liste ---------- */
+.vs-ctrl{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 24px;margin-bottom:22px}
+.vs-ctrl .vs-seg{margin:0}
+.vs-in{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:var(--sw-dark)}
+.vs-in button{min-height:40px;padding:0 18px;border:0;border-radius:999px;background:none;font:600 14px 'Inter',sans-serif;color:#C7F1E0;cursor:pointer;transition:background .25s,color .25s}
+.vs-in button[aria-pressed=true]{background:var(--sw-mint);color:#003D32}
+.vs-in button:focus-visible{outline:2px solid var(--sw-deep);outline-offset:2px}
+.vs-ask{margin:0 0 18px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
+.vs-ask span{font-size:13px;color:#5E726C}
+.vs-ask b{font:500 clamp(19px,1.8vw,24px)/1.3 'Sora',sans-serif;letter-spacing:-.015em;color:var(--sw-ink)}
+.vs{grid-template-rows:repeat(5,auto)!important}
+.vs-l{padding:26px 64px 30px!important}
+.vs-hd{display:grid;grid-template-columns:auto 1fr auto;gap:4px 14px;align-items:baseline;padding-bottom:16px}
+.vs-hd span{font-size:12.5px}
+.vs-hd b{font:600 14.5px/1.35 'Inter',sans-serif}
+.vs-hd em{font-style:normal;font-size:12.5px;text-align:right}
+.vs-row{display:grid;grid-template-columns:minmax(170px,24%) 1fr 92px;gap:24px;align-items:start;padding:17px 0}
+.vs-row p{margin:0}
+.vs-n{font:600 16.5px/1.3 'Sora',sans-serif;letter-spacing:-.01em}
+.vs-n small,.vs-w small{display:block;margin-top:4px;font:400 12.5px/1.4 'Inter',sans-serif;letter-spacing:0}
+.vs-w{font-size:15px;line-height:1.5}
+.vs-s{display:grid;justify-items:end;gap:5px}
+.vs-s b{font:600 26px/1 'Sora',sans-serif;letter-spacing:-.03em}
+.vs-s i{display:block;width:100%;height:4px;border-radius:4px;background:rgba(134,211,186,.2);position:relative;overflow:hidden}
+.vs-s i::after{content:"";position:absolute;inset:0;width:var(--v);background:var(--sw-mint);border-radius:inherit}
+.vs-s small{font-size:11.5px}
+.vs-out{display:inline-block;margin-top:8px;padding:3px 9px;border-radius:999px;border:1px solid var(--sw-mint);font:600 11.5px 'Inter',sans-serif;color:var(--sw-mint)}
+.vs-raw .vs-hd span,.vs-raw .vs-hd em,.vs-raw .vs-n small{color:#7C8986}
+.vs-raw .vs-hd b,.vs-raw .vs-n{color:#3E4A47}
+.vs-raw .vs-row{border-top:1px solid #D3D9D7}
+.vs-raw .vs-w{color:#8A9693}
+.vs-raw .vs-s{color:#9AA5A2}
+.vs-sift .vs-hd span,.vs-sift .vs-hd em{color:#86D3BA}
+.vs-sift .vs-hd b,.vs-sift .vs-n,.vs-sift .vs-w{color:#F7FCFA}
+.vs-sift .vs-n small{color:#86D3BA}
+.vs-sift .vs-w small{color:var(--sw-mint)}
+.vs-sift .vs-s b{color:var(--sw-mint)}
+.vs-sift .vs-s small{color:#86D3BA}
+.vs-sift .vs-row{border-top:1px solid rgba(134,211,186,.2)}
+.vs.swap .vs-row{animation:vsRow .55s var(--sw-ease) both;animation-delay:calc(var(--i)*70ms)}
+.vs.swap .vs-hd b,.vs-ask b{animation:vsRow .45s var(--sw-ease) both}
+@keyframes vsRow{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media(max-width:760px){
+  .vs-ctrl{flex-direction:column;align-items:stretch}
+  .vs-in,.vs-seg{display:grid!important;grid-auto-flow:column;grid-auto-columns:1fr}
+  .vs-in button,.vs-seg button{padding:0 8px}
+  .vs-l{padding:20px 18px 22px!important}
+  .vs-hd{grid-template-columns:1fr}.vs-hd em{text-align:left}
+  .vs-row{grid-template-columns:1fr auto;gap:8px 14px;padding:14px 0}
+  .vs-w{grid-column:1/-1;grid-row:2}
+  .vs-s{grid-column:2;grid-row:1;min-width:56px}
+  .vs-s b{font-size:22px}
+}
+@media(prefers-reduced-motion:reduce){.vs.swap .vs-row,.vs.swap .vs-hd b,.vs-ask b{animation:none}}
+
+/* ---------- Telefono ---------- */
+@media(max-width:760px){
+  .hero-copy{margin-left:0}
+  .hero h1 span{text-wrap:balance}
+  .hero .ctas{min-height:0!important;padding:14px!important;gap:6px!important}
+  .frags{flex-direction:row!important;flex-wrap:wrap!important;gap:8px!important;justify-content:flex-start!important}
+  .frags li{width:auto!important;font-size:15px!important;padding:8px 14px!important}
+  .frags li.plus{display:none!important}
+  .vs{display:block!important}
+  .vs:not(.is-arg) .vs-sift,.vs.is-arg .vs-raw{display:none!important}
+  .vs-sift{clip-path:none!important}
+  .vs-l{display:block!important;animation:vsRow .4s var(--sw-ease) both}
+  .sw-calc-in{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;align-items:end}
+  .sw-calc label span{font-size:12px!important;line-height:1.3}
+  .sw-calc input{padding:0 10px!important;font-size:16px!important}
+}
+@media(max-width:760px) and (prefers-reduced-motion:reduce){.vs-l{animation:none}}
