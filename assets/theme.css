@@ -587,3 +587,6 @@ button.nav-hamburger{border:0;background:transparent;-webkit-appearance:none;app
 footer .f-claim{display:flex;align-items:center;gap:12px;margin:26px 0 18px!important;font:600 12px/1.4 "Sora",sans-serif!important;letter-spacing:.18em;text-transform:uppercase;color:#5CF2B4!important;max-width:none!important}
 footer .f-claim::before{content:"";flex:none;width:28px;height:2px;border-radius:2px;background:#5CF2B4}
 footer .f-claim+p{margin-top:0!important}
+/* tabelle legali: scorrono dentro la pagina sugli schermi stretti */
+.legal table{display:block;max-width:100%;overflow-x:auto}
+@media(min-width:900px){footer .f-claim{white-space:nowrap;letter-spacing:.14em}}

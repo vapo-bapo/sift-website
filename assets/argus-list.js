@@ -1,6 +1,6 @@
 /* SIFT · lista ARGUS d'esempio (pagina Prodotti). Aziende, segnali e fonti inventati. Nessuna richiesta di rete. */
 (function(){
-  var root=document.getElementById('al');if(!root)return;
+  var root=document.getElementById('lista');if(!root)return;
   function lang(){return (document.documentElement.lang||'en').slice(0,2)==='it'?'it':'en';}
   function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
   var D={
@@ -41,7 +41,7 @@
     root.innerHTML='<div class="subbrief-head al-hd"><span class="subbrief-badge">'+esc(d.flag)+'</span><h3>'+esc(d.head)+'</h3></div>'+
       '<article class="al-sheet"><header class="al-top"><span class="al-brand">'+esc(d.brand)+'</span><span class="al-meta">'+esc(d.meta)+'</span></header>'+
       '<div class="al-ask"><span class="al-k">'+esc(d.askL)+'</span><p>'+esc(d.ask)+'</p><ul class="al-chips">'+d.chips.map(function(c){return '<li>'+esc(c)+'</li>';}).join('')+'</ul></div>'+
-      '<p class="al-sum"><b>'+d.rows.length+'</b> '+esc(d.sum[0])+' '+esc(d.sum[1])+' <b>'+(1240).toLocaleString(loc)+'</b> '+esc(d.sum[2])+'<span>'+esc(d.sum[3])+' 60</span></p>'+
+      '<p class="al-sum"><b>'+d.rows.length+'</b> '+esc(d.sum[0])+' '+esc(d.sum[1])+' <b>'+(lang()==='it'?'1.240':'1,240')+'</b> '+esc(d.sum[2])+'<span>'+esc(d.sum[3])+' 60</span></p>'+
       '<div class="al-table" role="table"><div class="al-row al-th" role="row">'+['#'].concat(d.cols).map(function(c){return '<span role="columnheader">'+esc(c)+'</span>';}).join('')+'</div>'+
       d.rows.map(function(r,i){return '<div class="al-row" role="row"><span class="al-n" role="cell">'+(i+1)+'</span>'+
         '<span class="al-co" role="cell"><b>'+esc(r[0])+'</b><small>'+esc(r[1])+'</small></span>'+

@@ -164,3 +164,6 @@ header.wrap nav a.btn{gap:0!important}
 footer .f-claim{display:flex;align-items:center;gap:12px;margin:26px 0 18px!important;font:600 12px/1.4 "Sora",sans-serif!important;letter-spacing:.18em;text-transform:uppercase;color:#5CF2B4!important;max-width:none!important}
 footer .f-claim::before{content:"";flex:none;width:28px;height:2px;border-radius:2px;background:#5CF2B4}
 footer .f-claim+p{margin-top:0!important}
+@media(min-width:600px) and (max-width:900px){.steps{grid-template-columns:1fr 1fr!important;gap:8px 32px!important}}
+@media(min-width:900px){footer .f-claim{white-space:nowrap;letter-spacing:.14em}}
+@media(max-width:400px){.sv-cap{font-size:10.5px}.sv-cap>span:last-child{display:none}}

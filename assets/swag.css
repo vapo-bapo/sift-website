@@ -451,3 +451,5 @@ footer .dl-x{color:inherit!important;padding:0!important}
   .al-src{grid-column:1/-1}
   .al-sum span{margin-left:0;width:100%}
 }
+@media(max-width:560px){.dz-tabs{display:grid;grid-template-columns:1fr 1fr;overflow:visible;gap:2px;border-bottom:0}.dz-tabs button{white-space:normal;justify-content:flex-start;border-bottom:1px solid var(--pl)}}
+@media(max-width:860px){.pg-products #lynx .sw-map{max-width:340px;margin-inline:auto}}
