@@ -172,8 +172,7 @@
   }
 
   /* Il dossier che si apre, con un leggero movimento seguendo il mouse */
-  var dos=document.getElementById('dossier');
-  if(dos){
+  document.querySelectorAll('.dossier').forEach(function(dos){
     var cover=dos.querySelector('.ds-cover'),stage=dos.querySelector('.ds-stage');
     function openD(){dos.classList.add('open');}
     if(cover)cover.addEventListener('click',openD);
@@ -185,7 +184,7 @@
         stage.style.setProperty('--ry',(x*5).toFixed(2)+'deg');stage.style.setProperty('--rx',(-y*4).toFixed(2)+'deg');});
       dos.addEventListener('mouseleave',function(){stage.style.removeProperty('--ry');stage.style.removeProperty('--rx');});
     }
-  }
+  });
 
   /* Come funziona: barra di avanzamento del report che si riempie con lo scorrimento */
   var tl=document.getElementById('swTl');

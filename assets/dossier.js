@@ -120,6 +120,6 @@
     window.addEventListener('afterprint',done);
     setTimeout(function(){window.print();},60);
   };
-  var pb=document.querySelector('.dz-print');if(pb)pb.addEventListener('click',window.__dzPrint);
+  var pb=document.querySelector('.dz-print:not(.az-print)');if(pb)pb.addEventListener('click',window.__dzPrint);
   new MutationObserver(function(){render(false);}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 })();

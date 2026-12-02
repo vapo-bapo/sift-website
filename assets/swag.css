@@ -415,7 +415,7 @@ footer .dl-x{color:inherit!important;padding:0!important}
 
 /* ---------- Prodotti: lista ARGUS d'esempio ---------- */
 .al{scroll-margin-top:120px;margin-bottom:clamp(56px,7vw,96px)}
-#dossier{scroll-margin-top:120px}
+#dossier,#argus-report,#sample{scroll-margin-top:120px}
 .al-sheet{--pl:#DCEBE4;--pm:#5E726C;--pi:#0B2A23;--pe:#00775D;background:#FCFEFD;border:1px solid var(--pl);border-radius:14px;padding:clamp(20px,3vw,36px);color:var(--pi);box-shadow:0 1px 0 #fff inset,0 6px 0 -3px #F1F8F5,0 6px 0 -2px var(--pl),0 12px 0 -6px #EEF6F2,0 12px 0 -5px var(--pl),0 40px 70px -40px rgba(0,61,50,.35)}
 .al-top{display:flex;justify-content:space-between;gap:16px;padding-bottom:14px;border-bottom:2px solid var(--pe);font-size:12.5px;color:var(--pm)}
 .al-brand{font:600 14px 'Sora',sans-serif;color:var(--pe)}
@@ -453,3 +453,63 @@ footer .dl-x{color:inherit!important;padding:0!important}
 }
 @media(max-width:560px){.dz-tabs{display:grid;grid-template-columns:1fr 1fr;overflow:visible;gap:2px;border-bottom:0}.dz-tabs button{white-space:normal;justify-content:flex-start;border-bottom:1px solid var(--pl)}}
 @media(max-width:860px){.pg-products #lynx .sw-map{max-width:340px;margin-inline:auto}}
+
+/* ---------- report ARGUS d'esempio (02/12/2026) ---------- */
+.rep-sec{background:var(--bg-secondary,#EEF6F2);border-top:1px solid var(--border,#D5E8DF);border-bottom:1px solid var(--border,#D5E8DF)}
+.dossier-a .ds-tab{background:#F2B544;color:#3A2600}
+.dossier-a .ds-cover{background:linear-gradient(135deg,#0A5143 0%,#063A30 100%)}
+.az-ask{padding:16px 18px;border-radius:12px;background:#EAF5F0;margin-bottom:20px}
+.az-k{font:600 12px 'Sora',sans-serif;color:var(--pe)}
+.az-ask p{margin:6px 0 0;font:500 clamp(16px,1.5vw,19px)/1.35 'Sora',sans-serif;letter-spacing:-.01em}
+.az-fun{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:10px}
+.az-fun li{display:grid;grid-template-columns:92px 1fr;grid-template-rows:auto auto auto;column-gap:14px;align-items:baseline}
+.az-fun b{grid-row:1/3;font:600 30px/1 'Sora',sans-serif;letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:var(--pi)}
+.az-fun span{font:600 14px 'Sora',sans-serif}
+.az-fun small{grid-column:2;font-size:12px;color:var(--pm)}
+.az-fun i{grid-column:1/-1;height:8px;margin-top:6px;border-radius:6px;background:#E3F0EA;position:relative;overflow:hidden}
+.az-fun i::after{content:"";position:absolute;inset:0;width:0;background:#9FD9C4;border-radius:6px;transition:width 1.2s var(--sw-ease) .3s}
+.az-fun .f2 i::after{background:var(--pe)}.az-fun .f2 b{color:var(--pe)}
+.dossier.open .az-fun i::after,#dzPrint .az-fun i::after{width:var(--v)}
+.az-bars{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.az-bars li{display:grid;grid-template-columns:minmax(96px,150px) 1fr 26px;align-items:center;gap:10px;font-size:13px;color:var(--pi)}
+.az-bars i{height:10px;border-radius:6px;background:#E3F0EA;overflow:hidden}
+.az-bars i b{display:block;height:100%;width:0;border-radius:6px;background:var(--pe);transition:width 1.2s var(--sw-ease) .4s}
+.az-bars li:first-child i b{background:linear-gradient(90deg,var(--pe),#3FE0A9)}
+.dossier.open .az-bars i b,#dzPrint .az-bars i b{width:var(--v)}
+.az-bars em{font:600 13px 'Sora',sans-serif;font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.dz-score .az-bars li{grid-template-columns:52px 1fr 22px;font-size:12px;color:var(--pm)}
+.az-th{font-size:12px;color:var(--pm);display:inline-flex;align-items:center;gap:6px}
+.az-th::before{content:"";width:2px;height:12px;background:var(--pi)}
+.az .al-row{grid-template-columns:24px minmax(150px,1.1fr) 96px minmax(0,2fr) minmax(110px,.85fr);gap:14px;padding:11px 0}
+.az .al-why{font-size:13.5px}.az .al-co b{font-size:14.5px}
+.az-c3{grid-template-columns:1fr 1fr;margin-bottom:20px}
+.az-prio{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.az-prio li{position:relative;background:#fff;border:1px solid var(--pl);border-radius:14px;padding:16px 16px 14px;display:grid;grid-template-columns:1fr auto;gap:6px 10px;align-content:start}
+.az-prio li:first-child{border:2px solid var(--pe);box-shadow:6px 6px 0 -1px #F2B544}
+.az-when{grid-column:1/-1;justify-self:start;font:600 11.5px 'Sora',sans-serif;color:var(--pe);background:#EAF6F0;border-radius:999px;padding:3px 10px}
+.az-prio li:first-child .az-when{background:var(--sw-dark,#063A30);color:var(--sw-mint,#6FEBBD)}
+.az-prio b{font:600 16px/1.25 'Sora',sans-serif;letter-spacing:-.01em}
+.az-sc{font:600 16px 'Sora',sans-serif;color:var(--pe)}
+.az-prio p{grid-column:1/-1;margin:2px 0 0;font-size:13.5px;line-height:1.5}
+.az-seg{margin:0 0 18px}.az-prio+.az-seg{margin-top:22px}
+.az-segbar{display:flex;gap:4px;border-radius:12px;overflow:hidden}
+.az-segbar span{min-width:0;display:flex;flex-direction:column;gap:2px;padding:10px 12px;font-size:12px;line-height:1.3;color:#0B2A23;background:#DDF0E7}
+.az-segbar b{font:600 20px/1 'Sora',sans-serif;letter-spacing:-.03em}
+.az-segbar .s0{background:var(--pe);color:#fff}.az-segbar .s1{background:#9FD9C4}
+@media(max-width:560px){.az-segbar{flex-direction:column}.az-segbar span{flex:none!important}}
+@media(max-width:860px){
+  .az .al-row{grid-template-columns:1fr auto;gap:6px 14px}
+  .az-c3,.az-prio{grid-template-columns:1fr}
+}
+@media(max-width:560px){.az-fun li{grid-template-columns:74px 1fr}.az-fun b{font-size:24px}.az-bars li{grid-template-columns:minmax(80px,110px) 1fr 24px;font-size:12px}}
+@media print{
+  #dzPrint .az-prio{grid-template-columns:repeat(3,1fr)!important}#dzPrint .az-prio li:first-child{box-shadow:none}
+  #dzPrint .az .dz-cols{grid-template-columns:1.4fr 1fr!important;gap:24px}
+  #dzPrint .az-c3{grid-template-columns:1fr 1fr!important}
+  #dzPrint .az-segbar{flex-direction:row!important}#dzPrint .az-segbar span{flex:initial}
+  #dzPrint .az .al-row{grid-template-columns:16px 1.1fr 64px 2fr .9fr!important;gap:10px!important;padding:6px 0!important}
+  #dzPrint .az .al-th{display:grid!important}#dzPrint .az .al-n{display:block!important}
+  #dzPrint .az .al-co,#dzPrint .az .al-af,#dzPrint .az .al-why,#dzPrint .az .al-src{grid-column:auto!important;grid-row:auto!important}
+  #dzPrint .az .al-af{justify-items:start!important;min-width:0!important}#dzPrint .az .al-af i{width:100%!important}
+  #dzPrint .az .al-co b{font-size:10pt}#dzPrint .az .al-co small,#dzPrint .az .al-src{font-size:8pt}#dzPrint .az .al-why{font-size:9pt}#dzPrint .az .al-af b{font-size:12pt}
+}
