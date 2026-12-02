@@ -1,0 +1,87 @@
+/* SIFT · home, passata di regia (dicembre 2026).
+   Una scala di spazi, due curvature (20px per i contenitori, pillola per le azioni), niente cornici pesanti,
+   un solo colore d'accento nei titoli (quello dell'hero). Il resto sta calmo. Solo index.html. */
+:root{--h-sec:clamp(88px,9vw,136px);--h-r:20px;--h-line:rgba(6,36,30,.12)}
+
+/* barra di navigazione: bordo sottile al posto della cornice spessa */
+header.wrap nav{border:1px solid rgba(111,235,189,.22)!important;border-radius:var(--h-r)!important;min-height:76px!important;margin-top:20px!important;box-shadow:0 18px 40px -28px rgba(0,61,50,.6)}
+header.wrap nav .links a.btn,.btn{border-radius:999px!important}
+
+/* hero: pulsanti liberi, senza riquadro intorno */
+.hero .ctas{background:none!important;border:0!important;min-height:0!important;padding:0!important;gap:28px!important;max-width:none!important;margin-top:36px!important}
+.hero .ctas .textlink{color:var(--sw-ink)!important}
+.hero .fine{margin-top:20px}
+.live{border-width:1px!important;border-radius:var(--h-r)!important;box-shadow:0 40px 80px -40px rgba(0,61,50,.55)}
+.lv-ask input,.lv-ask button{border-radius:12px!important}
+
+/* titoli: il colore d'accento resta solo nell'hero; altrove il contrasto lo fa il peso */
+.read h2 span,.guar h2 span,.cta h2 span{background:none!important;-webkit-text-fill-color:currentColor!important;color:inherit!important;font-weight:400}
+.step h3 mark{background:none!important;color:inherit}
+
+/* fasce scure: bordi dritti, niente diagonali */
+svg.div{display:none!important}
+.div+.band,.band+.div{margin-top:0!important}
+
+/* "Non vendiamo liste": titolo a sinistra, testo a destra, niente colonna vuota */
+.read-top{padding-top:var(--h-sec)!important;align-items:end}
+.read-top>div:first-child{display:contents}
+.read-top>div[aria-hidden]{display:none}
+.read h2{grid-column:1}
+.read .lead{grid-column:2;margin:0!important;max-width:none!important;font-size:17px;line-height:1.65}
+.compare{margin-top:64px!important;padding:40px 0 var(--h-sec)!important}
+.reading-wrap:before{display:none}
+.reading-wrap{margin-top:32px!important}
+.reading{max-width:30em}
+
+/* confronto */
+.sw-vs{padding:var(--h-sec) 0 0!important}
+.vs{border-radius:var(--h-r)!important}
+.vs .vs-tag{display:none}
+.vs-l{padding-top:20px!important}
+
+/* 290: numero e frase allineati in alto, calcolatore come fascia sotto */
+.sw-big{padding:var(--h-sec) 0!important}
+.sw-big .wrap{align-items:start!important;row-gap:56px!important}
+.sw-big-txt{padding-top:10px}
+.sw-line{height:3px!important}
+.sw-calc{grid-column:1/-1;margin:0!important;border:0!important;border-radius:var(--h-r)!important;background:#EAF5F0!important;padding:28px 32px!important;display:grid;grid-template-columns:200px 1fr auto;gap:12px 40px;align-items:end}
+.sw-calc-h{grid-row:1/3;align-self:center;margin:0!important;font-size:19px!important;line-height:1.25}
+.sw-calc-in{grid-column:2}
+.sw-calc input{background:#fff!important;border-color:#CFE5DC!important;border-radius:12px!important}
+.sw-calc-out{grid-column:3;grid-row:1;margin:0!important;flex-direction:column;gap:2px!important;align-items:flex-start}
+.sw-calc-note{grid-column:2/-1;margin:0!important}
+
+/* sezioni chiare: stesso respiro */
+.sec{padding:var(--h-sec) 0 0!important}
+.wrap>.sec:last-of-type{padding-bottom:var(--h-sec)!important}
+.steps{padding-bottom:0!important}
+
+/* prodotti: COLLAB su fondo tinto, niente tratteggio, nota nel colore del marchio */
+.prod:nth-child(3){border:0!important;border-radius:var(--h-r)!important;background:#EAF5F0!important}
+.prod .note{color:var(--sw-deep)!important;font-size:14px}
+
+/* garanzie */
+.guar{padding-top:var(--h-sec)!important;padding-bottom:var(--h-sec)!important}
+
+/* chi siamo: niente striscia laterale, stessa curvatura */
+.who .lead-card:before{display:none!important}
+.who .lead-card,.who .side{border-radius:var(--h-r)!important}
+.who .side{border-color:var(--h-line)!important;background:#fff}
+
+/* invito finale: stesso verde del footer, separato da una riga */
+.cta{background:var(--graphite)!important;border-bottom:1px solid rgba(134,211,186,.16)}
+.cta .wrap{padding-top:var(--h-sec)!important;padding-bottom:var(--h-sec)!important;align-items:flex-end!important}
+.cta h2 span{display:inline!important}
+
+@media(max-width:860px){
+  .read-top{grid-template-columns:1fr!important;gap:28px!important}
+  .read .lead{grid-column:1}
+  .sw-calc{grid-template-columns:1fr;padding:22px 20px!important}
+  .sw-calc-h,.sw-calc-in,.sw-calc-out,.sw-calc-note{grid-column:1;grid-row:auto}
+  .sw-calc-out{flex-direction:row;gap:4px 24px!important}
+  .cta .wrap{align-items:flex-start!important}
+}
+@media(max-width:600px){header.wrap nav{margin-top:12px!important;min-height:64px!important}}
+header.wrap nav .dl-x{padding:0!important;margin:0!important}
+.hero-row{align-items:center!important}
+.sw-big{padding-bottom:0!important}
