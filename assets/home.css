@@ -59,3 +59,5 @@ header.wrap nav .dl-x{padding:0!important;margin:0!important}
   .sw-calc-out{flex-direction:row;gap:4px 24px!important;flex-wrap:wrap}
 }
 @media(prefers-reduced-motion:reduce){.sw-day i::after{transition:none}}
+header.wrap nav a.btn{gap:0!important}
+.sw-big{padding-bottom:0!important}
