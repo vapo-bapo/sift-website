@@ -445,5 +445,10 @@ if(sl!=='en')applyLang(sl);
 <script src="assets/swag.js" defer></script>
 <script src="/assets/cookie-notice.js" defer></script>
 <script src="assets/stato.js" defer></script>
+<script>/* Accesso nascosto al gioco: tre clic rapidi sul logo della home aprono la pagina 404 con "Setaccia". Un clic solo torna in cima, come prima. */
+(function(){var a=document.querySelector('header .logo');if(!a)return;var n=0,t=null;
+a.addEventListener('click',function(e){e.preventDefault();n++;clearTimeout(t);
+  if(n>=3){n=0;location.href='404.html#gioca';return;}
+  t=setTimeout(function(){n=0;window.scrollTo({top:0,behavior:'smooth'});},420);});})();</script>
 </body>
 </html>
