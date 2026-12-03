@@ -42,39 +42,39 @@ kbd{font:600 12px Inter,system-ui,sans-serif;border:1px solid rgba(134,211,186,.
 </head><body>
 <header class="top"><a href="/index.html" aria-label="SIFT home">SIFT</a><div class="lg"><button type="button" data-l="en" aria-pressed="true">EN</button><button type="button" data-l="it" aria-pressed="false">IT</button></div></header>
 <main class="wrap">
-  <p class="k" data-t="k">404</p>
-  <h1><span class="h1a" data-t="h1">We couldn't find this page.</span> <span data-t="h2">We find companies, though.</span></h1>
-  <p class="lead" data-t="lead">While you head back, try doing our job: keep the sieve under the companies that match the profile, and shake it when it clogs.</p>
+  <p class="k" data-t="k">Error 404</p>
+  <h1><span class="h1a" data-t="h1">This page doesn't exist.</span> <span data-t="h2">The right companies do.</span></h1>
+  <p class="lead" data-t="lead">While you're here, do our job for a minute: keep the matching companies and throw the rest away.</p>
   <div class="game" id="game" tabindex="-1">
     <canvas id="c" role="img" data-ta="cv" aria-label="Sift game"></canvas>
     <div class="hud" aria-hidden="true"><span><span data-t="hs">On the list</span><b id="hScore">0</b></span><span class="lives" id="hLives"><i></i><i></i><i></i></span><span><span data-t="hl">Level</span><b id="hLvl">1</b></span></div>
     <div class="screen" id="sStart">
       <div>
         <h2 data-t="name">Sift</h2>
-        <p data-t="intro">Companies fall from the top. The number is their affinity with the profile: the threshold is 60.</p>
+        <p data-t="intro">Companies fall from the top. The number is their affinity with the profile: 60 and above is a match.</p>
         <div class="rules">
-          <span class="dot g">82</span><span data-t="r1">Matching: catch it with the sieve and it goes on the list. Miss it and you lose an opportunity.</span>
-          <span class="dot b">34</span><span data-t="r2">Below threshold: it stays on the mesh and clogs it. Three, and nothing gets through.</span>
-          <span><kbd data-t="space">Space</kbd></span><span data-t="r3">Shake the sieve to throw them off. On a phone: double tap.</span>
-          <span><kbd>&larr; &rarr;</kbd></span><span data-t="r4">Move the sieve. Mouse or finger work too.</span>
+          <span class="dot g">82</span><span data-t="r1">60 and above: catch it with the sieve and it goes on the list. Let it drop and you lose a life.</span>
+          <span class="dot b">34</span><span data-t="r2">Below 60: it stays on the mesh. With three on it the sieve is clogged and bounces everything off, good ones too.</span>
+          <span><kbd data-t="space">Space</kbd></span><span data-t="r3">Shake the sieve to empty it. On a phone: double tap.</span>
+          <span><kbd>&larr; &rarr;</kbd></span><span data-t="r4">Move the sieve with the arrows, mouse or finger. The longer you last, the faster they fall.</span>
         </div>
-        <div class="btns"><button class="btn p" id="bStart" type="button" data-t="start">Start</button></div>
+        <div class="btns"><button class="btn p" id="bStart" type="button" data-t="start">Play</button></div>
       </div>
     </div>
     <div class="screen" id="sEnd" hidden>
       <div>
         <p style="margin-top:0" data-t="found">You found</p>
         <div class="big" id="eScore">0</div>
-        <p id="eLine" data-t="eline">matching companies. We find up to eighty, each with its reason and source.</p>
-        <div class="btns"><button class="btn p" id="bAgain" type="button" data-t="again">Try again</button><a class="btn s" href="/contact.html" data-t="contact">Get in touch</a></div>
+        <p id="eLine" data-t="eline">matching companies. We deliver up to eighty per list, each with its reason and source.</p>
+        <div class="btns"><button class="btn p" id="bAgain" type="button" data-t="again">Play again</button><a class="btn s" href="/contact.html" data-t="contact">Get in touch</a></div>
       </div>
     </div>
   </div>
   <p style="margin-top:22px"><a class="home" href="/index.html" data-t="home">Back to the home page</a><a class="home" href="/products.html" data-t="prod">See the products</a></p>
 </main>
 <script>
-var TX={en:{title:'Page not found | SIFT',k:'404',h1:"We couldn't find this page.",h2:'We find companies, though.',lead:'While you head back, try doing our job: keep the sieve under the companies that match the profile, and shake it when it clogs.',cv:'Sift game',hs:'On the list',hl:'Level',name:'Sift',intro:'Companies fall from the top. The number is their affinity with the profile: the threshold is 60.',r1:'Matching: catch it with the sieve and it goes on the list. Miss it and you lose an opportunity.',r2:'Below threshold: it stays on the mesh and clogs it. Three, and nothing gets through.',space:'Space',r3:'Shake the sieve to throw them off. On a phone: double tap.',r4:'Move the sieve. Mouse or finger work too.',start:'Start',found:'You found',eline:'matching companies. We find up to eighty, each with its reason and source.',again:'Try again',contact:'Get in touch',home:'Back to the home page',prod:'See the products',plus:'+1 on the list',miss:'Opportunity lost',clogK:'Clogged: press space',clogT:'Clogged: double tap'},
- it:{title:'Pagina non trovata | SIFT',k:'404',h1:"Questa pagina non l'abbiamo trovata.",h2:'Le aziende sì.',lead:'Mentre torni dove volevi, prova a fare il nostro lavoro: tieni il setaccio sotto le aziende in linea con il profilo, e scuotilo quando si intasa.',cv:'Gioco Setaccia',hs:'In lista',hl:'Livello',name:'Setaccia',intro:"Dall'alto cadono aziende. Il numero è la loro affinità con il profilo: la soglia è 60.",r1:"In linea: prendila col setaccio e passa in lista. Se ti scappa, perdi un'occasione.",r2:'Fuori soglia: resta sulla trama e la intasa. Tre e il setaccio non lascia più passare niente.',space:'Spazio',r3:'Scuoti il setaccio e le spari via. Col dito: tocca due volte.',r4:'Muovi il setaccio. Va bene anche il mouse o il dito.',start:'Inizia',found:'Hai trovato',eline:'aziende in linea. Noi ne troviamo fino a ottanta, con il motivo e la fonte per ognuna.',again:'Riprova',contact:'Contattaci',home:'Torna alla home',prod:'Guarda i prodotti',plus:'+1 in lista',miss:'Occasione persa',clogK:'Intasato: premi spazio',clogT:'Intasato: tocca due volte'}};
+var TX={en:{title:'Page not found | SIFT',k:'Error 404',h1:'This page doesn\'t exist.',h2:'The right companies do.',lead:'While you\'re here, do our job for a minute: keep the matching companies and throw the rest away.',cv:'Sift game',hs:'On the list',hl:'Level',name:'Sift',intro:'Companies fall from the top. The number is their affinity with the profile: 60 and above is a match.',r1:'60 and above: catch it with the sieve and it goes on the list. Let it drop and you lose a life.',r2:'Below 60: it stays on the mesh. With three on it the sieve is clogged and bounces everything off, good ones too.',space:'Space',r3:'Shake the sieve to empty it. On a phone: double tap.',r4:'Move the sieve with the arrows, mouse or finger. The longer you last, the faster they fall.',start:'Play',found:'You found',eline:'matching companies. We deliver up to eighty per list, each with its reason and source.',again:'Play again',contact:'Get in touch',home:'Back to the home page',prod:'See the products',plus:'+1 on the list',miss:'Lost',clogK:'Clogged: press space to empty it',clogT:'Clogged: double tap to empty it',faster:'Faster'},
+ it:{title:'Pagina non trovata | SIFT',k:'Errore 404',h1:'Questa pagina non esiste.',h2:'Le aziende giuste sì.',lead:'Già che sei qui, prova a fare il nostro lavoro per un minuto: tieni le aziende in linea e butta via le altre.',cv:'Gioco Setaccia',hs:'In lista',hl:'Livello',name:'Setaccia',intro:'Dall\'alto cadono aziende. Il numero è la loro affinità con il profilo: da 60 in su sono in linea.',r1:'Da 60 in su: prendila con il setaccio e finisce in lista. Se la lasci cadere perdi una vita.',r2:'Sotto 60: resta sulla trama. Con tre sopra il setaccio è intasato e respinge tutto, anche le buone.',space:'Spazio',r3:'Scuoti il setaccio e lo svuoti. Da telefono tocca due volte.',r4:'Muovi il setaccio con le frecce, il mouse o il dito. Più vai avanti, più cadono veloci.',start:'Gioca',found:'Hai trovato',eline:'aziende in linea. Noi ne consegniamo fino a ottanta per lista, ognuna con il motivo e la fonte.',again:'Gioca ancora',contact:'Contattaci',home:'Torna alla home',prod:'Guarda i prodotti',plus:'+1 in lista',miss:'Persa',clogK:'Intasato: premi spazio per svuotarlo',clogT:'Intasato: tocca due volte per svuotarlo',faster:'Più veloce'}};
 var LANG='en';try{if(localStorage.getItem('sift-lang')==='it')LANG='it'}catch(e){}
 function T(){return TX[LANG]}
 function applyLang(l){LANG=l;try{localStorage.setItem('sift-lang',l)}catch(e){}document.documentElement.lang=l;document.title=T().title;
@@ -98,30 +98,33 @@ applyLang(LANG);
   function reset(){items=[];fx=[];score=0;lives=3;lvl=1;tSpawn=0;clock=0;S.load=[];S.clog=0;S.x=W/2;disp.fill(0);vel.fill(0);hud()}
   function hud(){hScore.textContent=score;hLvl.textContent=lvl;for(var i=0;i<3;i++)hLives[i].className=i<lives?'':'off'}
   function spawn(){var good=Math.random()<.42,a=good?60+Math.round(Math.random()*35):8+Math.round(Math.random()*48);
-    var sp=(1.1+lvl*.22)*(.85+Math.random()*.3);items.push({x:30+Math.random()*(W-60),y:-20,vy:sp,vx:(Math.random()-.5)*.4,a:a,good:a>=THR,r:good?17:15,st:0,t:0})}
+    var sp=1.1*spd()*(.85+Math.random()*.3);items.push({x:30+Math.random()*(W-60),y:-20,vy:sp,vx:(Math.random()-.5)*.4,a:a,good:a>=THR,r:good?17:15,st:0,t:0})}
   function poke(f){for(var i=0;i<N;i++)vel[i]+=f*Math.sin(i/(N-1)*Math.PI)}
+  function spd(){return Math.min(3.4,1+clock/38)}
   function shake(){if(state!=='play')return;S.shake=1;poke(-5);
     S.load.forEach(function(o){o.st=3;o.vy=-(5+Math.random()*3);o.vx=(Math.random()-.5)*6});S.load=[];S.clog=0}
   function step(dt){
-    clock+=dt;lvl=1+Math.floor(clock/18);
+    clock+=dt;var nl=1+Math.floor(clock/15);if(nl!==lvl){lvl=nl;hud();fx.push({k:'lvl',x:W/2,y:H*.38,t:0})}
     var target=null;if(keys.l)S.vx-=1.4;if(keys.r)S.vx+=1.4;S.vx*=.82;S.x+=S.vx;
     if(ptr!==null){S.x+=(ptr-S.x)*.25}
     S.x=Math.max(S.w/2,Math.min(W-S.w/2,S.x));
     for(var i=0;i<N;i++){var l=i?disp[i-1]:0,r=i<N-1?disp[i+1]:0;vel[i]+=(l+r-2*disp[i])*.35-disp[i]*.05;vel[i]*=.9}
     for(i=0;i<N;i++)disp[i]+=vel[i];
     S.shake*=.9;
-    tSpawn-=dt;if(tSpawn<=0){spawn();tSpawn=Math.max(.38,1.15-lvl*.08)*(0.7+Math.random()*.6)}
+    tSpawn-=dt;if(tSpawn<=0){spawn();tSpawn=Math.max(.3,1.15/(1+clock/55))*(0.7+Math.random()*.6)}
     var left=S.x-S.w/2,right=S.x+S.w/2;
     for(i=items.length-1;i>=0;i--){var o=items[i];o.t+=dt;
       if(o.st===0){o.x+=o.vx;o.y+=o.vy;
         if(o.y+o.r>=S.y-6&&o.y<S.y+8&&o.x>left-4&&o.x<right+4){
-          if(o.good&&S.clog<3){o.st=1;o.tx=o.x;poke(1.2)}
-          else{o.st=2;o.off=o.x-S.x;S.load.push(o);S.clog=S.load.length;poke(1.6);if(o.good){} }
+          if(S.clog>=3){o.st=4;o.vy=-(2.2+Math.random()*1.5);o.vx=(o.x<S.x?-1:1)*(2.2+Math.random()*1.6);poke(.8)}
+          else if(o.good){o.st=1;o.tx=o.x;poke(1.2)}
+          else{o.st=2;o.off=o.x-S.x;S.load.push(o);S.clog=S.load.length;poke(1.6)}
         }else if(o.y-o.r>H){if(o.good){lives--;fx.push({k:'miss',x:o.x,y:H-10,t:0});hud();if(lives<=0)end()}items.splice(i,1)}}
       else if(o.st===1){o.x+=(S.x+(o.tx-S.x)*.0-o.x)*.2;o.y+=1.6;if(o.y>S.y+28){score++;hud();fx.push({k:'ok',x:o.x,y:S.y,t:0,a:o.a});items.splice(i,1)}}
       else if(o.st===2){o.x=S.x+o.off;o.y=S.y-o.r-4+disp[Math.round((o.off+S.w/2)/S.w*(N-1))]}
-      else if(o.st===3){o.vy+=.25;o.x+=o.vx;o.y+=o.vy;if(o.y>H+40||o.x<-40||o.x>W+40)items.splice(i,1)}}
-    fx.forEach(function(f){f.t+=dt});fx=fx.filter(function(f){return f.t<.9});
+      else if(o.st===3){o.vy+=.25;o.x+=o.vx;o.y+=o.vy;if(o.y>H+40||o.x<-40||o.x>W+40)items.splice(i,1)}
+      else if(o.st===4){o.vy+=.22;o.x+=o.vx;o.y+=o.vy;if(o.y-o.r>H||o.x<-30||o.x>W+30){if(o.good){lives--;fx.push({k:'miss',x:Math.max(40,Math.min(W-40,o.x)),y:H-10,t:0});hud();if(lives<=0)end()}items.splice(i,1)}}}
+    fx.forEach(function(f){f.t+=dt});fx=fx.filter(function(f){return f.t<(f.k==='lvl'?1.4:.9)});
   }
   function drawSieve(){var left=S.x-S.w/2,A=7,cells=7,clogged=S.clog>=3;
     for(var s=-1;s<=1;s+=2){ctx.beginPath();for(var i=0;i<N;i++){var x=left+i/(N-1)*S.w,ph=Math.abs(Math.sin(i/(N-1)*cells*Math.PI)),y=S.y+disp[i]+s*A*ph;if(i)ctx.lineTo(x,y);else ctx.moveTo(x,y)}
@@ -139,7 +142,8 @@ applyLang(LANG);
     ctx.strokeStyle='rgba(134,211,186,.06)';ctx.lineWidth=1;for(var x=40;x<W;x+=40){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke()}
     ctx.strokeStyle='rgba(134,211,186,.18)';ctx.setLineDash([4,6]);ctx.beginPath();ctx.moveTo(0,S.y+40);ctx.lineTo(W,S.y+40);ctx.stroke();ctx.setLineDash([]);
     items.forEach(drawItem);drawSieve();
-    fx.forEach(function(f){var a=1-f.t/.9;ctx.globalAlpha=a;ctx.font='600 14px Sora,system-ui,sans-serif';ctx.textAlign='center';
+    fx.forEach(function(f){if(f.k==='lvl'){ctx.globalAlpha=Math.max(0,1-f.t/1.4);ctx.font='600 '+Math.round(Math.min(44,W/12))+'px Sora,system-ui,sans-serif';ctx.textAlign='center';ctx.fillStyle='#F7FCFA';ctx.fillText(T().faster+' · '+T().hl+' '+lvl,f.x,f.y-f.t*16);ctx.globalAlpha=1;return}
+      var a=1-f.t/.9;ctx.globalAlpha=a;ctx.font='600 14px Sora,system-ui,sans-serif';ctx.textAlign='center';
       if(f.k==='ok'){ctx.fillStyle='#5CF2B4';ctx.fillText(T().plus,f.x,f.y+40+f.t*20)}else{ctx.fillStyle='#E8B04A';ctx.fillText(T().miss,f.x,f.y-f.t*30)}ctx.globalAlpha=1});
   }
   function frame(ts){var dt=Math.min(.05,(ts-(last||ts))/1000);last=ts;if(state==='play'){step(dt);draw();requestAnimationFrame(frame)}}
