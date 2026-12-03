@@ -36,7 +36,8 @@
         why:'Cosa emerge',whyT:'Una su tre sta aprendo una linea nuova o rifacendo un reparto nello stesso anno. Vicenza, Padova e Treviso da sole ne contano 27 su 42.',
         avgL:'Affinità media',avgS:'delle 42 aziende in linea',
         hist:[['90-100',6],['80-89',14],['70-79',13],['60-69',9]]},
-      p2:{lead:'Le prime 8 di 42, in ordine di affinità',th:'Soglia di affinità 60',cols:['Azienda','Affinità','Perché è nella lista','Fonte'],more:'Le altre 34 aziende sono nel report completo, con la stessa scheda.'},
+      p2:{lead:'Le prime 8 di 42, in ordine di affinità',th:'Soglia di affinità 60',cols:['Azienda','Affinità','Perché è nella lista','Fonte'],more:'Le altre 34 aziende sono nel report completo, con la stessa scheda.',
+        exT:'Come si legge 94',exS:'Nordvia Automazione, criterio per criterio',ex:[['Settore: manifattura B2B',1,'Automazione industriale'],['Area: Triveneto',1,'Sede a Vicenza'],['Dimensione: 50-250 dipendenti',1,'Circa 140 dipendenti'],['Sta digitalizzando la produzione',1,'Nuova linea automatizzata, 18 nov'],['Fonte recente e diretta',.8,'Comunicato aziendale, 15 giorni fa']],exN:'L\'affinità misura quanto l\'azienda corrisponde al profilo che ci hai dato, non quanto è probabile che compri.'},
       p3:{sigL:'I segnali che le hanno portate in lista',sig:[['Assunzioni tecniche',17],['Nuove linee o reparti',11],['Bandi e incentivi',7],['Cambi ai vertici',4],['Nuovo gestionale',3]],
         geoL:'Dove sono',geo:[['Vicenza',11],['Padova',9],['Treviso',7],['Verona',6],['Udine',4],['Trento',3],['Belluno',2]],
         exL:'Le 144 che non sono in lista, e perché',ex:[['Nessun segnale recente',61],['Fuori dimensione',58],['Non manifatturiere',25]],
@@ -58,7 +59,8 @@
         why:'What stands out',whyT:'One in three is opening a new line or rebuilding a department this year. Vicenza, Padua and Treviso alone account for 27 of the 42.',
         avgL:'Average affinity',avgS:'across the 42 matching companies',
         hist:[['90-100',6],['80-89',14],['70-79',13],['60-69',9]]},
-      p2:{lead:'The top 8 of 42, by affinity',th:'Affinity threshold 60',cols:['Company','Affinity','Why it is on the list','Source'],more:'The other 34 companies are in the full report, with the same detail.'},
+      p2:{lead:'The top 8 of 42, by affinity',th:'Affinity threshold 60',cols:['Company','Affinity','Why it is on the list','Source'],more:'The other 34 companies are in the full report, with the same detail.',
+        exT:'How to read 94',exS:'Nordvia Automazione, criterion by criterion',ex:[['Sector: B2B manufacturing',1,'Industrial automation'],['Area: north-east Italy',1,'Based in Vicenza'],['Size: 50-250 employees',1,'About 140 employees'],['Digitising production',1,'New automated line, 18 Nov'],['Recent, direct source',.8,'Company announcement, 15 days ago']],exN:'Affinity measures how closely the company matches the profile you gave us, not how likely it is to buy.'},
       p3:{sigL:'The signals that put them on the list',sig:[['Technical hiring',17],['New lines or departments',11],['Grants and incentives',7],['Leadership changes',4],['New ERP',3]],
         geoL:'Where they are',geo:[['Vicenza',11],['Padua',9],['Treviso',7],['Verona',6],['Udine',4],['Trento',3],['Belluno',2]],
         exL:'The 144 that did not make the list, and why',ex:[['No recent signal',61],['Outside the size range',58],['Not manufacturers',25]],
@@ -90,6 +92,7 @@
         R.map(function(r,k){return '<div class="al-row" role="row"><span class="al-n" role="cell">'+(k+1)+'</span><span class="al-co" role="cell"><b>'+esc(r[0])+'</b><small>'+esc(r[1])+'</small></span>'+
           '<span class="al-af" role="cell"><b>'+r[2]+'</b><i aria-hidden="true"><em style="--v:'+((r[2]-40)/60*100).toFixed(0)+'%"></em><u style="--t:33%"></u></i></span>'+
           '<span class="al-why" role="cell">'+esc(r[3])+'</span><span class="al-src" role="cell">'+esc(r[4])+'</span></div>';}).join('')+'</div>'+
+        '<div class="az-ex"><div class="az-exh"><b>'+esc(p.exT)+'</b><span>'+esc(p.exS)+'</span></div><ul>'+p.ex.map(function(x){return '<li class="'+(x[1]>=1?'ok':'pt')+'"><i aria-hidden="true"></i><span>'+esc(x[0])+'</span><small>'+esc(x[2])+'</small></li>';}).join('')+'</ul><p>'+esc(p.exN)+'</p></div>'+
         '<p class="dz-fine">'+esc(p.more)+'</p>';}
     if(i===2){var p=d.p3;
       return '<div class="dz-cols az-c3"><div><p class="dz-lead">'+esc(p.sigL)+'</p>'+bars(p.sig,17)+'</div><div><p class="dz-lead">'+esc(p.geoL)+'</p>'+bars(p.geo,11)+'</div></div>'+
