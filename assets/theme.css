@@ -569,6 +569,8 @@ a,button,summary,[role=button],.lang-btn{touch-action:manipulation}
   body:not(:has(#tour)) .mobile-panel .lang-toggle{margin-bottom:2px}
 }
 @media(max-width:760px){body:not(:has(#tour)) .nav-inner{padding:0 10px 0 18px}}
+/* telefoni 361-430px: il tasto si stringe, così non tocca il logo */
+@media(max-width:430px){body:not(:has(#tour)) .nav-cta{padding:0 12px;font-size:13px}}
 @media(max-width:360px){body:not(:has(#tour)) .nav-inner{padding:0 6px 0 14px}body:not(:has(#tour)) .nav-cta{padding:0 12px;font-size:13px}body:not(:has(#tour)) .nav-logo{font-size:18px;gap:6px}}
 @media(max-width:339px){body:not(:has(#tour)) .nav-inner{padding:0 4px 0 12px}body:not(:has(#tour)) .nav-cta{padding:0 10px;font-size:12px;margin-right:2px}body:not(:has(#tour)) .nav-logo{font-size:17px;gap:5px}}
 
