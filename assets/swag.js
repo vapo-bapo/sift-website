@@ -177,7 +177,7 @@
     function openD(){dos.classList.add('open');}
     if(cover)cover.addEventListener('click',openD);
     if(reduce)openD();
-    else if('IntersectionObserver' in window){var io3=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){setTimeout(openD,900);io3.disconnect();}});},{threshold:.55});io3.observe(dos);}
+    else if('IntersectionObserver' in window){var io3=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){setTimeout(openD,900);io3.disconnect();}});},{threshold:.15});io3.observe(dos);}
     else openD();
     if(!reduce&&window.matchMedia('(hover:hover) and (pointer:fine)').matches){
       dos.addEventListener('mousemove',function(e){if(!dos.classList.contains('open'))return;var r=dos.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;

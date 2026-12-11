@@ -169,6 +169,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 <meta name="twitter:card" content="summary"/>
 <link rel="stylesheet" href="assets/theme.css"/>
 <link rel="stylesheet" href="assets/buttons.css"/>
+<link rel="stylesheet" href="assets/swag.css"/>
 <link rel="stylesheet" href="assets/product-skin.css"/>
 </head>
 <body>
@@ -345,7 +346,29 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
     </div>
   </section>
 
-  <section class="slide cta-slide" id="s6">
+    <section class="slide rep-slide" id="sR">
+    <div class="container">
+      <p class="step-eyebrow" data-i18n="rep.eyebrow">A sample report</p>
+      <h2 class="headline"><span data-i18n="rep.h">This is what you receive.</span> <span class="accent" data-i18n="rep.he">Go ahead, open it.</span></h2>
+      <p class="sub" data-i18n="rep.p">Companies, signals and sources are invented, the structure is the real one.</p>
+      <div class="dossier dossier-a" id="azDos" data-sw-in>
+      <div class="ds-stage">
+        <div class="ds-sheet ds-s3" aria-hidden="true"></div><div class="ds-sheet ds-s2" aria-hidden="true"></div><div class="ds-sheet ds-s1" aria-hidden="true"></div>
+        <article class="dz az" id="az" aria-label="Sample ARGUS report, invented companies"></article>
+        <button type="button" class="ds-cover" aria-label="Open the sample ARGUS report">
+          <span class="ds-tab" aria-hidden="true">ARGUS</span>
+          <span class="ds-label" aria-hidden="true"><span data-az="file">Search 0612</span><span data-az="date">28 Nov 2026</span></span>
+          <svg class="ds-emb" viewBox="-80 -64 160 128" aria-hidden="true"><circle r="46" fill="none" stroke="currentColor" stroke-width="5"/><polyline points="-40,-54 -70,0 -40,54" fill="none" stroke="currentColor" stroke-width="5"/><polyline points="40,-54 70,0 40,54" fill="none" stroke="currentColor" stroke-width="5"/></svg>
+          <span class="ds-cover-in"><span class="ds-k" data-az="k">ARGUS · Company list</span><span class="ds-t" data-az="t">B2B manufacturing, north-east Italy</span><span class="ds-m" data-az="m">Summary · List · Market · Where to start</span><span class="ds-open" data-az="open">Open the report</span></span>
+          <span class="ds-stamp" aria-hidden="true" data-az="stamp">Sample</span>
+        </button>
+      </div>
+    </div>
+      <div class="reveal dz-after"><p class="dz-ask" data-i18n="rep.ask">Want a list like this for your market?</p><div class="dz-acts"><button type="button" class="link-more dz-print az-print"><span data-i18n="rep.print">Print the sample</span></button><span class="btn-band"><a href="contact.html" class="btn btn-primary"><span data-i18n="rep.cta">Get in touch</span> <span class="arr">→</span></a></span></div></div>
+    </div>
+  </section>
+
+<section class="slide cta-slide" id="s6">
     <div class="container">
       <p class="step-eyebrow" style="justify-content:center;" data-i18n="s6.eyebrow">That's ARGUS</p>
       <h2 class="headline"><span data-i18n="s6.h">A list of companies, scored and sourced.</span> <span class="accent" data-i18n="s6.he">In a matter of days.</span></h2>
@@ -363,7 +386,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 <script>
 /* ─── i18n ─── */
 const I18N = {
-  en: {
+  en: {"rep.cta":"Get in touch","rep.eyebrow":"A sample report","rep.h":"This is what you receive.","rep.he":"Go ahead, open it.","rep.p":"Companies, signals and sources are invented, the structure is the real one: four pages you can browse and print.","rep.ask":"Want a list like this for your market?","rep.print":"Print the sample",
     "ex":"Example data",
     "co.A":"COMPANY A",
     "co.B":"COMPANY B",
@@ -407,7 +430,7 @@ const I18N = {
     "s5.w1":"Positioned as a leader in secondary and tertiary packaging.","s5.w2":"New e-commerce build signals active digital investment.","s5.w3":"New compliance rules create an urgent need for traceability tooling.",
     "s6.eyebrow":"That's ARGUS","s6.h":"A list of companies, scored and sourced.","s6.he":"In a matter of days.","s6.next":"Next: see LYNX →","s6.note":"Reply by the end of the day · delivery in a matter of days"
   },
-  it: {
+  it: {"rep.cta":"Contattaci","rep.eyebrow":"Un report d'esempio","rep.h":"Ecco cosa ti arriva.","rep.he":"Aprilo pure.","rep.p":"Aziende, segnali e fonti sono inventati, la struttura è quella vera: quattro pagine da sfogliare e stampare.","rep.ask":"Vuoi una lista come questa sul tuo mercato?","rep.print":"Stampa l'esempio",
     "ex":"Dati d'esempio",
     "co.A":"AZIENDA A",
     "co.B":"AZIENDA B",
@@ -489,6 +512,8 @@ slides.forEach(s=>io.observe(s));
 </script>
 <script src="assets/wrap.js" defer></script>
 <script src="assets/motion.js" defer></script>
+<script src="assets/argus-report.js" defer></script>
+<script src="assets/dossier-open.js" defer></script>
 <script src="/assets/cookie-notice.js" defer></script>
 </body>
 </html>

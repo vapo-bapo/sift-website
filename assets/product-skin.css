@@ -105,3 +105,8 @@ html[data-pal=a] body:has(#tour) #s1 .headline,html[data-pal=b] body:has(#tour) 
 html[data-pal] body:has(#tour) .cta-slide .headline{color:#F7FCFA!important}
 html[data-pal] body:has(#tour) .cta-slide .headline .accent{color:#6FEBBD!important;-webkit-text-fill-color:#6FEBBD!important;background:none!important}
 html[data-pal] body:has(#tour) .cta-slide .step-eyebrow{background:rgba(111,235,189,.12)!important;color:#6FEBBD!important}
+/* fascicolo d'esempio dentro le schede ARGUS e LYNX (11/12/2026) */
+html[data-pal] body:has(#tour) .rep-slide .dossier{margin-top:28px}
+html[data-pal] body:has(#tour) .rep-slide .dz-print{font:600 14px 'Sora',sans-serif;color:#0A5143;background:#fff;border:2px solid #0A5143;border-radius:999px;padding:12px 22px;cursor:pointer;text-decoration:none}
+html[data-pal] body:has(#tour) .rep-slide .dz-print:hover{background:#0A5143;color:#fff}
+html[data-pal] body:has(#tour) .rep-slide .dz-print:focus-visible{outline:3px solid #6FEBBD;outline-offset:3px}
