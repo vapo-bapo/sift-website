@@ -16,7 +16,7 @@
   var N=160,disp=new Float32Array(N),vel=new Float32Array(N),open=new Float32Array(N),rings=[];
   function size(){var r=cv.getBoundingClientRect();dpr=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);}
   function SY(){return H*.46}
-  function thr(){return Math.round(60+15*tight)}
+  function thr(){return 60}
   function meshN(){return Math.round(11-5*tight)}            /* quante maglie: meno con la soglia alta */
   function eyeX(k,n){return W*(k+.5)/n}
   function idx(x){return Math.max(0,Math.min(N-1,Math.round(x/W*(N-1))))}
@@ -28,7 +28,8 @@
   function poke(x,f,w){w=w||3;var i=idx(x);for(var j=-w;j<=w;j++){var q=i+j;if(q>=0&&q<N)vel[q]+=f*(1-Math.abs(j)/(w+1))}}
   function addRow(p){var live=rows.filter(function(r){return!r.dead}),sc=p.a;
     var taken=function(v){return live.some(function(r){return r.score===v})};while(taken(sc)&&sc<95)sc++;while(taken(sc)&&sc>60)sc--;
-    var r={score:sc,y:p.y,ty:p.y,w:0,a:0,dead:false,fade:1,fresh:1,n:nm()};rows.push(r);live.push(r);
+    var nn=nm(),g=0;while(live.some(function(z){return z.n===nn})&&g++<20)nn=nm();
+    var r={score:sc,y:p.y,ty:p.y,w:0,a:0,dead:false,fade:1,fresh:1,n:nn};rows.push(r);live.push(r);
     if(live.length>MAXR){live[0].dead=true}return r} /* esce la più vecchia: la lista si rinnova e la soglia che sale ha qualcosa da scartare */
   function slot(i){var top=SY()+66,h=(H-top-4)/MAXR;return top+i*h+h/2}
   function holdOpen(x){var j=idx(x);for(var q=-5;q<=5;q++){var z=j+q;if(z>=0&&z<N)open[z]=Math.min(1,open[z]+.2*(1-Math.abs(q)/6))}}
@@ -119,7 +120,7 @@
   function start(){if(reduce||running)return;running=true;requestAnimationFrame(loop)}
   field.addEventListener('pointermove',function(e){var r=field.getBoundingClientRect();mouse.x=e.clientX-r.left;mouse.y=e.clientY-r.top});
   field.addEventListener('pointerleave',function(){mouse.x=mouse.y=-999});
-  addEventListener('scroll',function(){var r=field.getBoundingClientRect();tg=Math.max(0,Math.min(1,(innerHeight*.15-r.top)/(r.height*.6)));if(reduce){tight=tg;draw()}},{passive:true});
+  /* la soglia resta ferma a 60: è il minimo e non cambia scorrendo */
   if('IntersectionObserver' in window)new IntersectionObserver(function(es){visible=es[0].isIntersecting;if(visible)start()}).observe(field);
   document.addEventListener('visibilitychange',function(){if(!document.hidden)start()});
   new MutationObserver(labels).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});labels();
@@ -127,7 +128,7 @@
   size();init();
   function still(){init();for(var z=0;z<3000;z++)step();seed();rows.forEach(function(r){r.a=1;r.w=(r.score-40)/60;r.y=r.ty});draw()}
   /* la lista parte già con qualche riga, così anche sugli schermi piccoli non resta vuota */
-  function seed(){var live=rows.filter(function(r){return!r.dead}).length;while(live<MAXR-1){var r=addRow({a:62+Math.round(rnd()*32),y:SY()+80});r.a=1;r.fresh=0;r.w=(r.score-40)/60;live++}
+  function seed(){var live=rows.filter(function(r){return!r.dead}).length;while(live<MAXR-1){var r=addRow({a:62+Math.round(rnd()*32),y:SY()+80});r.a=1;r.fresh=0;r.w=(r.score-40)/60;live++;passed++;read+=40+Math.round(rnd()*40)}
     rows.filter(function(r){return!r.dead}).sort(function(a,b){return b.score-a.score}).forEach(function(r,i){r.ty=r.y=slot(i)})}
   if(reduce)still();else{for(var w0=0;w0<700;w0++)step();seed();rows.forEach(function(r){r.y=r.ty});start()}
 })();
