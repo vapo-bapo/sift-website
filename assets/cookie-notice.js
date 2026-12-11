@@ -4,7 +4,7 @@
    "Rifiuta" vale quanto "Accetta" (stessa evidenza). La scelta resta nella memoria locale del browser per 6 mesi,
    poi lo chiediamo di nuovo. Il link "Preferenze cookie" nel footer riapre il banner. */
 (function(){
-  var GA_ID='';                       /* es. 'G-XXXXXXXXXX': da inserire quando esiste la proprietà Google Analytics */
+  var GA_ID='G-ZYRPEVKW8F';                       /* es. 'G-XXXXXXXXXX': da inserire quando esiste la proprietà Google Analytics */
   var KEY_OLD='sift-cookie-ok',KEY='sift-consent',SIX=1000*60*60*24*182;
   var T={
     it:{t:'Questo sito usa solo strumenti tecnici: niente cookie di profilazione, di marketing o di statistica.',l:'Cookie policy',b:'Ho capito',a:'Avviso sui cookie',
