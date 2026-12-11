@@ -292,7 +292,7 @@ body:has(#tour) .sub,body:has(#tour) .headline{text-wrap:balance}
 .site-foot .f-col a{color:#D2F1E5;text-decoration:none;padding:9px 0;min-height:44px;display:inline-flex;align-items:center}
 .site-foot .f-col a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
 .site-foot .f-col span{padding:9px 0;color:#86D3BA}
-.site-foot .f-bottom{display:flex;justify-content:space-between;align-items:center;padding:0 32px 20px;max-width:1200px;margin:0 auto;font-size:13px;position:relative}
+.site-foot .f-bottom{display:flex;flex-wrap:wrap;gap:4px 24px;justify-content:space-between;align-items:center;padding:0 32px 20px;max-width:1200px;margin:0 auto;font-size:13px;position:relative}
 .site-foot .f-bottom:before{content:"";position:absolute;left:32px;right:32px;top:0;border-top:1px solid #1F6757}
 .site-foot .f-bottom>*{padding-top:12px}
 .site-foot .lang2{display:flex;gap:4px}
@@ -592,3 +592,5 @@ footer .f-claim+p{margin-top:0!important}
 /* tabelle legali: scorrono dentro la pagina sugli schermi stretti */
 .legal table{display:block;max-width:100%;overflow-x:auto}
 @media(min-width:900px){footer .f-claim{white-space:nowrap;letter-spacing:.14em}}
+
+.site-foot .f-co{font-size:12px;line-height:1.5;opacity:.85}

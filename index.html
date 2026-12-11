@@ -181,9 +181,10 @@ footer{background:var(--graphite);color:var(--grey);font-size:14px}
 .f-col a{color:var(--ivory-dim);text-decoration:none;padding:9px 0;min-height:44px;min-width:44px;display:inline-flex;align-items:center}
 .f-col a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
 .f-col span{padding:9px 0;color:var(--grey)}
-.f-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:0;padding-bottom:20px;font-size:13px;position:relative}
+.f-bottom{display:flex;flex-wrap:wrap;gap:4px 24px;justify-content:space-between;align-items:center;padding-top:0;padding-bottom:20px;font-size:13px;position:relative}
 .f-bottom:before{content:"";position:absolute;left:32px;right:32px;top:0;border-top:1px solid var(--line-dark)}
 .f-bottom>*{padding-top:12px}
+.f-co{font-size:12px;line-height:1.5;opacity:.85}
 .lang2{display:flex;gap:4px}.lang2 a{color:var(--grey);text-decoration:none;padding:12px 10px}.lang2 a[aria-current]{color:var(--ivory);font-weight:600}
 @media(max-width:820px){.foot{grid-template-columns:1fr 1fr;gap:32px;padding-top:48px}.f-brand{grid-column:1/-1}}
 @media(max-width:480px){.foot{grid-template-columns:1fr}}
@@ -422,7 +423,7 @@ h1,h2,h3,h4,blockquote{text-wrap:balance;hyphens:none}p,li{text-wrap:pretty;hyph
     <nav class="f-col" aria-label="Company"><h2 data-i18n="foot.sift">SIFT</h2><a href="about.html" data-i18n="nav.how">How it works</a><a href="contact.html" data-i18n="nav.contact">Contact</a><a href="download.html" data-i18n="nav.dl">Download COLLAB<span class='dl-x'>&nbsp;now</span></a><a href="privacy.html">Privacy</a><a href="cookie.html">Cookie</a></nav>
     <div class="f-col"><h2 data-i18n="foot.write">Write to us</h2><a href="mailto:general@sifttechnology.com">general@sifttechnology.com</a><span data-i18n="cta.note">We reply by the end of the day</span></div>
   </div>
-  <div class="wrap f-bottom"><span>© 2026 SIFT</span><span class="lang2"><a href="#" data-lang="en" aria-current="true">EN</a><a href="#" data-lang="it">IT</a></span></div>
+  <div class="wrap f-bottom"><span class="f-co">© 2026 SIFT Technology S.r.l. · P.IVA / VAT 05822140280 · Via Duca degli Abruzzi 5, Padova (PD)</span><span class="lang2"><a href="#" data-lang="en" aria-current="true">EN</a><a href="#" data-lang="it">IT</a></span></div>
 </footer>
 <script>
 document.documentElement.classList.add('js');
