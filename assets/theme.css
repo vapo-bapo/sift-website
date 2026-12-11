@@ -594,3 +594,11 @@ footer .f-claim+p{margin-top:0!important}
 @media(min-width:900px){footer .f-claim{white-space:nowrap;letter-spacing:.14em}}
 
 .site-foot .f-co{font-size:12px;line-height:1.5;opacity:.85}
+
+/* prodotti: ARGUS e LYNX legati, COLLAB separato (11/12/2026) */
+.pair-link{padding:8px 0 0}
+.pair-link p{margin:0 auto;max-width:760px;text-align:center;font:500 clamp(18px,1.8vw,22px)/1.45 'Sora',sans-serif;color:#0B2A23;padding:28px 24px;border-top:2px solid #0A5143;border-bottom:2px solid #0A5143}
+.pair-link b{color:#0F7A64;font-weight:600}
+.sep-c{padding:56px 0 0;margin-top:40px;border-top:1px solid #CFE5DC}
+.sep-c .sep-k{margin:0 0 6px;font:600 13px 'Sora',sans-serif;color:#0F7A64}
+.sep-c .sep-t{margin:0;max-width:40em;font-size:17px;color:#3F5A52}
