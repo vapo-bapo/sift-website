@@ -4,10 +4,10 @@
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   var field=document.getElementById('sieve');if(!field)return;
   var cv=field.querySelector('canvas'),ctx=cv.getContext('2d');
-  var T={it:{thr:'soglia di affinità',read:'Aziende lette',pass:'In linea',ill:'Esempio illustrativo',al:'Illustrazione: le aziende passano dal setaccio solo se la loro affinità con il profilo ideale supera la soglia, e sotto diventano una lista ordinata.'},en:{thr:'affinity threshold',read:'Companies read',pass:'Matching',ill:'Illustrative example',al:'Illustration: companies pass the sieve only if their affinity with the ideal profile clears the threshold, and below they become a ranked list.'}};
+  var T={it:{co:'Azienda',af:'Affinità',thr:'soglia di affinità',read:'Aziende lette',pass:'In linea',ill:'Esempio illustrativo',al:'Illustrazione: le aziende passano dal setaccio solo se la loro affinità con il profilo ideale supera la soglia, e sotto diventano una lista ordinata.'},en:{co:'Company',af:'Affinity',thr:'affinity threshold',read:'Companies read',pass:'Matching',ill:'Illustrative example',al:'Illustration: companies pass the sieve only if their affinity with the ideal profile clears the threshold, and below they become a ranked list.'}};
   function lang(){return (document.documentElement.lang||'en').slice(0,2)==='it'?'it':'en'}
   function labels(){var t=T[lang()];field.setAttribute('aria-label',t.al);field.querySelectorAll('[data-sv]').forEach(function(e){e.textContent=t[e.getAttribute('data-sv')]})}
-  var W=0,H=0,dpr=1,P=[],rows=[],read=0,passed=0,mouse={x:-999,y:-999},tight=0,t=0;
+  var W=0,H=0,dpr=1,P=[],rows=[],read=0,passed=0,mouse={x:-999,y:-999},tight=0,tg=0,t=0;
   var nRead=field.querySelector('.sv-read'),nPass=field.querySelector('.sv-pass'),running=false,visible=true,MAXR=6;
   var INK='#0B2A23',DEEP='#0A5143',GREEN='#0F7A64',MINT='#6FEBBD',DIM='#3F5A52';
   var NA=['Nord','Val','Aure','Ferro','Tecno','Euga','Lessi','Piave','Brenta','Dolo','Adria','Berico','Sile','Monte','Colli','Astico'],NB=['via','mora','vex','tek','nova','line','mec','lux','ra','sis'];
@@ -24,16 +24,16 @@
   function aff(){return Math.round(rnd()<.04?60+rnd()*35:5+rnd()*53)} /* quasi tutte basse, poche alte */
   function spawn(p,top){p.x=rnd()*W;p.y=top?-rnd()*H*.35:rnd()*SY()*.7;p.wait=0;p.vx=(rnd()-.5)*.25;p.base=.22+rnd()*.3;p.vy=p.base;
     p.a=aff();p.r=1.1+p.a/100*1.8;p.st=0;p.k=rnd()*1000;p.rej=0;p.hold=0;return p}
-  function init(){P=[];MAXR=H<400?5:6;var n=Math.round(Math.max(70,Math.min(190,W*H/2200)));for(var i=0;i<n;i++)P.push(spawn({},false));rows=[];}
+  function init(){P=[];MAXR=H<370?5:6;var n=Math.round(Math.max(70,Math.min(190,W*H/2200)));for(var i=0;i<n;i++)P.push(spawn({},false));rows=[];}
   function poke(x,f,w){w=w||3;var i=idx(x);for(var j=-w;j<=w;j++){var q=i+j;if(q>=0&&q<N)vel[q]+=f*(1-Math.abs(j)/(w+1))}}
   function addRow(p){var live=rows.filter(function(r){return!r.dead}),sc=p.a;
     var taken=function(v){return live.some(function(r){return r.score===v})};while(taken(sc)&&sc<95)sc++;while(taken(sc)&&sc>60)sc--;
     var r={score:sc,y:p.y,ty:p.y,w:0,a:0,dead:false,fade:1,fresh:1,n:nm()};rows.push(r);live.push(r);
-    if(live.length>MAXR){live.sort(function(a,b){return a.score-b.score});live[0].dead=true}return r}
-  function slot(i){var top=SY()+58,h=(H-top-6)/MAXR;return top+i*h+h/2}
+    if(live.length>MAXR){live[0].dead=true}return r} /* esce la più vecchia: la lista si rinnova e la soglia che sale ha qualcosa da scartare */
+  function slot(i){var top=SY()+66,h=(H-top-4)/MAXR;return top+i*h+h/2}
   function holdOpen(x){var j=idx(x);for(var q=-5;q<=5;q++){var z=j+q;if(z>=0&&z<N)open[z]=Math.min(1,open[z]+.2*(1-Math.abs(q)/6))}}
   function step(){
-    t+=1;var sy=SY(),n=meshN(),th=thr();
+    t+=1;tight+=(tg-tight)*.06;var sy=SY(),n=meshN(),th=thr();
     /* onda sulla trama */
     for(var i=0;i<N;i++){var l=i?disp[i-1]:0,r=i<N-1?disp[i+1]:0;vel[i]+=(l+r-2*disp[i])*.3-disp[i]*.02;vel[i]*=.95;open[i]*=.9}
     for(i=0;i<N;i++)disp[i]+=vel[i];
@@ -100,25 +100,34 @@
     for(i=0;i<P.length;i++){p=P[i];if(p.st===1||(p.st===2&&!(p.row&&p.row.a)))slip(p.x,p.y,p.a)}
     /* etichetta della soglia */
     ctx.font='600 12px Sora,system-ui,sans-serif';var lb=T[lang()].thr+' '+th,lw=ctx.measureText(lb).width+20;rr(W-lw,sy-46,lw,24,12);ctx.fillStyle=DEEP;ctx.fill();ctx.fillStyle=MINT;ctx.textAlign='center';ctx.fillText(lb,W-lw/2,sy-30);
-    /* la lista, in ordine di affinità, come le righe di un report */
+    /* la lista, in ordine di affinità, come le righe di un report. La tacca della soglia scorre con la pagina:
+       le aziende che restano sotto diventano grigie e barrate, fuori dalla lista */
     ctx.strokeStyle=DEEP;ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(0,sy+40);ctx.lineTo(W,sy+40);ctx.stroke();
-    var nx=10,bx=Math.max(120,W*.42),bw=W-bx-44;
-    rows.forEach(function(r){if(!r.a)return;var y=r.y,al=Math.max(0,r.fade);ctx.globalAlpha=al;
-      if(r.fresh>.05){ctx.fillStyle='rgba(111,235,189,'+(r.fresh*.3).toFixed(3)+')';ctx.fillRect(0,y-15,W,30)}
-      ctx.fillStyle=INK;ctx.font='600 13px Inter,system-ui,sans-serif';ctx.textAlign='left';ctx.fillText(r.n,nx,y+4.5);
-      ctx.fillStyle='#E3F0EA';ctx.fillRect(bx,y-2,bw,5);ctx.fillStyle=GREEN;ctx.fillRect(bx,y-2,bw*Math.max(0,r.w),5);var tx2=bx+bw*(th-40)/60;ctx.fillStyle=INK;ctx.fillRect(tx2-.75,y-6,1.5,13);
-      ctx.fillStyle=GREEN;ctx.font='600 15px Sora,system-ui,sans-serif';ctx.textAlign='right';ctx.fillText(String(r.score),W-4,y+5.5);ctx.globalAlpha=1});
+    var nx=10,bx=Math.max(120,W*.42),bw=W-bx-44,thx=bx+bw*(th-40)/60,hy=sy+56,L=T[lang()];
+    ctx.font='500 11px Inter,system-ui,sans-serif';ctx.fillStyle=DIM;ctx.textAlign='left';ctx.fillText(L.co,nx,hy+4);ctx.textAlign='right';ctx.fillText(L.af,W-4,hy+4);
+    var pl=String(th),pw=ctx.measureText(pl).width+14;rr(thx-pw/2,hy-8,pw,16,8);ctx.fillStyle=DEEP;ctx.fill();ctx.fillStyle=MINT;ctx.font='600 10.5px Sora,system-ui,sans-serif';ctx.textAlign='center';ctx.fillText(pl,thx,hy+3.5);
+    var last=-1;rows.forEach(function(r){if(r.a&&!r.dead)last=Math.max(last,r.y)});
+    if(last>0){ctx.strokeStyle='rgba(10,81,67,.35)';ctx.setLineDash([2,3]);ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(thx,hy+9);ctx.lineTo(thx,last+8);ctx.stroke();ctx.setLineDash([])}
+    rows.forEach(function(r){if(!r.a)return;var y=r.y,al=Math.max(0,r.fade),out=r.score<th;ctx.globalAlpha=al*(out?.45:1);
+      if(r.fresh>.05&&!out){ctx.fillStyle='rgba(111,235,189,'+(r.fresh*.3).toFixed(3)+')';ctx.fillRect(0,y-14,W,28)}
+      ctx.fillStyle=out?DIM:INK;ctx.font='600 13px Inter,system-ui,sans-serif';ctx.textAlign='left';ctx.fillText(r.n,nx,y+4.5);
+      if(out){var nw=ctx.measureText(r.n).width;ctx.fillRect(nx,y,nw,1.3)}
+      ctx.fillStyle='#E3F0EA';ctx.fillRect(bx,y-2,bw,5);ctx.fillStyle=out?'#9DB5AC':GREEN;ctx.fillRect(bx,y-2,bw*Math.max(0,r.w),5);ctx.fillStyle=INK;ctx.fillRect(thx-.75,y-6,1.5,13);
+      ctx.fillStyle=out?DIM:GREEN;ctx.font='600 15px Sora,system-ui,sans-serif';ctx.textAlign='right';ctx.fillText(String(r.score),W-4,y+5.5);ctx.globalAlpha=1});
   }
   function loop(){if(!visible||document.hidden){running=false;return}step();draw();requestAnimationFrame(loop)}
   function start(){if(reduce||running)return;running=true;requestAnimationFrame(loop)}
   field.addEventListener('pointermove',function(e){var r=field.getBoundingClientRect();mouse.x=e.clientX-r.left;mouse.y=e.clientY-r.top});
   field.addEventListener('pointerleave',function(){mouse.x=mouse.y=-999});
-  addEventListener('scroll',function(){var r=field.getBoundingClientRect();tight=Math.max(0,Math.min(1,(innerHeight*.15-r.top)/(r.height*.6)))},{passive:true});
+  addEventListener('scroll',function(){var r=field.getBoundingClientRect();tg=Math.max(0,Math.min(1,(innerHeight*.15-r.top)/(r.height*.6)));if(reduce){tight=tg;draw()}},{passive:true});
   if('IntersectionObserver' in window)new IntersectionObserver(function(es){visible=es[0].isIntersecting;if(visible)start()}).observe(field);
   document.addEventListener('visibilitychange',function(){if(!document.hidden)start()});
   new MutationObserver(labels).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});labels();
   var rz;addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(function(){var w=W;size();if(Math.abs(W-w)>40)init();if(reduce)still()},150)});
   size();init();
-  function still(){init();for(var z=0;z<3000;z++)step();rows.forEach(function(r){r.a=1;r.w=(r.score-40)/60;r.y=r.ty});draw()}
-  if(reduce)still();else{for(var w0=0;w0<700;w0++)step();rows.forEach(function(r){r.y=r.ty});start()}
+  function still(){init();for(var z=0;z<3000;z++)step();seed();rows.forEach(function(r){r.a=1;r.w=(r.score-40)/60;r.y=r.ty});draw()}
+  /* la lista parte già con qualche riga, così anche sugli schermi piccoli non resta vuota */
+  function seed(){var live=rows.filter(function(r){return!r.dead}).length;while(live<MAXR-1){var r=addRow({a:62+Math.round(rnd()*32),y:SY()+80});r.a=1;r.fresh=0;r.w=(r.score-40)/60;live++}
+    rows.filter(function(r){return!r.dead}).sort(function(a,b){return b.score-a.score}).forEach(function(r,i){r.ty=r.y=slot(i)})}
+  if(reduce)still();else{for(var w0=0;w0<700;w0++)step();seed();rows.forEach(function(r){r.y=r.ty});start()}
 })();
