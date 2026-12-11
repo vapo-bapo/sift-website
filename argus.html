@@ -166,7 +166,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 </style>
 <link rel="canonical" href="https://www.sifttechnology.com/argus.html"/>
 <meta property="og:type" content="website"/><meta property="og:site_name" content="SIFT"/><meta property="og:title" content="ARGUS: Company lists in line with your request | SIFT"/><meta property="og:description" content="ARGUS finds the companies you are looking for: clients, distributors, suppliers, partners or competitors. A list in line with your request, each company with its affinity score and its source."/><meta property="og:url" content="https://www.sifttechnology.com/argus.html"/>
-<meta name="twitter:card" content="summary"/>
+<meta name="twitter:card" content="summary_large_image"/><meta property="og:image" content="https://www.sifttechnology.com/assets/og-image.png"/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta property="og:image:alt" content="SIFT: le aziende giuste, e il perché."/><meta name="twitter:image" content="https://www.sifttechnology.com/assets/og-image.png"/>
 <link rel="stylesheet" href="assets/theme.css"/>
 <link rel="stylesheet" href="assets/buttons.css"/>
 <link rel="stylesheet" href="assets/swag.css"/>
@@ -378,7 +378,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
       </div>
       <p class="cta-note" data-i18n="s6.note">Reply by the end of the day · delivery in a matter of days</p>
     </div>
-    <div class="tour-foot"><a href="products.html" data-i18n="nav.back">← Back to products</a><a href="contact.html" data-i18n="nav.contact">Contact</a><a href="https://www.linkedin.com/company/sift-aicompany/" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:general@sifttechnology.com">general@sifttechnology.com</a><a href="privacy.html">Privacy</a><a href="cookie.html">Cookie</a></div>
+    <div class="tour-foot"><a href="products.html" data-i18n="nav.back">← Back to products</a><a href="contact.html" data-i18n="nav.contact">Contact</a><a href="https://www.linkedin.com/company/sift-aicompany/" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:general@sifttechnology.com">general@sifttechnology.com</a><a href="privacy.html">Privacy</a><a href="cookie.html">Cookie</a>  <p class="tour-legal">© 2026 SIFT Technology S.r.l. · P.IVA 05822140280 · <a href="about.html#faq" data-i18n="rep.faq">FAQ</a> · <a href="privacy.html">Privacy</a> · <a href="cookie.html">Cookie</a></p>
+  </div>
   </section>
 
 </div>
@@ -386,7 +387,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 <script>
 /* ─── i18n ─── */
 const I18N = {
-  en: {"rep.cta":"Get in touch","rep.eyebrow":"A sample report","rep.h":"This is what you receive.","rep.he":"Go ahead, open it.","rep.p":"Companies, signals and sources are invented, the structure is the real one: four pages you can browse and print.","rep.ask":"Want a list like this for your market?","rep.print":"Print the sample",
+  en: {"rep.faq":"FAQ","rep.cta":"Get in touch","rep.eyebrow":"A sample report","rep.h":"This is what you receive.","rep.he":"Go ahead, open it.","rep.p":"Companies, signals and sources are invented, the structure is the real one: four pages you can browse and print.","rep.ask":"Want a list like this for your market?","rep.print":"Print the sample",
     "ex":"Example data",
     "co.A":"COMPANY A",
     "co.B":"COMPANY B",
@@ -430,7 +431,7 @@ const I18N = {
     "s5.w1":"Positioned as a leader in secondary and tertiary packaging.","s5.w2":"New e-commerce build signals active digital investment.","s5.w3":"New compliance rules create an urgent need for traceability tooling.",
     "s6.eyebrow":"That's ARGUS","s6.h":"A list of companies, scored and sourced.","s6.he":"In a matter of days.","s6.next":"Next: see LYNX →","s6.note":"Reply by the end of the day · delivery in a matter of days"
   },
-  it: {"rep.cta":"Contattaci","rep.eyebrow":"Un report d'esempio","rep.h":"Ecco cosa ti arriva.","rep.he":"Aprilo pure.","rep.p":"Aziende, segnali e fonti sono inventati, la struttura è quella vera: quattro pagine da sfogliare e stampare.","rep.ask":"Vuoi una lista come questa sul tuo mercato?","rep.print":"Stampa l'esempio",
+  it: {"rep.faq":"Domande frequenti","rep.cta":"Contattaci","rep.eyebrow":"Un report d'esempio","rep.h":"Ecco cosa ti arriva.","rep.he":"Aprilo pure.","rep.p":"Aziende, segnali e fonti sono inventati, la struttura è quella vera: quattro pagine da sfogliare e stampare.","rep.ask":"Vuoi una lista come questa sul tuo mercato?","rep.print":"Stampa l'esempio",
     "ex":"Dati d'esempio",
     "co.A":"AZIENDA A",
     "co.B":"AZIENDA B",
@@ -486,7 +487,7 @@ function applyLang(lang){
 }
 document.querySelectorAll('.lang-btn').forEach(b=>b.addEventListener('click', ()=>applyLang(b.dataset.lang)));
 let savedLang='en';
-try{ savedLang = localStorage.getItem('sift-lang') || 'en'; }catch(e){}
+try{ savedLang = localStorage.getItem('sift-lang') || ((navigator.language||'').slice(0,2).toLowerCase()==='it'?'it':'en'); }catch(e){}
 applyLang(savedLang);
 
 const slides = [...document.querySelectorAll('.slide')];

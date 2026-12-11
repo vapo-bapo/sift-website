@@ -152,7 +152,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 </style>
 <link rel="canonical" href="https://www.sifttechnology.com/collab.html"/>
 <meta property="og:type" content="website"/><meta property="og:site_name" content="SIFT"/><meta property="og:title" content="COLLAB: Your team's shared workspace | SIFT"/><meta property="og:description" content="COLLAB keeps notes, files, tasks and calendar in one shared workspace for your team. A separate product, set up with you and shaped by you."/><meta property="og:url" content="https://www.sifttechnology.com/collab.html"/>
-<meta name="twitter:card" content="summary"/>
+<meta name="twitter:card" content="summary_large_image"/><meta property="og:image" content="https://www.sifttechnology.com/assets/og-image.png"/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta property="og:image:alt" content="SIFT: le aziende giuste, e il perché."/><meta name="twitter:image" content="https://www.sifttechnology.com/assets/og-image.png"/>
 <link rel="stylesheet" href="assets/theme.css"/>
 <link rel="stylesheet" href="assets/buttons.css"/>
 <link rel="stylesheet" href="assets/product-skin.css"/>
@@ -294,7 +294,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
       </div>
       <p class="cta-note" data-i18n="s5.note">A separate product · book a demo</p>
     </div>
-    <div class="tour-foot"><a href="products.html" data-i18n="nav.back">← Back to products</a><a href="contact.html" data-i18n="nav.contact">Contact</a><a href="https://www.linkedin.com/company/sift-aicompany/" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:general@sifttechnology.com">general@sifttechnology.com</a><a href="privacy.html">Privacy</a><a href="cookie.html">Cookie</a></div>
+    <div class="tour-foot"><a href="products.html" data-i18n="nav.back">← Back to products</a><a href="contact.html" data-i18n="nav.contact">Contact</a><a href="https://www.linkedin.com/company/sift-aicompany/" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:general@sifttechnology.com">general@sifttechnology.com</a><a href="privacy.html">Privacy</a><a href="cookie.html">Cookie</a>  <p class="tour-legal">© 2026 SIFT Technology S.r.l. · P.IVA 05822140280 · <a href="about.html#faq" data-i18n="rep.faq">FAQ</a> · <a href="privacy.html">Privacy</a> · <a href="cookie.html">Cookie</a></p>
+  </div>
   </section>
 
 </div>
@@ -302,7 +303,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 <script>
 /* ─── i18n ─── */
 const I18N = {
-  en: {
+  en: {"rep.faq":"FAQ",
     "nav.back":"← Back to products","nav.contact":"Contact","nav.cta":"Book a demo →","nav.dl":"Download COLLAB<span class='dl-x'>&nbsp;now →</span>","cta.ask":"Book a demo →","cta.back":"Back to products","scroll":"Scroll for the tour","bar.1":"collab · notes","bar.2":"collab · files","bar.3":"collab · calendar",
     "s1.eyebrow":"Product tour · Team Workspace","s1.h":"One workspace where","s1.he":"nothing gets lost.",
     "s1.p":"Notes, files, tasks and calendar for your whole team, in one place instead of scattered across inboxes and drives. Book a demo to see it with your own team. It's a separate product: your reports are delivered in ARGUS and LYNX, not here.",
@@ -324,7 +325,7 @@ const I18N = {
     "s4.e1":"Team meeting","s4.e2":"Follow-up","s4.e3":"Sales call",
     "s5.eyebrow":"That's COLLAB","s5.h":"Your team's work,","s5.he":"in one shared place.","s5.back":"Back to all products","s5.note":"A separate product · book a demo"
   },
-  it: {
+  it: {"rep.faq":"Domande frequenti",
     "nav.back":"← Torna ai prodotti","nav.contact":"Contatti","nav.cta":"Prenota una demo →","nav.dl":"Scarica COLLAB<span class='dl-x'>&nbsp;ora →</span>","cta.ask":"Prenota una demo →","cta.back":"Torna ai prodotti","scroll":"Scorri per il tour","bar.1":"collab · note","bar.2":"collab · file","bar.3":"collab · calendario",
     "s1.eyebrow":"Il prodotto · Spazio di lavoro","s1.h":"Un unico spazio dove","s1.he":"non si perde niente.",
     "s1.p":"Note, file, attività e calendario per tutto il team, in un posto solo invece che sparsi fra caselle email e drive. Prenota una demo per vederlo con il tuo team. È un prodotto a sé: i report arrivano in ARGUS e LYNX, non qui.",
@@ -358,7 +359,7 @@ function applyLang(lang){
 }
 document.querySelectorAll('.lang-btn').forEach(b=>b.addEventListener('click', ()=>applyLang(b.dataset.lang)));
 let savedLang='en';
-try{ savedLang = localStorage.getItem('sift-lang') || 'en'; }catch(e){}
+try{ savedLang = localStorage.getItem('sift-lang') || ((navigator.language||'').slice(0,2).toLowerCase()==='it'?'it':'en'); }catch(e){}
 applyLang(savedLang);
 
 const slides = [...document.querySelectorAll('.slide')];

@@ -160,7 +160,7 @@ var TX={
   eline:'aziende in linea nella tua lista. Noi ne consegniamo fino a ottanta, ognuna con il motivo e la fonte.',again:'Cerca ancora',contact:'Contattaci',
   yl:'La tua lista',empty:'Ancora niente. Qui finiscono le aziende che prendi.',home:'Torna alla home',prod:'Guarda i prodotti',
   plus:'in lista',miss:'persa',clogK:'Intasato: premi spazio',clogT:'Intasato: tocca due volte',faster:'più veloce',sect:['Automazione','Meccanica','Componenti','Sistemi','Impianti','Plastiche','Elettronica','Logistica']}};
-var LANG='en';try{if(localStorage.getItem('sift-lang')==='it')LANG='it'}catch(e){}
+var LANG=((navigator.language||'').slice(0,2).toLowerCase()==='it'?'it':'en');try{var _l=localStorage.getItem('sift-lang');if(_l==='it'||_l==='en')LANG=_l}catch(e){}
 function T(){return TX[LANG]}
 function applyLang(l){LANG=l;try{localStorage.setItem('sift-lang',l)}catch(e){}document.documentElement.lang=l;document.title=T().title;
   document.querySelectorAll('[data-t]').forEach(function(e){var v=T()[e.getAttribute('data-t')];if(typeof v==='string')e.textContent=v});
