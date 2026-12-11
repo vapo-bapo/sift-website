@@ -114,3 +114,7 @@ html[data-pal] body:has(#tour) .rep-slide .dz-print:focus-visible{outline:3px so
 /* riga legale in fondo alle schede (11/12/2026) */
 body:has(#tour) .tour-legal{margin:44px 0 0;font-size:12px;line-height:1.6;color:rgba(247,252,250,.62);text-align:inherit}
 body:has(#tour) .tour-legal a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+
+/* tasto per saltare al report d'esempio (11/12/2026) */
+html[data-pal] body:has(#tour) .rep-jump{display:inline-flex;align-items:center;font:600 14px 'Sora',sans-serif;color:#0A5143;background:#fff;border:2px solid #0A5143;border-radius:999px;padding:12px 22px;text-decoration:none}
+html[data-pal] body:has(#tour) .rep-jump:hover{background:#0A5143;color:#fff}
