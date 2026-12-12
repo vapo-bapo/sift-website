@@ -56,7 +56,7 @@
   }
   function prefsLink(){ /* "Preferenze cookie" nella riga in fondo al footer, solo quando c'è qualcosa da scegliere */
     if(!GA_ID) return;
-    var host=document.querySelector('.f-bottom .f-co')||document.querySelector('.legal'); if(!host) return;
+    var host=document.querySelector('.f-bottom .f-co')||document.querySelector('.legal')||document.querySelector('.tour-legal'); if(!host) return;
     var b=document.createElement('button'); b.type='button'; b.className='ck-pref';
     function paint(){ b.textContent=T[lang()].pref; } paint(); new MutationObserver(paint).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
     b.addEventListener('click',build); host.appendChild(document.createTextNode(' · ')); host.appendChild(b);
