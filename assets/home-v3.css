@@ -345,3 +345,4 @@ html,body{overflow-x:clip}@media(max-width:480px){.ln .w{letter-spacing:inherit}
 @media(max-width:900px){.sv text{font-size:22px!important}.sv .fc text{font-size:20px!important}.sv .core text{font-size:17px!important}}
 @media(min-width:761px){.hero h1{font-size:min(104px,6.2vw,calc((100vw - var(--H)*1.2667*.53 - 8vw)/9.3))}}
 .end h2{max-width:none;font-size:clamp(44px,6vw,96px)}
+.pr .plogo{width:clamp(44px,3.6vw,56px);height:auto;flex:none;border-radius:22%;box-shadow:0 10px 24px -12px rgba(0,61,50,.55)}
