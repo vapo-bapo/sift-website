@@ -103,3 +103,35 @@
   .exr-top,.exr-cols,.exr-row,.exr-nav{padding-left:18px;padding-right:18px}
 }
 @media (prefers-reduced-motion:reduce){.exr.swap .exr-row,.exr.swap .exr-q{animation:none}}
+
+/* 19/12: il logo come lente sul campo di aziende (sostituisce il logo staccato e il simbolo di sfondo) */
+.hx-bg,.hx-logo{display:none}
+.lens{--w:clamp(300px,38vw,580px);--fs:max(11px,calc(var(--w)*.0245));--ch:calc(var(--fs) + 14px);position:relative;width:var(--w);height:calc(var(--w)*1.15);overflow:hidden;flex:none;margin-right:clamp(-40px,-2vw,0px)}
+.lens-f{position:absolute;inset:0}
+.lc{position:absolute;white-space:nowrap;font:500 var(--fs)/1 'Inter',sans-serif;padding:7px 11px;border-radius:999px;border:1px solid rgba(6,36,30,.14);background:#fff;color:#3F5A52}
+.lc b{display:none}
+.lf-blur{filter:blur(1.3px);opacity:.55}.lf-blur .in,.lf-blur .hit{visibility:hidden}.lf-sharp .lc:not(.in):not(.hit){visibility:hidden}
+.lf-sharp{clip-path:circle(calc(var(--w)*.30) at 50% 50%);background:radial-gradient(circle at 50% 50%,#fff 0 calc(var(--w)*.30),transparent 0)}
+.lf-sharp .lc{color:#06241E;border-color:rgba(6,36,30,.25)}
+.lf-sharp .lc.hit{background:#6FEBBD;border-color:#0F7A64;color:#003D32;font-weight:600;display:inline-flex;gap:8px;align-items:center}
+.lf-sharp .lc.hit b{display:inline;font:700 12px/1 'Sora',sans-serif;background:#0A5143;color:#F7FCFA;border-radius:999px;padding:3px 6px}
+.lens-mark{position:absolute;left:5%;top:50%;width:90%;height:auto;transform:translateY(-50%);color:#0A5143;filter:drop-shadow(0 18px 30px rgba(0,61,50,.18))}
+.lens-cap{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;gap:12px;font:500 13px/1.3 'Inter',sans-serif;color:#3F5A52}
+.lens-cap em{font-style:normal;color:#5E726C}
+@media (prefers-reduced-motion:no-preference){
+  .lens-mark{animation:lensIn 1.1s cubic-bezier(.2,.8,.2,1) both}
+  .lf-sharp{animation:lensFocus 1.1s cubic-bezier(.2,.8,.2,1) both}
+}
+@keyframes lensIn{from{opacity:0;transform:translateY(-50%) scale(1.12)}to{opacity:1;transform:translateY(-50%) scale(1)}}
+@keyframes lensFocus{from{opacity:0;filter:blur(3px)}to{opacity:1;filter:none}}
+@media(max-width:1000px){.lens{order:0;margin:24px auto 8px;--w:min(520px,calc(100vw - 40px))}.hx-row{grid-template-columns:1fr}}
+@media(max-width:760px){.lens-cap{font-size:12px}}
+.lc.hit,.lc.in{transform:translateX(-50%)}
+@media(max-width:760px){.lens{--fs:10.5px}.lc{padding:6px 9px}}
+/* 19/12: COLLAB in una riga, in fondo */
+.cx-line{border-top:1px solid #CFE5DC;background:#F7FCFA}
+.cx-line p{padding:22px 0;font:400 15px/1.5 'Inter',sans-serif;color:#3F5A52;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px}
+.cx-line b{font:700 15px 'Sora',sans-serif;color:#06241E;letter-spacing:.02em}
+.cx-line span:first-child{font:600 13px 'Sora',sans-serif;color:#0F7A64}
+.cx-line .textlink{padding:0;margin-left:auto}
+.bx{padding-bottom:clamp(56px,7vw,96px)}

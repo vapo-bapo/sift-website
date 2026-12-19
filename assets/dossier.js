@@ -6,14 +6,14 @@
 
   var D={
     it:{
-      head:'LYNX · Analisi azienda',file:'Fascicolo 0427',date:'14 nov 2026',demo:'Esempio dimostrativo · azienda, concorrenti e segnali inventati',
-      tabs:['Panoramica','Mercato','Segnali','Come entrare'],page:'Pagina',of:'di',
+      head:'LYNX · Analisi azienda',file:'Report 0427',date:'14 nov 2026',demo:'Esempio dimostrativo · azienda, concorrenti e segnali inventati',
+      tabs:['Panoramica','Mercato','Segnali','Da dove partire'],page:'Pagina',of:'di',
       p1:{name:'Valtera Software',sub:'Gestionale per aziende di distribuzione · Padova',
-        sum:'Ha aperto una sede a Monaco a settembre e sta costruendo per la prima volta una squadra commerciale, guidata da un responsabile vendite arrivato a ottobre da un concorrente.',
+        sum:'Ha aperto una sede a Monaco a settembre e sta costruendo per la prima volta una squadra commerciale.',
         facts:[['Dipendenti','84','+19 in un anno'],['Fondata','2014','Padova'],['Ricavi 2025','9,8 mln €','+22% sul 2024'],['Clienti dichiarati','320+','Italia e Austria']],
         scoreL:'Affinità',scoreS:'su 100, con il tuo profilo ideale',
-        bars:[['Settore',90],['Dimensione',76],['Momento',94],['Accesso',68]],
-        why:'Perché adesso',whyT:'Sta assumendo tre commerciali e ha un responsabile vendite nuovo: per i prossimi tre mesi sceglierà come lavorare.'},
+        bars:[['Settore',90],['Dimensione',76],['Area',94],['Segnali recenti',68]],
+        why:'Perché adesso',whyT:'Sta assumendo tre commerciali e ha una sede nuova: nei prossimi tre mesi sceglierà come lavorare.'},
       p2:{lead:'Con chi compete',
         people:[['NS','Nordica Sistemi · Milano','Concorrente diretto','Ha lanciato un modulo per la logistica: entra nello stesso segmento.','Blog aziendale · 6 nov',3,'a'],
                 ['LD','Logica Dati · Bologna','Concorrente diretto','Assume consulenti di vendita in Emilia, dove Valtera sta crescendo.','Annunci di lavoro · 30 ott',2,'b'],
@@ -22,25 +22,22 @@
         conf:'Sovrapposizione con Valtera',note:'Aziende inventate.'},
       p3:{lead:'I segnali, dal più recente',w:{3:'Peso alto',2:'Peso medio',1:'Peso basso'},
         sig:[['12 nov 2026','Tre annunci per commerciali junior in due settimane','Pagina “lavora con noi”',3],
-             ['28 ott 2026','Nuovo responsabile vendite, arrivato da un concorrente','Comunicato e profilo pubblico',3],
+             ['28 ott 2026','Annunciata una seconda sede in Emilia','Comunicato stampa',2],
              ['3 ott 2026','Bilancio 2025 depositato: ricavi +22%, personale +19','Bilancio depositato',2],
              ['16 set 2026','Apre una sede a Monaco per entrare in Germania','Comunicato stampa',2]],
         read:'Letti insieme',readT:'Conti in crescita, una sede nuova, una squadra da costruire: è il momento in cui si decide come lavorerà il commerciale.'},
       p4:{quote:'Parti dalla squadra che sta costruendo, non dal tuo prodotto.',
-        steps:['Scrivi alla direzione commerciale questa settimana, mentre la squadra prende forma.','Porta un numero: quanto tempo perde oggi chi entra nella squadra a costruirsi una lista.','Parla del mercato tedesco: è dove stanno andando.'],
-        draftL:'Prima riga, da adattare',draftTo:'A: direzione commerciale',
-        draft:['Buongiorno, ho visto che state cercando tre commerciali junior','¹','. Chi entra in una squadra nuova di solito passa le prime settimane a costruirsi una lista. Vi va se vi mostro come farli partire con le aziende già lette?'],
-        fn:'¹ Pagina “lavora con noi”, 12 nov 2026'}
+        steps:['Muoviti questa settimana, mentre la squadra prende forma.','Porta un numero: quanto tempo perde oggi chi entra nella squadra a costruirsi una lista.','Parla del mercato tedesco: è dove stanno andando.']}
     },
     en:{
-      head:'LYNX · Company analysis',file:'File 0427',date:'14 Nov 2026',demo:'Illustrative sample · company, competitors and signals invented',
-      tabs:['Overview','Market','Signals','Way in'],page:'Page',of:'of',
+      head:'LYNX · Company analysis',file:'Report 0427',date:'14 Nov 2026',demo:'Illustrative sample · company, competitors and signals invented',
+      tabs:['Overview','Market','Signals','Where to start'],page:'Page',of:'of',
       p1:{name:'Valtera Software',sub:'ERP for distribution companies · Padua',
-        sum:'Opened an office in Munich in September and is building a sales team for the first time, led by a head of sales who joined in October from a competitor.',
+        sum:'Opened an office in Munich in September and is building a sales team for the first time.',
         facts:[['Employees','84','+19 in a year'],['Founded','2014','Padua'],['2025 revenue','€9.8m','+22% on 2024'],['Stated customers','320+','Italy and Austria']],
-        scoreL:'Affinity',scoreS:'out of 100, with your ideal profile',
-        bars:[['Sector',90],['Size',76],['Timing',94],['Access',68]],
-        why:'Why now',whyT:'Three sales hires and a new head of sales: over the next three months they will decide how the team works.'},
+        scoreL:'Affinity',scoreS:'with your ideal profile, out of 100',
+        bars:[['Sector',90],['Size',76],['Area',94],['Recent signals',68]],
+        why:'Why now',whyT:'Three sales hires and a new office: over the next three months they will decide how the team works.'},
       p2:{lead:'Who it competes with',
         people:[['NS','Nordica Sistemi · Milan','Direct competitor','Launched a logistics module: moving into the same segment.','Company blog · 6 Nov',3,'a'],
                 ['LD','Logica Dati · Bologna','Direct competitor','Hiring sales consultants in Emilia, where Valtera is growing.','Job ads · 30 Oct',2,'b'],
@@ -48,16 +45,13 @@
                 ['AH','Alpen Handelssoftware · Innsbruck','Worth watching','Strong in Austria, where Valtera already has clients.','Company site and trade news',2,'d']],
         conf:'Overlap with Valtera',note:'Companies invented.'},
       p3:{lead:'The signals, most recent first',w:{3:'High weight',2:'Medium weight',1:'Low weight'},
-        sig:[['12 Nov 2026','Three junior sales ads in two weeks','Careers page',3],
-             ['28 Oct 2026','New head of sales, joined from a competitor','Announcement and public profile',3],
+        sig:[['12 Nov 2026','Three job ads for junior salespeople in two weeks','Careers page',3],
+             ['28 Oct 2026','Second office in Emilia announced','Press release',2],
              ['3 Oct 2026','2025 accounts filed: revenue +22%, headcount +19','Filed accounts',2],
              ['16 Sep 2026','Opens a Munich office to enter Germany','Press release',2]],
         read:'Read together',readT:'Growing accounts, a new office, a team to build: this is when they decide how their salespeople will work.'},
       p4:{quote:'Start from the team they are building, not from your product.',
-        steps:['Write to the sales management this week, while the team takes shape.','Bring a number: how long new hires spend building their own list today.','Talk about the German market: that is where they are heading.'],
-        draftL:'First line, to adapt',draftTo:'To: sales management',
-        draft:['Hello, I saw you are hiring three junior salespeople','¹','. New people on a new team usually spend their first weeks building a list. Can I show you how to get them started with the companies already read?'],
-        fn:'¹ Careers page, 12 Nov 2026'}
+        steps:['Get in touch this week, while the team takes shape.','Bring a number: how long new hires spend building their own list today.','Talk about the German market: that is where they are heading.']}
     }
   };
 
@@ -84,7 +78,7 @@
         '</ol><div class="dz-why"><b>'+esc(p.read)+'</b><p>'+esc(p.readT)+'</p></div>';}
     var p=d.p4;
     return '<blockquote class="dz-quote">'+esc(p.quote)+'</blockquote><div class="dz-cols dz-c4"><ol class="dz-steps">'+p.steps.map(function(t){return '<li>'+esc(t)+'</li>';}).join('')+'</ol>'+
-      '<figure class="dz-draft"><figcaption>'+esc(p.draftL)+'</figcaption><div class="dz-mail"><span class="dz-to">'+esc(p.draftTo)+'</span><p>'+esc(p.draft[0])+'<sup>'+esc(p.draft[1])+'</sup>'+esc(p.draft[2])+'</p></div><p class="dz-fn">'+esc(p.fn)+'</p></figure></div>';
+      '</div>';
   }
 
   function render(anim){

@@ -64,3 +64,13 @@ body:has(#tour) .slide{padding-top:calc(var(--sn-h) + 24px)!important}
 body:has(#tour) .progress{top:calc(50% + var(--sn-h)/2)}
 #sn .sn-lang .lang-btn,#sn .sn-lang .lang-btn.active{background:none!important;border:0!important;box-shadow:none!important;border-radius:6px!important;color:#8FC7B4!important;padding:0!important;font:500 13px 'Inter',sans-serif!important;opacity:1!important}
 #sn .sn-lang .lang-btn[aria-pressed=true],#sn .sn-lang .lang-btn.active[aria-pressed=true]{color:#F7FCFA!important;font-weight:700!important}
+/* 19/12: passaggio morbido da una pagina all'altra, la barra resta ferma (View Transitions) */
+@media (prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+  .sn{view-transition-name:sn}
+  ::view-transition-old(root){animation:snOut .18s ease-in both}
+  ::view-transition-new(root){animation:snIn .32s cubic-bezier(.2,.8,.2,1) both}
+  ::view-transition-group(sn){animation:none}
+}
+@keyframes snOut{to{opacity:0}}
+@keyframes snIn{from{opacity:0;transform:translateY(10px)}}

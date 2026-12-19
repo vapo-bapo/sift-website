@@ -525,3 +525,4 @@ footer .dl-x{color:inherit!important;padding:0!important}
   #dzPrint .az .al-af{justify-items:start!important;min-width:0!important}#dzPrint .az .al-af i{width:100%!important}
   #dzPrint .az .al-co b{font-size:10pt}#dzPrint .az .al-co small,#dzPrint .az .al-src{font-size:8pt}#dzPrint .az .al-why{font-size:9pt}#dzPrint .az .al-af b{font-size:12pt}
 }
+.dz-c4{grid-template-columns:1fr!important}.dz-c4 .dz-steps,.dz-c4 .dz-steps li{max-width:none!important}.dz-c4 .dz-steps li{font-size:16px}
