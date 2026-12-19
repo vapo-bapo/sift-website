@@ -279,3 +279,4 @@ footer{background:var(--g1);color:#9FCBBC;font-size:14.5px;border-top:1px solid 
 .exr.rv.on{clip-path:inset(0 0 0 0 round 22px)}
 @media (prefers-reduced-motion:reduce){.ln .w,.rv{filter:none!important;opacity:1!important;transform:none!important}.exr.rv{clip-path:none}}
 .hero-lead{max-width:none}.hero-lead p{max-width:27em}
+html,body{overflow-x:clip}@media(max-width:480px){.ln .w{letter-spacing:inherit}}
