@@ -257,3 +257,25 @@ footer{background:var(--g1);color:#9FCBBC;font-size:14.5px;border-top:1px solid 
   .orbit .ring,.orbit .chev{stroke-dashoffset:0}.orbit svg{animation:none}
   .ln .w{transform:none;opacity:1}
 }
+
+/* ===== v5 (20/12): il simbolo resta fermo; le parole vanno a fuoco come sotto una lente ===== */
+.orbit{transform:translate3d(calc(var(--H)*1.2667*-.43),-50%,0)!important}
+.orbit svg{animation:none!important}
+@media(max-width:760px){.orbit{transform:translate3d(calc(var(--H)*1.2667*-.43),0,0)!important}}
+.ln{overflow:visible}
+.ln .w{transform:translateY(.28em);opacity:0;filter:blur(14px);letter-spacing:.04em;
+  transition:transform 1.4s var(--ease),opacity 1.2s var(--ease),filter 1.4s var(--ease),letter-spacing 1.6s var(--ease);
+  transition-delay:calc(var(--i,0)*55ms + var(--d,0ms))}
+.on .ln .w,.ln-w.on .w{transform:none;opacity:1;filter:none;letter-spacing:inherit}
+.ln:nth-child(2) .w{--d:260ms}
+/* seconda riga dei titoli nel corsivo del lettering del logo, rientrata di un passo */
+.hero h1 .ln:nth-child(2),.pos h2 .ln:nth-child(2),.end h2 .ln:nth-child(2){font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.02em;padding-left:.55em}
+.hero h1 .ln:nth-child(2){font-size:1.04em;line-height:1.02}
+/* i testi di supporto arrivano dopo, come un respiro, anche loro dalla sfocatura */
+.rv{filter:blur(8px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease),filter 1.2s var(--ease)}
+.rv.on{filter:none}
+/* l'esempio si apre come un sipario */
+.exr.rv{clip-path:inset(0 0 100% 0 round 22px);transition:clip-path 1.4s var(--ease) .2s,opacity .8s,transform 1.1s var(--ease),filter 1s}
+.exr.rv.on{clip-path:inset(0 0 0 0 round 22px)}
+@media (prefers-reduced-motion:reduce){.ln .w,.rv{filter:none!important;opacity:1!important;transform:none!important}.exr.rv{clip-path:none}}
+.hero-lead{max-width:none}.hero-lead p{max-width:27em}

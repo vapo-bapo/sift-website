@@ -75,22 +75,15 @@ body:has(#tour) .progress{top:calc(50% + var(--sn-h)/2)}
 @keyframes snOut{to{opacity:0}}
 @keyframes snIn{from{opacity:0;transform:translateY(10px)}}
 
-/* 19/12 notte: barra chiara e trasparente, logo più grande */
+/* 20/12: barra verde piena, logo più grande, linea di lettura menta */
 :root{--sn-h:76px}
-.sn{background:rgba(247,252,250,.74);-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);color:#06241E;box-shadow:0 1px 0 rgba(6,36,30,.08)}
-.sn-logo{color:#0A5143!important;gap:12px}
+.sn{background:#003D32;color:#F7FCFA;box-shadow:none}
+.sn-logo{gap:12px}
 .sn-logo svg{width:36px;height:36px}
 .sn-wm{font-size:27px}
-.sn-main a{color:#3F5A52;font-size:15.5px}
-.sn-main a:hover,.sn-main a[aria-current=page]{color:#06241E;background:rgba(10,81,67,.07)}
-.sn-util{border-left-color:rgba(6,36,30,.14)}
-#sn .sn-lang .lang-btn,#sn .sn-lang .lang-btn.active{color:#6B7F78!important}
-#sn .sn-lang .lang-btn[aria-pressed=true],#sn .sn-lang .lang-btn.active[aria-pressed=true]{color:#06241E!important}
-.sn-cta{background:#0A5143;color:#F7FCFA!important;transition:background .25s,transform .35s cubic-bezier(.2,.75,.15,1)}
-.sn-cta:hover{background:#003D32;filter:none;transform:translateY(-1px)}
-.sn :focus-visible{outline-color:#0F7A64}
-.sn-menu summary span,.sn-menu summary:before,.sn-menu summary:after{background:#06241E}
-.sn-panel{background:rgba(247,252,250,.97);border-top:1px solid rgba(6,36,30,.1);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
-.sn-panel a{color:#06241E;border-bottom-color:rgba(6,36,30,.1)}
+.sn-main a{font-size:15.5px}
+.sn-cta{transition:transform .35s cubic-bezier(.2,.75,.15,1),filter .2s}
+.sn-cta:hover{transform:translateY(-1px)}
+.sn-read{position:absolute;left:0;right:0;bottom:0;height:2px;background:#6FEBBD;transform-origin:0 50%;transform:scaleX(var(--read,0));pointer-events:none}
 @media(max-width:940px){:root{--sn-h:66px}.sn-logo svg{width:30px;height:30px}.sn-wm{font-size:23px}}
 @media(max-width:380px){.sn-wm{font-size:20px}.sn-logo svg{width:26px;height:26px}}

@@ -40,16 +40,13 @@
   if(orb&&hero&&end){var tick=false;
     function ease(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;}
     function sc(){tick=false;
-      var vh=innerHeight,vw=document.documentElement.clientWidth,y=scrollY,W=orb.offsetWidth,mob=vw<=760;
-      var endY=end.offsetTop+end.offsetHeight/2-vh/2,q=Math.min(1,Math.max(0,y/Math.max(1,endY))),e=reduce?0:ease(q);
-      var x0=-.43*W,x1=vw-.57*W;orb.style.setProperty('--x',(x0+(x1-x0)*e).toFixed(1)+'px');
-      orb.style.setProperty('--r',(reduce?0:e*180).toFixed(2)+'deg');
+      var vh=innerHeight,vw=document.documentElement.clientWidth,y=scrollY;
+      var mob=vw<=760;
       var cy=mob?(orb.getBoundingClientRect().top+orb.offsetHeight/2):vh/2,dark=false,off=false;
       darks.forEach(function(d){var r=d.getBoundingClientRect();if(r.top<=cy&&r.bottom>=cy)dark=true;});
       offs.forEach(function(d){var r=d.getBoundingClientRect();if(r.top<=cy&&r.bottom>=cy)off=true;});
       var hp=Math.min(1,y/Math.max(1,hero.offsetHeight*.85)),er=end.getBoundingClientRect();
-      var o=(1-hp)+hp*(dark?.32:.14);
-      if(er.top<=cy&&er.bottom>=cy)o=Math.max(o,Math.min(mob?.4:1,.32+(cy-er.top)/(vh*.32)));
+      var o=(1-hp)+hp*(dark?.3:.12);
       if(off)o=0;
       orb.style.setProperty('--oo',o.toFixed(3));orb.style.setProperty('--oc',dark?'#6FEBBD':'#0A5143');}
     window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(sc);}},{passive:true});
