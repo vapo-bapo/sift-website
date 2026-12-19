@@ -11,8 +11,10 @@
     document.querySelectorAll('[data-aria-en]').forEach(function(e){e.setAttribute('aria-label',e.getAttribute('data-aria-'+l));});
     document.querySelectorAll('[data-lang]').forEach(function(b){var on=b.getAttribute('data-lang')===l;if(b.tagName==='BUTTON')b.setAttribute('aria-pressed',on);else if(on)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');});
     try{localStorage.setItem('sift-lang',l);}catch(e){}
-    calc();
+    words();calc();
   }
+  function words(){document.querySelectorAll('.ln>span').forEach(function(sp){
+    var t=sp.textContent;sp.innerHTML=t.split(/(\s+)/).map(function(w,i){return /^\s+$/.test(w)?w:'<span class="w" style="--i:'+i+'">'+w.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</span>';}).join('');});}
   document.querySelectorAll('[data-lang]').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();applyLang(b.getAttribute('data-lang'));});});
 
   /* calcolatore: ore perse e ore risparmiate (9 punti sui 17 della settimana) */
@@ -27,16 +29,31 @@
   applyLang(sl);
 
   /* ingressi */
-  var rv=document.querySelectorAll('.rv,.ln-w,.end');
+  var rv=document.querySelectorAll('.rv,.ln-w');
   if(reduce||!('IntersectionObserver' in window)){rv.forEach(function(e){e.classList.add('on');});}
   else{var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);}});},{threshold:.18,rootMargin:'0px 0px -6% 0px'});
     rv.forEach(function(e){io.observe(e);});}
 
-  /* il simbolo della prima schermata si apre mentre scorri */
-  var hero=document.querySelector('.hero');
-  if(hero&&!reduce){var tick=false;
-    function sc(){tick=false;var h=hero.offsetHeight||1;hero.style.setProperty('--p',Math.min(1,Math.max(0,window.scrollY/h)).toFixed(3));}
-    window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(sc);}},{passive:true});sc();}
+  /* il simbolo: parte tagliato a sinistra, ruota e attraversa la pagina sotto i testi, arriva tagliato a destra in chiusura */
+  var orb=document.querySelector('.orbit'),hero=document.querySelector('.hero'),end=document.querySelector('.end');
+  var darks=[].slice.call(document.querySelectorAll('[data-tone=dark]')),offs=[].slice.call(document.querySelectorAll('[data-orbit=off],footer'));
+  if(orb&&hero&&end){var tick=false;
+    function ease(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;}
+    function sc(){tick=false;
+      var vh=innerHeight,vw=document.documentElement.clientWidth,y=scrollY,W=orb.offsetWidth,mob=vw<=760;
+      var endY=end.offsetTop+end.offsetHeight/2-vh/2,q=Math.min(1,Math.max(0,y/Math.max(1,endY))),e=reduce?0:ease(q);
+      var x0=-.43*W,x1=vw-.57*W;orb.style.setProperty('--x',(x0+(x1-x0)*e).toFixed(1)+'px');
+      orb.style.setProperty('--r',(reduce?0:e*180).toFixed(2)+'deg');
+      var cy=mob?(orb.getBoundingClientRect().top+orb.offsetHeight/2):vh/2,dark=false,off=false;
+      darks.forEach(function(d){var r=d.getBoundingClientRect();if(r.top<=cy&&r.bottom>=cy)dark=true;});
+      offs.forEach(function(d){var r=d.getBoundingClientRect();if(r.top<=cy&&r.bottom>=cy)off=true;});
+      var hp=Math.min(1,y/Math.max(1,hero.offsetHeight*.85)),er=end.getBoundingClientRect();
+      var o=(1-hp)+hp*(dark?.32:.14);
+      if(er.top<=cy&&er.bottom>=cy)o=Math.max(o,Math.min(mob?.4:1,.32+(cy-er.top)/(vh*.32)));
+      if(off)o=0;
+      orb.style.setProperty('--oo',o.toFixed(3));orb.style.setProperty('--oc',dark?'#6FEBBD':'#0A5143');}
+    window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(sc);}},{passive:true});
+    window.addEventListener('resize',sc);sc();}
 
   /* 290 che conta */
   var big=document.querySelector('[data-count]');
