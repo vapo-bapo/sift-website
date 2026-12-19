@@ -14,279 +14,9 @@
 <link rel="preload" href="assets/fonts/inter-400.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="assets/fonts/sora.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="assets/fonts.css">
-<style>
-:root{
-  --graphite:#003D32; --graphite-2:#0A5143; --line-dark:#1F6757; --frame:#0F7A64; --frame-hot:#1BA283;
-  --ivory:#F7FCFA; --ivory-2:#EEF7F3; --ivory-dim:#D2F1E5; --grey:#86D3BA;
-  --amber:#5CF2B4; --amber-ink:#00775D; --teal:#FFD166; --teal-ink:#8A5A00;
-  --line-light:rgba(6,36,30,.2); --line-light-2:rgba(6,36,30,.12); --on-amber-dim:#00382B;
-  --ink:#06241E; --ink-dim:#3F5A52;
-  --fluo:#6FEBBD; --fluo-2:#3FE0A9; --fluo-3:#34D9A2; --fluo-hi:#8CF0CC; --fluo-pale:#DDF6EC; --mint-mid:#4FBF9A; --mint-deep:#12926F; --ink-rgb:6,36,30; --fluo-rgb:111,235,189;
-  --display:'Sora','Inter',system-ui,sans-serif; --grad-light:linear-gradient(95deg,#00775D 0%,#1F9C7B 100%); --grad-dark:linear-gradient(95deg,#C7F1E0 0%,#86D6B7 50%,#4DB592 100%); --logo:#0B0F0E; --sans:'Inter',system-ui,sans-serif;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--ivory);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
-a{color:inherit}
-.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
-:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:14px 26px;border-radius:999px;font:600 14px var(--sans);text-decoration:none;transition:transform .2s}
-.btn:hover{transform:translateY(-1px)}
-.btn-amber{background:linear-gradient(120deg,var(--fluo-hi) 0%,var(--fluo) 45%,var(--fluo-3) 100%);color:var(--graphite)}
-.btn-ghost{border:1px solid rgba(var(--ink-rgb),.45);color:var(--ink)}
-.btn-dark{background:linear-gradient(120deg,var(--fluo-hi) 0%,var(--fluo) 100%);color:var(--graphite)}
-header.wrap nav{background:#0A5143;border:6px solid var(--frame);border-radius:14px;min-height:88px;padding:0 14px 0 36px;margin-top:32px}
-header.wrap nav .logo,header.wrap nav .logo .wm,header.wrap nav .logo svg{color:#F7FCFA!important}
-header.wrap nav .links a:not(.btn){color:#DDF3EC}
-header.wrap nav .lang button{color:#9FD2C3}header.wrap nav .lang button[aria-pressed=true]{color:#F7FCFA}
-header.wrap{margin-bottom:28px}
-header.wrap nav .menu summary{color:#F7FCFA}.menu div{background:#0A5143;border:2px solid var(--frame);top:56px}
-.hero .ctas{background:#0A5143;border:6px solid var(--frame);border-radius:14px;min-height:88px;padding:0 22px;gap:48px;width:100%;max-width:760px;flex-wrap:nowrap;margin-top:34px}
-.hero .ctas .btn{margin:0}.hero .ctas .textlink{color:#F7FCFA;padding:12px 0}
-
-/* nav */
-nav{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
-.logo{display:flex;align-items:center;gap:10px;font:600 22px 'Playfair Display',serif;letter-spacing:-.01em;color:var(--logo);text-decoration:none;min-height:44px}
-.wm{display:inline-block;line-height:1;transform:translateY(-.06em)}
-.logo svg{width:26px;height:26px;color:var(--logo)}
-.links{display:flex;gap:28px;align-items:center;font-size:14px}
-.links a{text-decoration:none;color:var(--ink-dim);padding:12px 0;display:inline-block}
-.links a.btn{color:var(--graphite);padding:13px 26px}
-
-/* the highlighter: the one device that runs through the whole page */
-mark{color:inherit;background:linear-gradient(90deg,rgba(var(--fluo-rgb),.95),rgba(var(--fluo-rgb),.3)) 0 86%/100% 42% no-repeat;padding:0 .1em;margin:0 -.1em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.band mark{background:linear-gradient(90deg,rgba(var(--fluo-rgb),.6),rgba(var(--fluo-rgb),.1)) 0 86%/100% 42% no-repeat}
-
-/* hero: headline across, sheet hangs over the dark band */
-.hero{padding-top:40px;padding-bottom:24px;position:relative;z-index:2}
-.hero h1{font:600 clamp(40px,6.4vw,92px)/.98 var(--display);letter-spacing:-.035em;max-width:11.5em}
-.hero h1 span,.read h2 span,.guar h2 span,.cta h2 span{font-weight:400}
-.hero h1 span{display:block;margin-left:clamp(14px,6vw,96px);color:#00775D;background:var(--grad-light);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.hero-row{display:grid;grid-template-columns:1fr 440px;gap:72px;margin-top:48px;align-items:start}
-.hero-copy{padding-top:12px}
-.hero-copy .fine{margin-top:22px;font-size:14px;color:var(--ink-dim);max-width:30em}
-.hero-copy p{max-width:32em;font-size:20px;line-height:1.6;color:var(--ink-dim)}
-.hero .ctas{display:flex;gap:28px;align-items:center;flex-wrap:wrap;margin-top:34px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:13px 26px;border-radius:8px;font:600 15px var(--sans);text-decoration:none;transition:transform .2s}
-.btn:hover{transform:translateY(-1px)}
-.btn-amber{background:linear-gradient(120deg,var(--fluo-hi) 0%,var(--fluo) 45%,var(--fluo-3) 100%);color:var(--graphite)}
-.btn-dark{background:linear-gradient(120deg,var(--fluo-hi) 0%,var(--fluo) 100%);color:var(--graphite)}
-.textlink{font-weight:500;color:var(--ink);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:5px;display:inline-block;padding:12px 0}
-
-.sheet{background:var(--graphite-2);border:2px solid var(--frame);color:var(--ivory);border-radius:14px;padding:27px 29px 55px;position:relative;margin-bottom:0;-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 40%,rgba(0,0,0,.5) 68%,transparent 96%);mask-image:linear-gradient(180deg,#000 0%,#000 40%,rgba(0,0,0,.5) 68%,transparent 96%)}
-.sheet-top{display:flex;justify-content:space-between;align-items:baseline;color:var(--grey);font-size:13px;margin-bottom:22px}
-.sheet-top span:first-child{color:var(--ivory);font:500 17px var(--display)}
-.co{font:600 28px/1.15 var(--display);letter-spacing:-.02em}
-.co small{display:block;font:400 13px var(--sans);color:var(--grey);margin-top:6px}
-.row{border-top:1px solid rgba(134,211,186,.28);padding:16px 0}
-.row:first-of-type{margin-top:22px}
-.row dt{font:500 13px var(--sans);color:var(--grey);margin-bottom:6px;letter-spacing:.02em}
-.row dd{font-size:15px;color:var(--ivory-dim)}
-.why dd{color:var(--ivory);font-size:16px}
-.why mark{background:linear-gradient(90deg,rgba(var(--fluo-rgb),.6),rgba(var(--fluo-rgb),.1)) 0 86%/100% 42% no-repeat}
-.srcl{color:var(--teal);font-size:14px;text-decoration:underline;text-underline-offset:3px}
-.pill{border:1px solid var(--line-dark);border-radius:999px;padding:4px 12px;font-size:13px;color:var(--ivory-dim)}
-.sheet-top{}
-.bar{display:block;height:22px;border-radius:6px;background:linear-gradient(90deg,rgba(var(--fluo-rgb),.5),rgba(var(--fluo-rgb),.12))}
-.bar.thin{height:10px;margin-top:12px;opacity:.7}
-.sheet-note{border-top:1px solid rgba(134,211,186,.28);padding-top:14px;font-size:13px;color:var(--grey)}
-.stamp{position:absolute;right:-20px;bottom:22px;transform:rotate(-7deg);border:1.5px solid var(--teal);color:var(--teal);background:var(--graphite-2);padding:7px 14px;border-radius:6px;font:600 13px/1.3 var(--sans);text-align:center;box-shadow:0 0 0 4px var(--graphite-2)}
-
-/* fluo gradients: white melts into the fluo green, then into the deep green */
-.div{display:block;width:100%;height:clamp(40px,6vw,84px)}
-/* the dark band slides 2px under/over the slanted divider: no hairline of page background can show between them on any screen density */
-.div+.band,.band+.div{margin-top:-2px}
-.fade{height:300px;background:linear-gradient(180deg,#F7FCFA 0.0%,#F5FBF9 4.2%,#EFFAF6 8.3%,#E8F8F2 12.5%,#E1F7EE 16.7%,#DDF6EC 20.8%,#DAF5EB 25.0%,#CFF3E5 29.2%,#BEF1DD 33.3%,#AEEED6 37.5%,#A6EDD2 41.7%,#9EE9CC 45.8%,#88E0BE 50.0%,#6CD7AD 54.2%,#5ED3A6 58.3%,#56C89E 62.5%,#44B18C 66.7%,#2B9879 70.8%,#1F8E71 75.0%,#1B8066 79.2%,#126652 83.3%,#0A5143 87.5%,#094D40 91.7%,#064337 95.8%,#003D32 100.0%)}
-.fade.short{height:300px}
-.fade.up{background:linear-gradient(0deg,#F7FCFA 0.0%,#F5FBF9 4.2%,#EFFAF6 8.3%,#E8F8F2 12.5%,#E1F7EE 16.7%,#DDF6EC 20.8%,#DAF5EB 25.0%,#CFF3E5 29.2%,#BEF1DD 33.3%,#AEEED6 37.5%,#A6EDD2 41.7%,#9EE9CC 45.8%,#88E0BE 50.0%,#6CD7AD 54.2%,#5ED3A6 58.3%,#56C89E 62.5%,#44B18C 66.7%,#2B9879 70.8%,#1F8E71 75.0%,#1B8066 79.2%,#126652 83.3%,#0A5143 87.5%,#094D40 91.7%,#064337 95.8%,#003D32 100.0%)}
-/* dark band */
-.band{background:var(--graphite);color:var(--ivory)}
-.read{padding-top:0;padding-bottom:0}
-.read-top{display:grid;grid-template-columns:1fr 440px;gap:72px;padding-top:120px}
-.read h2{font:600 clamp(38px,4.8vw,62px)/1.02 var(--display);letter-spacing:-.03em}
-.read h2 span,.guar h2 span,.cta h2 span{color:#86D6B7;background:var(--grad-dark);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.read h2 span{display:block}
-.read .lead{margin-top:26px;color:var(--ivory-dim);max-width:30em}
-.compare{margin-top:84px;padding:44px 0 110px;border-top:1px solid var(--line-dark)}
-.frags{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;list-style:none}
-.frags li{font:500 clamp(16px,1.6vw,20px) var(--display);letter-spacing:-.01em;color:var(--ivory);border:1px solid var(--line-dark);background:rgba(255,255,255,.04);border-radius:999px;padding:11px 22px}
-.frags li.plus{border:0;background:none;padding:0;color:var(--grey);font-weight:300;font-size:22px}
-.reading-wrap{display:flex;gap:18px;margin-top:22px;align-items:flex-start}
-.reading-wrap:before{content:"";flex:0 0 2px;align-self:stretch;background:linear-gradient(180deg,var(--fluo-hi),rgba(var(--fluo-rgb),0));border-radius:2px}
-.reading{font:400 clamp(22px,2.3vw,28px)/1.4 var(--display);letter-spacing:-.015em;color:var(--ivory)}
-
-/* process, as a staircase */
-.sec{padding:110px 0}
-.sec h2{font:600 clamp(34px,4.2vw,54px)/1.04 var(--display);letter-spacing:-.03em;max-width:14em}
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0 36px;margin-top:56px;padding-bottom:56px}
-.step:nth-child(2){margin-top:28px}.step:nth-child(3){margin-top:56px}.step:nth-child(4){margin-top:84px}
-.step .n{display:block;font:300 84px/1 var(--display);letter-spacing:-.04em;color:#00775D;background:var(--grad-light);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:12px}
-.step h3{font:600 20px/1.25 var(--display);letter-spacing:-.015em;margin-bottom:10px;padding-top:14px;border-top:1px solid var(--line-light)}
-.step p{font-size:14.5px;color:var(--ink-dim)}
-
-/* products grouped the way they are sold */
-.sec .sub{margin-top:18px;max-width:52em;text-wrap:balance;color:var(--ink-dim)}
-.prods{display:grid;grid-template-columns:1fr 1fr .9fr;margin-top:56px}
-.prod{padding:34px 36px 30px 0;border-top:1px solid var(--ink)}
-.prod+.prod{padding-left:36px;border-left:1px solid var(--line-light)}
-.prod:nth-child(3){margin-left:36px;padding:34px 28px 30px;border:1px dashed rgba(var(--ink-rgb),.4);border-top:1px dashed rgba(var(--ink-rgb),.4);background:var(--ivory-2);border-radius:10px}
-.prod h3{font:700 38px var(--display);letter-spacing:-.03em}
-.prod .q{font:500 18px/1.35 var(--display);color:var(--amber-ink);margin:6px 0 18px}
-.prod p{font-size:15px;color:var(--ink-dim);margin-bottom:18px}
-.prod ul{list-style:none;margin-top:6px}
-.prod li{padding:14px 0 14px 22px;border-top:1px solid var(--line-light-2);position:relative;font:600 15.5px/1.35 var(--display);letter-spacing:-.01em;color:var(--ink)}
-.prod li:before{content:"";position:absolute;left:0;top:21px;width:9px;height:9px;border-radius:50%;background:linear-gradient(135deg,var(--fluo-hi),var(--mint-deep))}
-.prod li span{display:block;font:400 14px/1.5 var(--sans);letter-spacing:0;color:var(--ink-dim);margin-top:4px}
-.prod .note{font-size:13px;color:var(--teal-ink);margin-top:14px;margin-bottom:0}
-
-/* guarantees: one big, three small */
-.guar{padding-top:72px;padding-bottom:72px}
-.guar h2{font:600 clamp(34px,4.2vw,54px) var(--display);letter-spacing:-.03em}
-.promises{display:grid;grid-template-columns:1.15fr 1fr;gap:72px;margin-top:56px;align-items:start}
-.big h3{font:600 clamp(34px,4.2vw,56px)/1.04 var(--display);letter-spacing:-.03em;color:var(--ivory)}
-.big p{margin-top:28px;padding-top:22px;border-top:1px solid var(--line-dark);color:var(--ivory-dim);font-size:16px;line-height:1.6;max-width:26em}
-.small .promise{padding:22px 0;border-top:1px solid var(--line-dark)}
-.small .promise:first-child{padding-top:0;border-top:0}
-.small h3{font:500 21px/1.25 var(--display);letter-spacing:-.01em;color:var(--ivory)}
-.small p{margin-top:6px;color:var(--ivory-dim);font-size:15px}
-
-/* who */
-.who blockquote{font:400 clamp(26px,3vw,38px)/1.28 var(--display);letter-spacing:-.02em;max-width:24em}
-.who .cols{display:grid;grid-template-columns:1.5fr 1fr;gap:24px;margin-top:56px;align-items:stretch}
-.who .lead-card{background:var(--graphite-2);color:var(--ivory);border-radius:18px;padding:44px 44px 48px;position:relative;overflow:hidden}
-.who .lead-card:before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:linear-gradient(180deg,var(--fluo-hi),var(--fluo-3))}
-.who .lead-card h3,.who .side h3{font:600 clamp(26px,2.6vw,34px)/1.1 var(--display);letter-spacing:-.03em;margin-bottom:16px}
-.who .lead-card p,.who .side p{font-size:17px;line-height:1.6;max-width:30em}.who .lead-card p{color:var(--ivory-dim)}
-.who .side{border:1px solid var(--line-light);border-radius:18px;padding:44px 44px 48px}
-.who .side h3{color:var(--ink)}
-.who .side p{color:var(--ink-dim)}
-
-/* cta */
-.cta{background:var(--graphite-2);color:var(--ivory)}
-.cta .wrap{display:flex;justify-content:space-between;align-items:center;gap:32px;padding-top:88px;padding-bottom:88px}
-.cta h2{font:600 clamp(40px,5.2vw,70px)/1 var(--display);letter-spacing:-.035em}
-.cta h2 span{display:block}
-.cta .note{margin-top:18px;font-size:15px;color:var(--ivory-dim)}
-footer{background:var(--graphite);color:var(--grey);font-size:14px}
-.foot{display:grid;grid-template-columns:1.6fr 1fr 1fr 1.3fr;gap:48px;padding-top:64px;padding-bottom:48px}
-.f-logo{display:inline-flex;align-items:center;gap:10px;font:600 22px 'Playfair Display',serif;letter-spacing:-.01em;color:var(--ivory);text-decoration:none;min-height:44px}
-.f-logo svg{width:26px;height:26px}
-.f-li{display:inline-flex;align-items:center;gap:10px;margin-top:18px;min-height:44px;padding:0 18px 0 14px;border:1px solid var(--line-dark);border-radius:999px;color:var(--ivory);text-decoration:none;font-size:14px;font-weight:500}
-.f-li svg{width:18px;height:18px}
-.f-li:hover{border-color:var(--fluo);color:#fff}
-.f-brand p{margin-top:12px;max-width:22em;color:var(--grey);line-height:1.6}
-.foot .f-col{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;padding:0}
-.foot{align-items:start}
-.cta h2 span,.hero h1 span,.read h2 span,.guar h2 span{padding-bottom:.14em}
-.f-col h2{font:600 15px var(--display);color:var(--ivory);margin-bottom:10px;letter-spacing:0}
-.f-col a{color:var(--ivory-dim);text-decoration:none;padding:9px 0;min-height:44px;min-width:44px;display:inline-flex;align-items:center}
-.f-col a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
-.f-col span{padding:9px 0;color:var(--grey)}
-.f-bottom{display:flex;flex-wrap:wrap;gap:4px 24px;justify-content:space-between;align-items:center;padding-top:0;padding-bottom:20px;font-size:13px;position:relative}
-.f-bottom:before{content:"";position:absolute;left:32px;right:32px;top:0;border-top:1px solid var(--line-dark)}
-.f-bottom>*{padding-top:12px}
-.f-co{font-size:12px;line-height:1.5;opacity:.85}
-.lang2{display:flex;gap:4px}.lang2 a{color:var(--grey);text-decoration:none;padding:12px 10px}.lang2 a[aria-current]{color:var(--ivory);font-weight:600}
-@media(max-width:820px){.foot{grid-template-columns:1fr 1fr;gap:32px;padding-top:48px}.f-brand{grid-column:1/-1}}
-@media(max-width:480px){.foot{grid-template-columns:1fr}}
-.skip{position:absolute;left:-999px;top:8px;background:var(--graphite);color:var(--ivory);padding:10px 16px;border-radius:8px;z-index:10}
-.skip:focus{left:16px}
-.lang{display:flex;gap:2px;font-size:13px} .lang button{background:none;border:0;font:inherit;color:var(--ink-dim);padding:12px 8px;cursor:pointer;min-height:44px;min-width:44px}
-.lang button[aria-pressed=true]{color:var(--ink);font-weight:600}
-.menu{display:none;position:relative} .menu summary{list-style:none;cursor:pointer;padding:12px 4px;min-height:44px;font-size:14px}
-.menu summary::-webkit-details-marker{display:none}
-.menu div{position:absolute;right:0;top:48px;background:var(--graphite);border-radius:12px;padding:8px;display:flex;flex-direction:column;min-width:180px;z-index:5}
-.menu div a{color:var(--ivory)!important;text-decoration:none;padding:12px 14px}
-dl{margin:0} dd{margin:0}
-/* the one orchestrated moment: the sheet fills in, then gets stamped */
-@media (prefers-reduced-motion:no-preference){
-  .js .sheet .row,.js .sheet .co,.js .stamp{opacity:0}
-  .js .sheet.in .row,.js .sheet.in .co{transform:translateY(6px);animation:fill .5s ease-out forwards}
-  .sheet.in .co{animation-delay:.1s}.sheet.in .row:nth-of-type(1){animation-delay:.4s}.sheet.in .row:nth-of-type(2){animation-delay:.7s}
-  .sheet.in .row:nth-of-type(3){animation-delay:1s}
-  .js .sheet.in .stamp{animation:thud .25s ease-in 1.5s forwards}
-}
-@keyframes fill{to{opacity:1;transform:none}}
-@keyframes thud{from{opacity:0;transform:rotate(-7deg) scale(1.35)}to{opacity:1;transform:rotate(-7deg) scale(1)}}
-@media(max-width:1000px){
-  .read-top,.promises{grid-template-columns:1fr;gap:40px}
-  p,li{text-wrap:wrap!important}.lang2 a{padding:14px 15px}
-  .sheet,.hero .fine{display:none}.read-top{padding-top:120px}.compare{margin-top:56px}.hero-row{grid-template-columns:1fr;gap:40px}
-  .steps,.who .cols{grid-template-columns:1fr}.who .lead-card,.who .side{padding:32px 26px 36px}
-  .step:nth-child(n){margin-top:0}.step{padding-bottom:28px}
-  .prods{grid-template-columns:1fr}
-  .prod{padding-right:0}.prod+.prod{padding-left:0;border-left:0}
-  .prod:nth-child(3){margin-left:0;margin-top:24px;padding:30px 24px 28px}
-  header.wrap nav{position:relative}
-  .links>a:not(.btn),.links>.lang{display:none}.menu{display:block;position:static}.links{gap:4px}
-  .links a.btn{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;min-height:44px;padding:0 20px;font-size:14px;line-height:1}
-  .menu summary{display:block;position:relative;width:44px;height:44px;padding:0;font-size:0;line-height:0}
-  .menu summary:before,.menu summary:after{content:"";position:absolute;left:11px;top:21px;width:22px;height:1.5px;border-radius:1px;background:#F7FCFA}
-  .menu summary:before{box-shadow:0 -6.5px 0 #F7FCFA,0 6.5px 0 #F7FCFA}
-  .menu summary:after{opacity:0}
-  .menu[open] summary:before{box-shadow:none;transform:rotate(45deg)}
-  .menu[open] summary:after{opacity:1;transform:rotate(-45deg)}
-  .menu div{left:-4px;right:-4px;top:calc(100% + 12px);min-width:0;background:#0A5143;padding:6px 22px 16px;border:4px solid var(--frame);border-radius:14px;box-shadow:0 18px 40px rgba(0,40,32,.3)}
-  .menu div a{display:flex;align-items:center;min-height:48px;padding:0;font-size:16px}
-  .menu .lang{display:flex;align-self:flex-start;gap:2px;margin:10px 0 0;padding:2px;border:1px solid #1F6757;border-radius:999px}
-  header.wrap nav .menu .lang button{min-width:52px;min-height:40px;padding:0 14px;border-radius:999px;font-weight:600;color:#9FD2C3}
-  header.wrap nav .menu .lang button[aria-pressed=true]{background:#F7FCFA;color:#0A5143}
-  .cta .wrap{flex-direction:column;align-items:flex-start}
-  .wrap{padding-left:20px;padding-right:20px}
-  .stamp{right:10px;bottom:-16px}
-  .hero{padding-bottom:8px}
-  header.wrap nav{min-height:68px;border-width:4px;padding:0 6px 0 18px;margin-top:20px}.hero .ctas{gap:20px;padding:0 14px;min-height:76px;border-width:4px}.hero .ctas .btn{padding:12px 20px;white-space:nowrap}header.wrap{margin-bottom:12px}
-}
-@media(max-width:760px){
-  .hero{padding-top:30px;padding-bottom:44px}
-  .hero h1{font-size:clamp(34px,10vw,50px);line-height:1.04;letter-spacing:-.03em}
-  .hero h1 span{margin-left:0}
-  .hero-row{margin-top:20px;gap:0}
-  .hero-copy{padding-top:0}
-  .hero-copy p{font-size:18px;line-height:1.55}
-  .hero .ctas{flex-direction:column;align-items:stretch;gap:0;min-height:0;padding:12px 12px 2px;margin-top:28px}
-  .hero .ctas .btn{width:100%;min-height:52px;padding:0 20px;font-size:16px}
-  .hero .ctas .textlink{align-self:center;padding:14px 0 16px}
-  mark{padding:0;margin:0}
-  .read h2,.sec h2,.guar h2,.cta h2{font-size:clamp(30px,8.6vw,42px);line-height:1.06}
-  .big h3{font-size:clamp(26px,7.2vw,36px)}
-  .read-top{padding-top:64px;gap:0}.read .lead{margin-top:20px;font-size:17px}
-  .compare{margin-top:44px;padding:32px 0 72px}
-  .frags{flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:0}
-  .frags li{font-size:17px;padding:11px 20px;text-align:center}
-  .frags li.plus{padding:0;height:26px;line-height:26px;font-size:22px;color:var(--fluo)}
-  .reading-wrap{margin-top:28px}.reading{font-size:21px;line-height:1.42}
-  .sec{padding:68px 0}
-  .steps{margin-top:24px;padding-bottom:0}
-  .step{display:grid;grid-template-columns:44px 1fr;column-gap:16px;align-items:start;padding:22px 0;border-top:1px solid var(--line-light)}
-  .step .n{grid-row:1/span 2;font-size:44px;margin:0}
-  .step h3{grid-column:2;border-top:0;padding-top:3px;margin-bottom:6px;font-size:19px}
-  .step p{grid-column:2;font-size:15.5px}
-  .prods{margin-top:24px}
-  .prod{padding-top:28px;padding-bottom:26px}.prod h3{font-size:32px}
-  .prod p{font-size:16px}.prod li span{font-size:15px}
-  .guar{padding-top:56px;padding-bottom:56px}.promises{margin-top:32px;gap:32px}
-  .who .cols{margin-top:32px}
-  .cta .wrap{padding-top:64px;padding-bottom:64px;gap:28px}
-  .f-bottom:before{left:20px;right:20px}.lang2{margin-right:-15px}
-}
-@media(max-width:400px){.links a.btn{padding:0 16px;font-size:13.5px}.links{gap:2px}.logo{font-size:20px;gap:8px}}
-@media(max-width:360px){header.wrap nav{padding:0 4px 0 14px}.links a.btn{padding:0 12px;font-size:13px}.logo{font-size:18px;gap:6px}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
-.t{font-style:normal}.prod li .lt{font-style:normal}.sheet .co~dl dt{}
-h1,h2,h3,h4,blockquote{text-wrap:balance;hyphens:none}p,li{text-wrap:pretty;hyphens:none}
-
-/* barra superiore larga quasi tutta la pagina (16/11) */
-@media(min-width:861px){header.wrap{max-width:1608px;padding:0 24px}}
-.hero .claim{font:500 15px/1.4 'Sora',sans-serif;color:#0A5143;letter-spacing:.01em;margin:0 0 14px;display:inline-flex;align-items:center;gap:9px}.hero .claim:before{content:"";width:22px;height:2px;background:#0F7A64;display:block}
-@media(max-width:520px){header .links>.btn .dl-x{display:none}}
-@media(max-width:340px){header .links>.btn[data-i18n="nav.dl"]{padding-left:10px!important;padding-right:10px!important;font-size:12px!important}}
-</style>
-<link rel="stylesheet" href="assets/buttons.css">
-<link rel="stylesheet" href="assets/swag.css">
-<link rel="stylesheet" href="assets/home.css">
-<link rel="stylesheet" href="assets/home-1712.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"SIFT","legalName":"SIFT Technology S.r.l.","url":"https://www.sifttechnology.com/","logo":"https://www.sifttechnology.com/assets/logo.svg","image":"https://www.sifttechnology.com/assets/og-image.png","sameAs":["https://www.linkedin.com/company/sift-aicompany/"],"email":"general@sifttechnology.com","vatID":"IT05822140280","taxID":"05822140280","address":{"@type":"PostalAddress","streetAddress":"Via Duca degli Abruzzi 5","postalCode":"35122","addressLocality":"Padova","addressRegion":"PD","addressCountry":"IT"}}</script>
+<link rel="stylesheet" href="assets/home-v3.css">
 <link rel="stylesheet" href="assets/nav.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"SIFT","legalName":"SIFT Technology S.r.l.","url":"https://www.sifttechnology.com/","logo":"https://www.sifttechnology.com/assets/logo.svg","image":"https://www.sifttechnology.com/assets/og-image.png","sameAs":["https://www.linkedin.com/company/sift-aicompany/"],"email":"general@sifttechnology.com","vatID":"IT05822140280","taxID":"05822140280","address":{"@type":"PostalAddress","streetAddress":"Via Duca degli Abruzzi 5","postalCode":"35122","addressLocality":"Padova","addressRegion":"PD","addressCountry":"IT"}}</script>
 </head>
 <body>
 <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
@@ -301,58 +31,26 @@ h1,h2,h3,h4,blockquote{text-wrap:balance;hyphens:none}p,li{text-wrap:pretty;hyph
     </div>
   </div>
 </header>
+
 <div class="sn-gap" aria-hidden="true"></div>
 <main id="main">
-<section class="hx" aria-labelledby="hx-h">
-  <div class="wrap hx-in">
-    <p class="claim" data-i18n="hero.claim">Between the lines, beyond the list.</p>
-    <h1 id="hx-h" data-i18n="hero.t">Knowledge for better decisions.</h1>
-    <div class="hx-row">
-      <div class="hx-copy">
-        <p class="hx-l" data-i18n="hero.l1">For your company's strategic and commercial choices.</p>
-        <p class="hx-l" data-i18n="hero.l2">We start from your data and find what you're missing.</p>
-        <div class="ctas"><a class="btn btn-amber" href="contact.html" data-i18n="nav.ask">Tell us who you're looking for</a><a class="textlink" href="about.html" data-i18n="hero.cta2">Find out how it works</a></div>
-      </div>
-      <div class="lens" role="img" aria-label="The SIFT symbol as a lens over a field of companies: inside it, the ones close to your profile come into focus." data-aria-en="The SIFT symbol as a lens over a field of companies: inside it, the ones close to your profile come into focus." data-aria-it="Il simbolo SIFT come una lente su un campo di aziende: dentro, quelle vicine al tuo profilo vanno a fuoco."><div class="lens-f lf-blur" aria-hidden="true"><span class="lc" style="left:2%;top:1%">Fonderie Adige</span><span class="lc" style="left:40%;top:1%">Arno Digital</span><span class="lc" style="left:71%;top:1%">Golfo Studio</span><span class="lc" style="left:14%;top:9%">Tevere Legal</span><span class="lc" style="left:55%;top:9%">Mole Advisory</span><span class="lc" style="left:0%;top:29%">Sile Carta</span><span class="lc" style="left:0%;top:67%">Brera Cloud</span><span class="lc" style="left:80%;top:29%">Kiro Moto</span><span class="lc" style="left:78%;top:67%">Nido Salute</span><span class="lc" style="left:6%;top:83%">Lessinia Impianti</span><span class="lc" style="left:55%;top:83%">Orto Verticale</span><span class="lc" style="left:0%;top:91%">Colli Vini</span><span class="lc" style="left:36%;top:91%">Dora Ingegneria</span><span class="lc" style="left:73%;top:91%">Arte Tessile</span><span class="lc in" style="left:50%;top:calc(32% - var(--ch)/2)">Euganea Food</span><span class="lc hit" style="left:50%;top:calc(41% - var(--ch)/2)">Nordvia Automazione<b>94</b></span><span class="lc hit" style="left:50%;top:calc(50% - var(--ch)/2)">Laguna Packaging<b>90</b></span><span class="lc hit" style="left:50%;top:calc(59% - var(--ch)/2)">Valmora Meccanica<b>87</b></span><span class="lc in" style="left:50%;top:calc(68% - var(--ch)/2)">Adria Logistica</span></div><div class="lens-f lf-sharp" aria-hidden="true"><span class="lc" style="left:2%;top:1%">Fonderie Adige</span><span class="lc" style="left:40%;top:1%">Arno Digital</span><span class="lc" style="left:71%;top:1%">Golfo Studio</span><span class="lc" style="left:14%;top:9%">Tevere Legal</span><span class="lc" style="left:55%;top:9%">Mole Advisory</span><span class="lc" style="left:0%;top:29%">Sile Carta</span><span class="lc" style="left:0%;top:67%">Brera Cloud</span><span class="lc" style="left:80%;top:29%">Kiro Moto</span><span class="lc" style="left:78%;top:67%">Nido Salute</span><span class="lc" style="left:6%;top:83%">Lessinia Impianti</span><span class="lc" style="left:55%;top:83%">Orto Verticale</span><span class="lc" style="left:0%;top:91%">Colli Vini</span><span class="lc" style="left:36%;top:91%">Dora Ingegneria</span><span class="lc" style="left:73%;top:91%">Arte Tessile</span><span class="lc in" style="left:50%;top:calc(32% - var(--ch)/2)">Euganea Food</span><span class="lc hit" style="left:50%;top:calc(41% - var(--ch)/2)">Nordvia Automazione<b>94</b></span><span class="lc hit" style="left:50%;top:calc(50% - var(--ch)/2)">Laguna Packaging<b>90</b></span><span class="lc hit" style="left:50%;top:calc(59% - var(--ch)/2)">Valmora Meccanica<b>87</b></span><span class="lc in" style="left:50%;top:calc(68% - var(--ch)/2)">Adria Logistica</span></div><svg class="lens-mark" viewBox="-76 -60 152 120" fill="none" aria-hidden="true"><circle r="50.8" stroke="currentColor" stroke-width="5"/><polyline points="-41.5,-54 -70.5,0 -41.5,54" stroke="currentColor" stroke-width="4.4" stroke-linejoin="miter" stroke-miterlimit="10"/><polyline points="41.5,-54 70.5,0 41.5,54" stroke="currentColor" stroke-width="4.4" stroke-linejoin="miter" stroke-miterlimit="10"/></svg><p class="lens-cap" aria-hidden="true"><span data-i18n="hero.lcap">In focus: the companies close to your profile</span><em data-i18n="hero.lill">Illustrative example</em></p></div>
-    </div>
+
+<section class="hero" aria-labelledby="hero-h">
+  <svg class="hero-mark" viewBox="-76 -60 152 120" fill="none" aria-hidden="true"><defs><radialGradient id="heroHalo"><stop offset="0" stop-color="#6FEBBD" stop-opacity=".22"/><stop offset="1" stop-color="#6FEBBD" stop-opacity="0"/></radialGradient></defs><circle class="halo" r="49" /><circle class="ring" r="50.8" stroke="currentColor" stroke-width="5" pathLength="1"/><polyline class="chev" points="-41.5,-54 -70.5,0 -41.5,54" stroke="currentColor" stroke-width="4.4" stroke-linejoin="miter" stroke-miterlimit="10" pathLength="1"/><polyline class="chev" points="41.5,-54 70.5,0 41.5,54" stroke="currentColor" stroke-width="4.4" stroke-linejoin="miter" stroke-miterlimit="10" pathLength="1"/></svg>
+  <div class="hero-in">
+    <p class="claim rv on" data-i18n="hero.claim">Between the lines, beyond the list.</p>
+    <h1 id="hero-h" class="ln-w on"><span class="ln"><span data-i18n="hero.t1">Knowledge</span></span><span class="ln"><span data-i18n="hero.t2">for better decisions.</span></span></h1>
+    <div class="hero-lead rv d2"><p data-i18n="hero.l1">Which companies matter to you, and why.</p><p data-i18n="hero.l2">Clients, suppliers, distributors, partners and competitors, each with its source.</p></div>
+    <div class="hero-ctas rv d3"><a class="btn" href="contact.html"><span data-i18n="nav.ask">Tell us who you're looking for</span> <span class="ar" aria-hidden="true">→</span></a><a class="lnk" href="about.html" data-i18n="hero.cta2">See how it works</a></div>
   </div>
+  <span class="scroll-cue" aria-hidden="true"></span>
 </section>
 
-<section class="sec buy bx" id="cosa">
-  <div class="wrap">
-    <h2 data-i18n="buy.h">Our solutions.</h2>
-    <p class="sub" data-i18n="buy.sub">One environment, complementary solutions for different needs: ARGUS finds the companies you're looking for, LYNX helps you get to know the one that matters, in depth.</p>
-  </div>
-  <div class="bx-grid">
-    <article class="bx-card">
-      <div class="bx-top"><span class="pmark pm-a" aria-hidden="true"><svg viewBox="-76 -60 152 120" fill="none" aria-hidden="true"><circle r="50.8" stroke="currentColor" stroke-width="6"/><polyline points="-41.5,-54 -70.5,0 -41.5,54" stroke="currentColor" stroke-width="5.2" stroke-linejoin="miter" stroke-miterlimit="10"/><polyline points="41.5,-54 70.5,0 41.5,54" stroke="currentColor" stroke-width="5.2" stroke-linejoin="miter" stroke-miterlimit="10"/></svg><b>A</b></span><h3>ARGUS</h3></div>
-      <p class="q" data-i18n="a.q">What are you looking for? Who? Why?</p>
-      <p class="bx-s" data-i18n="a.s">Start here when you need to find new companies: clients, distributors, suppliers, partners or competitors.</p>
-      <ul>
-        <li><i class="lt" data-i18n="a.2">Affinity from 0 to 100</i><span data-i18n="a.2d">How close each company is to the ideal profile you gave us. It measures the distance from your request, not the quality of the company.</span></li>
-        <li><i class="lt" data-i18n="a.3">Why we picked it, with the source</i><span data-i18n="a.3d">Why it is relevant to your request, and the link to check it.</span></li>
-        <li><i class="lt" data-i18n="a.4">A search for every goal</i><span data-i18n="a.4d">Clients, distributors, suppliers, partners or competitors: the search starts from what you need.</span></li>
-      </ul>
-      <a class="prod-ex" href="argus.html#sR" data-i18n="ex">See an example</a>
-    </article>
-    <article class="bx-card">
-      <div class="bx-top"><span class="pmark pm-l" aria-hidden="true"><svg viewBox="-76 -60 152 120" fill="none" aria-hidden="true"><circle r="50.8" stroke="currentColor" stroke-width="6"/><polyline points="-41.5,-54 -70.5,0 -41.5,54" stroke="currentColor" stroke-width="5.2" stroke-linejoin="miter" stroke-miterlimit="10"/><polyline points="41.5,-54 70.5,0 41.5,54" stroke="currentColor" stroke-width="5.2" stroke-linejoin="miter" stroke-miterlimit="10"/></svg><b>L</b></span><h3>LYNX</h3></div>
-      <p class="q" data-i18n="l.q">What don't I know about this company?</p>
-      <p class="bx-s" data-i18n="l.s">When a company matters, know it better than anyone else.</p>
-      <ul>
-        <li><i class="lt" data-i18n="l.1">One company, from every angle</i><span data-i18n="l.1d">What it does, how it is organised, how it is doing, who it competes with and where it is heading, in one interactive report.</span></li>
-        <li><i class="lt" data-i18n="l.4">A chat that takes every analysis further</i><span data-i18n="l.4d">Ask anything about the company and get answers with sources: every question takes the analysis deeper.</span></li>
-        <li><i class="lt" data-i18n="l.5">Verified sources only</i><span data-i18n="l.5d">Every piece of information carries its source and date, so you can check it in one click.</span></li>
-      </ul>
-      <a class="prod-ex" href="lynx.html#sR" data-i18n="ex">See an example</a>
-    </article>
-  </div>
-</section>
-
-<section class="band ex" aria-labelledby="ex-h">
-  <div class="wrap">
-    <h2 id="ex-h" class="ex-h"><i class="t" data-i18n="read.h1">We don't sell contact lists.</i> <span data-i18n="read.h2">We sell knowledge: which companies matter, why, and from what source.</span></h2>
-    <div class="exr" id="exr" aria-roledescription="carousel" data-ex-al="ex.al" aria-label="Examples">
+<section class="pos" aria-labelledby="pos-h">
+  <div class="in-w">
+    <h2 id="pos-h" class="ln-w"><span class="ln"><span data-i18n="pos.h1">We don't sell contact lists.</span></span><span class="ln"><span data-i18n="pos.h2">We tell you why a company matters.</span></span></h2>
+    <p class="pos-sub rv d1" data-i18n="pos.sub">Every company comes with the reason it is relevant to your request and the source you can check. This is what a row of an ARGUS report looks like.</p>
+    <div class="exr rv d2" id="exr" aria-roledescription="carousel" data-ex-al="ex.al" aria-label="Examples">
       <div class="exr-top"><span class="exr-k">ARGUS</span><span class="exr-ask"><small data-ex="ask">Your request</small><b class="exr-q"></b></span><span class="exr-tag" data-ex="demo">Illustrative example · companies invented</span></div>
       <div class="exr-cols" aria-hidden="true"><span data-ex="c1">Company</span><span data-ex="c2">Affinity</span><span data-ex="c3">Why it is here</span><span data-ex="c4">Source</span></div>
       <div class="exr-row" aria-live="polite"></div>
@@ -361,97 +59,94 @@ h1,h2,h3,h4,blockquote{text-wrap:balance;hyphens:none}p,li{text-wrap:pretty;hyph
   </div>
 </section>
 
-<section class="sw-big" aria-labelledby="sw-big-h">
-  <div class="wrap">
-    <div class="sw-num-wrap"><span class="sw-num" data-count="290">290</span><span class="sw-unit" data-sw="big.unit">hours a year</span></div>
-    <div><h2 class="sw-big-txt" id="sw-big-h" data-sw="big.txt">That is how long a salesperson spends looking for companies and working out which ones matter, instead of selling. We give a good part of it back.</h2><div class="sw-line" data-sw-in></div><p class="sw-big-src" data-sw="big.src">17% of the working week (Salesforce, State of Sales 2024) over 1,700 hours worked a year. Our calculation.</p>
-</div>
-    <div class="sw-calc" id="swCalc">
-      <p class="sw-calc-h" data-sw="calc.h">Run the numbers for your team</p>
-      <div class="sw-calc-in">
-        <label><span data-sw="calc.p">People looking for clients</span><input type="number" id="cP" min="1" max="200" step="1" value="2" inputmode="numeric"></label>
-        <label><span data-sw="calc.o">Hours a week, each</span><input type="number" id="cO" min="0.5" max="40" step="0.5" value="6.8" inputmode="decimal"></label>
-      </div>
-      <output class="sw-calc-out" for="cP cO" aria-live="polite"><span><small data-sw="calc.lost">Time lost</small><b id="cH">578</b> <span data-sw="calc.hy">hours a year</span></span><span><small data-sw="calc.saved">Time saved with SIFT</small><b id="cS">306</b> <span data-sw="calc.hy2">hours a year, at least</span></span></output>
-      <p class="sw-calc-note" data-sw="calc.note">Rough estimate based on 42.5 working weeks (1,700 hours a year). Time saved counts only the research SIFT does in full: 9 of the 17 percentage points (Salesforce, State of Sales 2024).</p>
+<section class="sol" id="cosa" aria-labelledby="sol-h">
+  <div class="in-w">
+    <h2 id="sol-h" class="sec-h ln-w"><span class="ln"><span data-i18n="buy.h">Our solutions.</span></span></h2>
+    <p class="sec-sub rv d1" data-i18n="buy.sub">Two complementary solutions in one environment. ARGUS shows you the companies you are looking for. LYNX lets you know the one that matters, in depth.</p>
+  </div>
+  <div class="cards">
+    <article class="card a rv">
+      <div class="card-top"><span class="pmark" aria-hidden="true"><svg viewBox="-76 -60 152 120" fill="none" aria-hidden="true"><circle r="50.8" stroke="currentColor" stroke-width="7"/><polyline points="-41.5,-54 -70.5,0 -41.5,54" stroke="currentColor" stroke-width="6"/><polyline points="41.5,-54 70.5,0 41.5,54" stroke="currentColor" stroke-width="6"/></svg><b>A</b></span><h3>ARGUS</h3></div>
+      <p class="q" data-i18n="a.q">What are you looking for? Who? Why?</p>
+      <p class="s" data-i18n="a.s">Start here when you need to find new companies: clients, distributors, suppliers, partners or competitors.</p>
+      <ul><li><b data-i18n="a.2">Affinity from 0 to 100</b><span data-i18n="a.2d">How close each company is to the ideal profile you gave us. It measures the distance from your request, not the quality of the company.</span></li><li><b data-i18n="a.3">Why we picked it, with the source</b><span data-i18n="a.3d">Why it is relevant to your request, and the link to check it.</span></li><li><b data-i18n="a.4">A search for every goal</b><span data-i18n="a.4d">Clients, distributors, suppliers, partners or competitors: the search starts from what you need.</span></li></ul>
+      <a class="go" href="argus.html#sR"><span data-i18n="ex">See an example</span> <span class="ar" aria-hidden="true">→</span></a>
+    </article>
+    <article class="card l rv">
+      <div class="card-top"><span class="pmark" aria-hidden="true"><svg viewBox="-76 -60 152 120" fill="none" aria-hidden="true"><circle r="50.8" stroke="currentColor" stroke-width="7"/><polyline points="-41.5,-54 -70.5,0 -41.5,54" stroke="currentColor" stroke-width="6"/><polyline points="41.5,-54 70.5,0 41.5,54" stroke="currentColor" stroke-width="6"/></svg><b>L</b></span><h3>LYNX</h3></div>
+      <p class="q" data-i18n="l.q">What don't I know about this company?</p>
+      <p class="s" data-i18n="l.s">When a company matters, know it better than anyone else.</p>
+      <ul><li><b data-i18n="l.1">One company, from every angle</b><span data-i18n="l.1d">What it does, how it is organised, how it is doing, who it competes with and where it is heading, in one interactive report.</span></li><li><b data-i18n="l.4">A chat that takes every analysis further</b><span data-i18n="l.4d">Ask anything about the company and get answers with sources: every question takes the analysis deeper.</span></li><li><b data-i18n="l.5">Verified sources only</b><span data-i18n="l.5d">Every piece of information carries its source and date, so you can check it in one click.</span></li></ul>
+      <a class="go" href="lynx.html#sR"><span data-i18n="ex">See an example</span> <span class="ar" aria-hidden="true">→</span></a>
+    </article>
+  </div>
+</section>
+
+<section class="time" aria-labelledby="time-h">
+  <div class="in-w">
+    <div class="time-grid">
+      <p class="rv"><span class="big" data-count="290">290</span><span class="big-u" data-i18n="big.unit">hours a year</span></p>
+      <div class="rv d1"><h2 id="time-h" class="time-t" data-i18n="big.t">That is how long a salesperson spends looking for companies and working out which ones matter, instead of selling. <em>We give a good part of it back.</em></h2><p class="time-src" data-i18n="big.src">17% of the working week (Salesforce, State of Sales 2024), applied to 1,700 working hours a year. Our calculation.</p></div>
+    </div>
+    <div class="calc rv">
+      <div><h3 data-i18n="calc.h">Run the numbers for your team</h3>
+        <div class="calc-in"><label><span data-i18n="calc.p">People looking for clients</span><input type="number" id="cP" min="1" max="200" step="1" value="2" inputmode="numeric"></label><label><span data-i18n="calc.o">Hours a week, each</span><input type="number" id="cO" min="0.5" max="40" step="0.5" value="6.8" inputmode="decimal"></label></div></div>
+      <output class="calc-out" for="cP cO" aria-live="polite"><div><small data-i18n="calc.lost">Time lost looking</small><b id="cH">578</b><span data-i18n="calc.hy">hours a year</span></div><div class="sv"><small data-i18n="calc.saved">Time saved with SIFT</small><b id="cS">306</b><span data-i18n="calc.hy2">hours a year, at least</span></div></output>
+      <p class="calc-note" data-i18n="calc.note">Rough estimate based on 42.5 working weeks. Time saved counts only the research SIFT does in full: 9 of the 17 percentage points (Salesforce, State of Sales 2024).</p>
     </div>
   </div>
 </section>
-<div class="wrap">
-  <section class="sec">
-    <h2 data-i18n="proc.h">How you get the knowledge you need.</h2>
-    <ol class="steps" style="list-style:none">
-      <li class="step"><span class="n" aria-hidden="true">1</span><h3 data-i18n="p1t">Work out who you're after</h3><p data-i18n="p1p">Tell us in your own words what you sell, what you buy or who worries you. Together we pin down your ideal profile.</p></li>
-      <li class="step"><span class="n" aria-hidden="true">2</span><h3 data-i18n="p2t">Bring your data</h3><p data-i18n="p2p">Start from what you already have: clients, suppliers, the companies you know. The platform is yours and the data stays yours: we use it to find what you're missing.</p></li>
-      <li class="step"><span class="n" aria-hidden="true">3</span><h3 data-i18n="p3t">Choose where to look</h3><p data-i18n="p3p">With ARGUS you see the companies closest to your profile. With LYNX you open one of them in depth.</p></li>
-      <li class="step"><span class="n" aria-hidden="true">4</span><h3 data-i18n="p4t">Get the knowledge</h3><p data-i18n="p4p">In a matter of days, inside ARGUS and LYNX: every company with its reason and source, and someone to walk you through it.</p></li>
-    </ol>
-    <div class="mid-cta"><a class="textlink" href="about.html" data-i18n="proc.more">See the full method</a></div>
-  </section>
-</div>
 
-<svg class="div" viewBox="0 0 1440 84" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="gl1" x1="0" x2="1"><stop offset="0" stop-color="#8CF0CC"/><stop offset="1" stop-color="#6FEBBD"/></linearGradient></defs><polygon points="0,84 1440,0 1440,84" fill="#003D32"/><line x1="0" y1="84" x2="1440" y2="0" stroke="url(#gl1)" stroke-width="3" vector-effect="non-scaling-stroke"/></svg>
-<section class="band">
-  <div class="wrap guar">
-    <h2><i class="t" data-i18n="g.h1">What we</i> <span data-i18n="g.h2">guarantee.</span></h2>
-    <div class="promises">
-      <div class="big"><h3 data-i18n="g1t">Delivered in a matter of days.</h3><p data-i18n="g1p">From the moment you confirm the brief, the results reach you in a matter of days, and we walk you through them when we hand them over.</p></div>
-      <div class="small">
-        <div class="promise"><h3 data-i18n="g2t">Every finding comes with its source.</h3><p data-i18n="g2p">If we tell you a company is hiring, the link to the job ad is right there next to it.</p></div>
-        <div class="promise"><h3 data-i18n="g3t">Questions answered for 30 days.</h3><p data-i18n="g3p">After delivery, you can ask the person who wrote your report anything about it, for 30 days.</p></div>
-        <div class="promise"><h3 data-i18n="g5t">One person follows your brief.</h3><p data-i18n="g5p">The person who reads your brief is the one who writes your report, from the first read to delivery.</p></div>
-        <div class="promise"><h3 data-i18n="g4t">A reply by the end of the day.</h3><p data-i18n="g4p">Whatever you write to us, someone answers the same day.</p></div>
+<section class="path" aria-labelledby="path-h">
+  <div class="in-w">
+    <h2 id="path-h" class="sec-h ln-w"><span class="ln"><span data-i18n="proc.h">How you get the knowledge you need.</span></span></h2>
+    <div class="path-grid">
+      <div class="path-pin" aria-hidden="true"><div class="path-n"><span>1</span><span>2</span><span>3</span><span>4</span></div><div class="path-bar"><i></i><i></i><i></i><i></i></div></div>
+      <div class="path-steps">
+        <div class="step"><small><span data-i18n="proc.k">Step</span> 1</small><h3 data-i18n="p1t">Work out who you're after</h3><p data-i18n="p1p">Tell us in your own words what you sell, what you buy or who worries you. Together we pin down your ideal profile.</p></div>
+        <div class="step"><small><span data-i18n="proc.k">Step</span> 2</small><h3 data-i18n="p2t">Bring your data</h3><p data-i18n="p2p">Start from what you already have: clients, suppliers, the companies you know. The platform is yours and the data stays yours: we use it to find what you're missing.</p></div>
+        <div class="step"><small><span data-i18n="proc.k">Step</span> 3</small><h3 data-i18n="p3t">Choose where to look</h3><p data-i18n="p3p">With ARGUS you see the companies closest to your profile. With LYNX you open one of them in depth.</p></div>
+        <div class="step"><small><span data-i18n="proc.k">Step</span> 4</small><h3 data-i18n="p4t">Get the knowledge</h3><p data-i18n="p4p">In a matter of days, inside ARGUS and LYNX: every company with its reason and source, and someone to walk you through it.</p></div>
+        <p class="path-more"><a class="lnk" href="about.html" data-i18n="proc.more">See the full method</a></p>
       </div>
     </div>
   </div>
 </section>
-<svg class="div" viewBox="0 0 1440 84" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="gl2" x1="0" x2="1"><stop offset="0" stop-color="#6FEBBD"/><stop offset="1" stop-color="#8CF0CC"/></linearGradient></defs><polygon points="0,0 1440,0 0,84" fill="#003D32"/><line x1="1440" y1="0" x2="0" y2="84" stroke="url(#gl2)" stroke-width="3" vector-effect="non-scaling-stroke"/></svg>
 
-<section class="cta">
-  <div class="wrap">
-    <div><h2><i class="t" data-i18n="cta.h1">Tell us who</i> <span data-i18n="cta.h2">you're looking for.</span></h2></div>
-    <div><a class="btn btn-dark" href="contact.html" data-i18n="nav.ask">Tell us who you're looking for</a></div>
+<section class="guar" aria-labelledby="g-h">
+  <div class="in-w">
+    <h2 id="g-h" class="sec-h ln-w"><span class="ln"><span data-i18n="g.h">What we guarantee.</span></span></h2>
+    <div class="guar-grid">
+      <div class="guar-big rv"><h3 data-i18n="g1t">Delivered in a matter of days.</h3><p data-i18n="g1p">From the moment you confirm the brief, the results reach you in a matter of days, and we walk you through them when we hand them over.</p></div>
+      <ul class="guar-list"><li class="rv"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10.5" stroke="currentColor" stroke-width="1.5"/><path d="m7.5 12.3 3 3 6-6.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div><h4 data-i18n="g2t">Every finding comes with its source.</h4><p data-i18n="g2p">If we tell you a company is hiring, the link to the job ad is right there next to it.</p></div></li><li class="rv"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10.5" stroke="currentColor" stroke-width="1.5"/><path d="m7.5 12.3 3 3 6-6.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div><h4 data-i18n="g3t">Questions answered for 30 days.</h4><p data-i18n="g3p">After delivery, you can ask the person who wrote your report anything about it, for 30 days.</p></div></li><li class="rv"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10.5" stroke="currentColor" stroke-width="1.5"/><path d="m7.5 12.3 3 3 6-6.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div><h4 data-i18n="g5t">One person follows your brief.</h4><p data-i18n="g5p">The person who reads your brief is the one who writes your report, from the first read to delivery.</p></div></li><li class="rv"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10.5" stroke="currentColor" stroke-width="1.5"/><path d="m7.5 12.3 3 3 6-6.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div><h4 data-i18n="g4t">A reply by the end of the day.</h4><p data-i18n="g4p">Whatever you write to us, someone answers the same day.</p></div></li></ul>
+    </div>
   </div>
 </section>
-<section class="cx-line" aria-label="COLLAB">
-  <div class="wrap"><p><span data-i18n="cl.k">For your team</span> <b>COLLAB</b> <span data-i18n="cl.t">the shared workspace for notes, files, tasks and calendar. A product of its own.</span> <a class="textlink" href="collab.html" data-i18n="c.ex">Discover COLLAB</a></p></div>
+
+<section class="end" aria-labelledby="end-h">
+  <svg class="end-mark" viewBox="-76 -60 152 120" fill="none" aria-hidden="true"><circle class="ring" r="50.8" stroke="currentColor" stroke-width="5" pathLength="1"/><polyline class="chev" points="-41.5,-54 -70.5,0 -41.5,54" stroke="currentColor" stroke-width="4.4" stroke-linejoin="miter" stroke-miterlimit="10" pathLength="1"/><polyline class="chev" points="41.5,-54 70.5,0 41.5,54" stroke="currentColor" stroke-width="4.4" stroke-linejoin="miter" stroke-miterlimit="10" pathLength="1"/></svg>
+  <div class="in-w">
+    <h2 id="end-h" class="ln-w"><span class="ln"><span data-i18n="end.h1">Tell us who</span></span><span class="ln"><span data-i18n="end.h2">you're looking for.</span></span></h2>
+    <p class="rv d1" data-i18n="end.p">One sentence is enough. We reply by the end of the day.</p>
+    <a class="btn rv d2" href="contact.html"><span data-i18n="nav.ask">Tell us who you're looking for</span> <span class="ar" aria-hidden="true">→</span></a>
+  </div>
 </section>
+
+<section class="cx-line" aria-label="COLLAB"><div class="in-w"><p><span class="k" data-i18n="cl.k">For your team</span> <b>COLLAB</b> <span data-i18n="cl.t">the shared workspace for notes, files, tasks and calendar. A product of its own.</span> <a class="lnk" href="collab.html" data-i18n="c.ex">Discover COLLAB</a></p></div></section>
 </main>
 <footer>
-  <div class="wrap foot">
+  <div class="in-w foot">
     <div class="f-brand"><a class="f-logo" href="index.html" aria-label="SIFT home"><svg viewBox="-76 -60 152 120" fill="none" aria-hidden="true"><circle r="50.8" stroke="currentColor" stroke-width="6"/><polyline points="-41.5,-54 -70.5,0 -41.5,54" stroke="currentColor" stroke-width="5.2" stroke-linejoin="miter" stroke-miterlimit="10"/><polyline points="41.5,-54 70.5,0 41.5,54" stroke="currentColor" stroke-width="5.2" stroke-linejoin="miter" stroke-miterlimit="10"/></svg><span class="wm" data-i18n="foot.sift">SIFT</span></a><p class="f-claim" data-i18n="foot.claim">Between the lines, beyond the list.</p><p data-i18n="foot.p">Knowledge for the strategic and commercial decisions of B2B companies: clients, distributors, suppliers, partners and competitors, in Italy and abroad.</p><a class="f-li" href="https://www.linkedin.com/company/sift-aicompany/" rel="noopener" aria-label="SIFT on LinkedIn" data-aria-en="SIFT on LinkedIn" data-aria-it="SIFT su LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11.5H3V9.75Zm6.5 0h3.83v1.57h.06c.53-1 1.84-2.06 3.78-2.06 4.04 0 4.78 2.66 4.78 6.12v5.87h-4v-5.2c0-1.24-.02-2.84-1.73-2.84-1.73 0-2 1.35-2 2.75v5.29h-4V9.75Z"/></svg><span data-i18n="foot.li">Follow us on LinkedIn</span></a></div>
-    <nav class="f-col" aria-label="Products"><h2 data-i18n="nav.products">Products</h2><a href="argus.html">ARGUS</a><a href="lynx.html">LYNX</a><a href="collab.html">COLLAB</a></nav>
+    <nav class="f-col" aria-label="Solutions"><h2 data-i18n="nav.products">Solutions</h2><a href="argus.html">ARGUS</a><a href="lynx.html">LYNX</a><a href="collab.html">COLLAB</a></nav>
     <nav class="f-col" aria-label="Company"><h2 data-i18n="foot.sift">SIFT</h2><a href="about.html" data-i18n="nav.how">How it works</a><a href="about.html#faq" data-i18n="foot.faq">FAQ</a><a href="contact.html" data-i18n="nav.contact">Contact</a><a href="download.html" data-i18n="nav.dl">Download COLLAB<span class='dl-x'>&nbsp;now</span></a><a href="privacy.html">Privacy</a><a href="cookie.html">Cookie</a></nav>
     <div class="f-col"><h2 data-i18n="foot.write">Write to us</h2><a href="mailto:general@sifttechnology.com">general@sifttechnology.com</a><span data-i18n="foot.reply">We reply by the end of the day</span></div>
   </div>
-  <div class="wrap f-bottom"><span class="f-co">© 2026 SIFT Technology S.r.l. · P.IVA / VAT 05822140280 · Via Duca degli Abruzzi 5, 35122 Padova (PD)</span><span class="lang2"><a href="#" data-lang="en" aria-current="true">EN</a><a href="#" data-lang="it">IT</a></span></div>
+  <div class="in-w f-bottom"><span class="f-co">© 2026 SIFT Technology S.r.l. · P.IVA / VAT 05822140280 · Via Duca degli Abruzzi 5, 35122 Padova (PD)</span><span class="lang2"><a href="#" data-lang="en" aria-current="true">EN</a><a href="#" data-lang="it">IT</a></span></div>
 </footer>
-<script>
-document.documentElement.classList.add('js');
-(function(){var el=document.querySelector('.sheet');if(!el)return;
-if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches){el.classList.add('in');el.querySelectorAll('.row,.co,.stamp').forEach(function(n){n.style.opacity=1});return}
-new IntersectionObserver(function(e,o){if(e[0].isIntersecting){el.classList.add('in');o.disconnect()}},{threshold:.35}).observe(el)})();
-</script>
-<script>
-const I18N={"en": {"proc.more": "See the full method", "nav.products": "Products", "nav.ask": "Tell us who you're looking for", "nav.collab": "Download COLLAB", "nav.how": "How it works", "nav.contact": "Contact", "nav.cta": "Get in touch", "nav.dl": "Download COLLAB<span class='dl-x'>&nbsp;now</span>", "hero.claim": "Between the lines, beyond the list.", "hero.cta2": "Find out how it works", "read.h1": "We don't sell contact lists.", "read.h2": "We sell knowledge: which companies matter, why, and from what source.", "proc.h": "How you get the knowledge you need.", "p1t": "Work out who you're after", "p1p": "Tell us in your own words what you sell, what you buy or who worries you. Together we pin down your ideal profile.", "p2t": "Bring your data", "p2p": "Start from what you already have: clients, suppliers, the companies you know. The platform is yours and the data stays yours: we use it to find what you're missing.", "p3t": "Choose where to look", "p3p": "With ARGUS you see the companies closest to your profile. With LYNX you open one of them in depth.", "p4t": "Get the knowledge", "p4p": "In a matter of days, inside ARGUS and LYNX: every company with its reason and source, and someone to walk you through it.", "buy.h": "Our solutions.", "buy.sub": "One environment, complementary solutions for different needs: ARGUS finds the companies you're looking for, LYNX helps you get to know the one that matters, in depth.", "a.s": "Start here when you need to find new companies: clients, distributors, suppliers, partners or competitors.", "a.2": "Affinity from 0 to 100", "a.2d": "How close each company is to the ideal profile you gave us. It measures the distance from your request, not the quality of the company.", "a.3": "Why we picked it, with the source", "a.3d": "Why it is relevant to your request, and the link to check it.", "a.4": "A search for every goal", "a.4d": "Clients, distributors, suppliers, partners or competitors: the search starts from what you need.", "l.q": "What don't I know about this company?", "l.s": "When a company matters, know it better than anyone else.", "l.1": "One company, from every angle", "l.1d": "What it does, how it is organised, how it is doing, who it competes with and where it is heading, in one interactive report.", "l.4": "A chat that takes every analysis further", "l.4d": "Ask anything about the company and get answers with sources: every question takes the analysis deeper.", "g.h1": "What we", "g.h2": "guarantee.", "g1t": "Delivered in a matter of days.", "g1p": "From the moment you confirm the brief, the results reach you in a matter of days, and we walk you through them when we hand them over.", "g2t": "Every finding comes with its source.", "g2p": "If we tell you a company is hiring, the link to the job ad is right there next to it.", "g3t": "Questions answered for 30 days.", "g3p": "After delivery, you can ask the person who wrote your report anything about it, for 30 days.", "g4t": "A reply by the end of the day.", "g4p": "Whatever you write to us, someone answers the same day.", "cta.h1": "Tell us who", "cta.h2": "you're looking for.", "foot.claim": "Between the lines, beyond the list.", "foot.p": "Knowledge for the strategic and commercial decisions of B2B companies: clients, distributors, suppliers, partners and competitors, in Italy and abroad.", "foot.li": "Follow us on LinkedIn", "foot.sift": "SIFT", "foot.faq": "FAQ", "foot.write": "Write to us", "skip": "Skip to content", "hero.t": "Knowledge for better decisions.", "hero.l1": "For your company's strategic and commercial choices.", "hero.l2": "We start from your data and find what you're missing.", "hero.lcap": "In focus: the companies close to your profile", "hero.lill": "Illustrative example", "a.q": "What are you looking for? Who? Why?", "l.5": "Verified sources only", "l.5d": "Every piece of information carries its source and date, so you can check it in one click.", "ex": "See an example", "c.ex": "Discover COLLAB", "g5t": "One person follows your brief.", "g5p": "The person who reads your brief is the one who writes your report, from the first read to delivery.", "cl.k": "For your team", "cl.t": "the shared workspace for notes, files, tasks and calendar. A product of its own.", "foot.reply": "We reply by the end of the day"}, "it": {"proc.more": "Scopri il metodo per intero", "nav.products": "Prodotti", "nav.ask": "Dicci chi cerchi", "nav.collab": "Scarica COLLAB", "nav.how": "Come funziona", "nav.contact": "Contatti", "nav.cta": "Contattaci", "nav.dl": "Scarica COLLAB<span class='dl-x'>&nbsp;ora</span>", "hero.claim": "Tra le righe, oltre la lista.", "hero.cta2": "Scopri come funziona", "read.h1": "Non vendiamo liste di contatti.", "read.h2": "Vendiamo conoscenza: quali aziende contano, perché, e con quale fonte.", "proc.h": "Come ottieni la tua conoscenza.", "p1t": "Capisci chi cerchi", "p1p": "Ci racconti a parole tue cosa vendi, cosa compri o chi ti preoccupa. Insieme mettiamo a fuoco il tuo profilo ideale.", "p2t": "Porta i tuoi dati", "p2p": "Parti da quello che hai già: clienti, fornitori, aziende che conosci. La piattaforma è tua e i dati restano tuoi: li usiamo per cercare quelli che ti mancano.", "p3t": "Scegli dove guardare", "p3p": "Con ARGUS vedi le aziende più vicine al tuo profilo. Con LYNX ne apri una a fondo.", "p4t": "Ottieni la conoscenza", "p4p": "In pochi giorni, dentro ARGUS e LYNX: ogni azienda con il suo motivo e la sua fonte, e qualcuno che te la spiega.", "buy.h": "Le nostre soluzioni.", "buy.sub": "Un unico ambiente, soluzioni complementari per esigenze diverse: ARGUS ti fa scoprire le aziende che cerchi, LYNX ti fa conoscere a fondo quella che ti interessa.", "a.s": "Parti da qui quando devi trovare aziende nuove: clienti, distributori, fornitori, partner o concorrenti.", "a.2": "Affinità da 0 a 100", "a.2d": "Quanto ogni azienda è vicina al profilo ideale che ci hai indicato. Misura la distanza dalla tua richiesta, non la qualità dell'azienda.", "a.3": "Il motivo per cui l'abbiamo scelta, con la fonte", "a.3d": "Perché è rilevante per la tua richiesta, e il link per verificarlo.", "a.4": "Una ricerca per ogni obiettivo", "a.4d": "Clienti, distributori, fornitori, partner o concorrenti: la ricerca parte da quello che ti serve.", "l.q": "Cosa non so di questa azienda?", "l.s": "Quando un'azienda conta, devi conoscerla meglio di chiunque altro.", "l.1": "Un'azienda, a 360 gradi", "l.1d": "Cosa fa, come è organizzata, come sta andando, con chi compete e dove si sta muovendo, in un unico report interattivo.", "l.4": "Una chat che porta ogni analisi più a fondo", "l.4d": "Chiedi qualunque cosa sull'azienda, con le fonti, e aumenta la profondità dell'analisi.", "g.h1": "Cosa ti", "g.h2": "garantiamo.", "g1t": "Consegna in questione di giorni.", "g1p": "Dal momento in cui confermi il brief, i risultati ti arrivano in pochi giorni, e te li spieghiamo quando te li consegniamo.", "g2t": "Ogni informazione arriva con la sua fonte.", "g2p": "Se ti diciamo che un'azienda sta assumendo, accanto trovi il link all'annuncio.", "g3t": "Risposte alle tue domande per 30 giorni.", "g3p": "Dopo la consegna, per 30 giorni puoi chiedere qualunque cosa sul tuo report a chi l'ha scritto.", "g4t": "Una risposta entro la fine della giornata.", "g4p": "Qualunque cosa ci scrivi, qualcuno ti risponde in giornata.", "cta.h1": "Dicci chi", "cta.h2": "stai cercando.", "foot.claim": "Tra le righe, oltre la lista.", "foot.p": "Conoscenza per le decisioni strategiche e commerciali delle aziende B2B: clienti, distributori, fornitori, partner e concorrenti, in Italia e all'estero.", "foot.li": "Seguici su LinkedIn", "foot.sift": "SIFT", "foot.faq": "Domande frequenti", "foot.write": "Scrivici", "skip": "Vai al contenuto", "hero.t": "Conoscenza per decidere.", "hero.l1": "Per le scelte strategiche e commerciali della tua azienda.", "hero.l2": "Partiamo dai tuoi dati e cerchiamo quelli che ti mancano.", "hero.lcap": "A fuoco: le aziende vicine al tuo profilo", "hero.lill": "Esempio illustrativo", "a.q": "Cosa cerchi? Chi cerchi? Perché?", "l.5": "Solo fonti verificate", "l.5d": "Ogni informazione porta con sé la fonte e la data: la controlli con un clic.", "ex": "Guarda un esempio", "c.ex": "Scopri COLLAB", "g5t": "Una sola persona segue il tuo brief.", "g5p": "Chi legge il tuo brief è la stessa persona che scrive il tuo report, dalla prima lettura alla consegna.", "cl.k": "Per il tuo team", "cl.t": "lo spazio di lavoro condiviso per note, file, attività e calendario. Un prodotto a sé.", "foot.reply": "Rispondiamo entro la fine della giornata"}};
-function applyLang(l){document.querySelectorAll('[data-aria-en]').forEach(function(e){e.setAttribute('aria-label',e.getAttribute('data-aria-'+(l==='it'?'it':'en')))});document.documentElement.lang=l;document.querySelectorAll('[data-i18n]').forEach(function(el){var v=I18N[l]&&I18N[l][el.getAttribute('data-i18n')];if(v!==undefined)el.innerHTML=v});
-document.querySelectorAll('[data-lang]').forEach(function(b){var on=b.dataset.lang===l;if(b.tagName==='BUTTON')b.setAttribute('aria-pressed',on);else{if(on)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')}});
-try{localStorage.setItem('sift-lang',l)}catch(e){}}
-document.querySelectorAll('[data-lang]').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();applyLang(b.dataset.lang)})});
-var sl=((navigator.language||'').slice(0,2).toLowerCase()==='it'?'it':'en');try{sl=localStorage.getItem('sift-lang')||sl}catch(e){}
-if(sl!=='en')applyLang(sl);
-</script>
-<script src="assets/wrap.js" defer></script>
-<script src="assets/motion.js" defer></script>
+<script>window.HOME_I18N={"en": {"skip": "Skip to content", "hero.claim": "Between the lines, beyond the list.", "hero.t1": "Knowledge", "hero.t2": "for better decisions.", "hero.l1": "Which companies matter to you, and why.", "hero.l2": "Clients, suppliers, distributors, partners and competitors, each with its source.", "nav.ask": "Tell us who you're looking for", "hero.cta2": "See how it works", "pos.h1": "We don't sell contact lists.", "pos.h2": "We tell you why a company matters.", "pos.sub": "Every company comes with the reason it is relevant to your request and the source you can check. This is what a row of an ARGUS report looks like.", "buy.h": "Our solutions.", "buy.sub": "Two complementary solutions in one environment. ARGUS shows you the companies you are looking for. LYNX lets you know the one that matters, in depth.", "a.q": "What are you looking for? Who? Why?", "a.s": "Start here when you need to find new companies: clients, distributors, suppliers, partners or competitors.", "a.2": "Affinity from 0 to 100", "a.2d": "How close each company is to the ideal profile you gave us. It measures the distance from your request, not the quality of the company.", "a.3": "Why we picked it, with the source", "a.3d": "Why it is relevant to your request, and the link to check it.", "a.4": "A search for every goal", "a.4d": "Clients, distributors, suppliers, partners or competitors: the search starts from what you need.", "l.q": "What don't I know about this company?", "l.s": "When a company matters, know it better than anyone else.", "l.1": "One company, from every angle", "l.1d": "What it does, how it is organised, how it is doing, who it competes with and where it is heading, in one interactive report.", "l.4": "A chat that takes every analysis further", "l.4d": "Ask anything about the company and get answers with sources: every question takes the analysis deeper.", "l.5": "Verified sources only", "l.5d": "Every piece of information carries its source and date, so you can check it in one click.", "ex": "See an example", "big.unit": "hours a year", "big.t": "That is how long a salesperson spends looking for companies and working out which ones matter, instead of selling. <em>We give a good part of it back.</em>", "big.src": "17% of the working week (Salesforce, State of Sales 2024), applied to 1,700 working hours a year. Our calculation.", "calc.h": "Run the numbers for your team", "calc.p": "People looking for clients", "calc.o": "Hours a week, each", "calc.lost": "Time lost looking", "calc.saved": "Time saved with SIFT", "calc.hy": "hours a year", "calc.hy2": "hours a year, at least", "calc.note": "Rough estimate based on 42.5 working weeks. Time saved counts only the research SIFT does in full: 9 of the 17 percentage points (Salesforce, State of Sales 2024).", "proc.h": "How you get the knowledge you need.", "proc.k": "Step", "p1t": "Work out who you're after", "p1p": "Tell us in your own words what you sell, what you buy or who worries you. Together we pin down your ideal profile.", "p2t": "Bring your data", "p2p": "Start from what you already have: clients, suppliers, the companies you know. The platform is yours and the data stays yours: we use it to find what you're missing.", "p3t": "Choose where to look", "p3p": "With ARGUS you see the companies closest to your profile. With LYNX you open one of them in depth.", "p4t": "Get the knowledge", "p4p": "In a matter of days, inside ARGUS and LYNX: every company with its reason and source, and someone to walk you through it.", "proc.more": "See the full method", "g.h": "What we guarantee.", "g1t": "Delivered in a matter of days.", "g1p": "From the moment you confirm the brief, the results reach you in a matter of days, and we walk you through them when we hand them over.", "g2t": "Every finding comes with its source.", "g2p": "If we tell you a company is hiring, the link to the job ad is right there next to it.", "g3t": "Questions answered for 30 days.", "g3p": "After delivery, you can ask the person who wrote your report anything about it, for 30 days.", "g5t": "One person follows your brief.", "g5p": "The person who reads your brief is the one who writes your report, from the first read to delivery.", "g4t": "A reply by the end of the day.", "g4p": "Whatever you write to us, someone answers the same day.", "end.h1": "Tell us who", "end.h2": "you're looking for.", "end.p": "One sentence is enough. We reply by the end of the day.", "cl.k": "For your team", "cl.t": "the shared workspace for notes, files, tasks and calendar. A product of its own.", "c.ex": "Discover COLLAB", "nav.products": "Solutions", "nav.how": "How it works", "nav.contact": "Contact", "nav.dl": "Download COLLAB", "foot.sift": "SIFT", "foot.faq": "FAQ", "foot.write": "Write to us", "foot.reply": "We reply by the end of the day", "foot.claim": "Between the lines, beyond the list.", "foot.li": "Follow us on LinkedIn", "foot.p": "Knowledge for the strategic and commercial decisions of B2B companies: clients, distributors, suppliers, partners and competitors, in Italy and abroad."}, "it": {"skip": "Vai al contenuto", "hero.claim": "Tra le righe, oltre la lista.", "hero.t1": "Conoscenza", "hero.t2": "per decidere.", "hero.l1": "Quali aziende contano per te, e perché.", "hero.l2": "Clienti, fornitori, distributori, partner e concorrenti, ognuno con la sua fonte.", "nav.ask": "Dicci chi cerchi", "hero.cta2": "Scopri come funziona", "pos.h1": "Non vendiamo liste di contatti.", "pos.h2": "Ti diciamo perché un'azienda conta per te.", "pos.sub": "Ogni azienda arriva con il motivo per cui è vicina alla tua richiesta e la fonte da controllare. È così che si presenta una riga di un report ARGUS.", "buy.h": "Le nostre soluzioni.", "buy.sub": "Due soluzioni complementari, nello stesso ambiente. ARGUS ti fa scoprire le aziende che cerchi. LYNX ti fa conoscere a fondo quella che conta.", "a.q": "Cosa cerchi? Chi cerchi? Perché?", "a.s": "Parti da qui quando devi trovare aziende nuove: clienti, distributori, fornitori, partner o concorrenti.", "a.2": "Affinità da 0 a 100", "a.2d": "Quanto ogni azienda è vicina al profilo ideale che ci hai indicato. Misura la distanza dalla tua richiesta, non la qualità dell'azienda.", "a.3": "Il motivo per cui l'abbiamo scelta, con la fonte", "a.3d": "Perché è rilevante per la tua richiesta, e il link per verificarlo.", "a.4": "Una ricerca per ogni obiettivo", "a.4d": "Clienti, distributori, fornitori, partner o concorrenti: la ricerca parte da quello che ti serve.", "l.q": "Cosa non so di questa azienda?", "l.s": "Quando un'azienda conta, devi conoscerla meglio di chiunque altro.", "l.1": "Un'azienda, a 360 gradi", "l.1d": "Cosa fa, come è organizzata, come sta andando, con chi compete e dove si sta muovendo, in un unico report interattivo.", "l.4": "Una chat che porta ogni analisi più a fondo", "l.4d": "Chiedi qualunque cosa sull'azienda, con le fonti: ogni domanda aumenta la profondità dell'analisi.", "l.5": "Solo fonti verificate", "l.5d": "Ogni informazione porta con sé la fonte e la data: la controlli con un clic.", "ex": "Guarda un esempio", "big.unit": "ore l'anno", "big.t": "È il tempo che un commerciale passa a cercare aziende e a capire quali contano, invece di vendere. <em>Buona parte te la restituiamo.</em>", "big.src": "17% della settimana lavorativa (Salesforce, State of Sales 2024) su 1.700 ore lavorate in un anno. Calcolo nostro.", "calc.h": "Fai il conto per il tuo team", "calc.p": "Persone che cercano clienti", "calc.o": "Ore a settimana, a testa", "calc.lost": "Tempo perso a cercare", "calc.saved": "Tempo risparmiato con SIFT", "calc.hy": "ore l'anno", "calc.hy2": "ore l'anno, almeno", "calc.note": "Conto indicativo su 42,5 settimane lavorate. Il tempo risparmiato conta solo la ricerca che SIFT fa per intero: 9 punti sui 17 della settimana (Salesforce, State of Sales 2024).", "proc.h": "Come ottieni la tua conoscenza.", "proc.k": "Passo", "p1t": "Capisci chi cerchi", "p1p": "Ci racconti a parole tue cosa vendi, cosa compri o chi ti preoccupa. Insieme mettiamo a fuoco il tuo profilo ideale.", "p2t": "Porta i tuoi dati", "p2p": "Parti da quello che hai già: clienti, fornitori, aziende che conosci. La piattaforma è tua e i dati restano tuoi: li usiamo per cercare quelli che ti mancano.", "p3t": "Scegli dove guardare", "p3p": "Con ARGUS vedi le aziende più vicine al tuo profilo. Con LYNX ne apri una a fondo.", "p4t": "Ottieni la conoscenza", "p4p": "In pochi giorni, dentro ARGUS e LYNX: ogni azienda con il suo motivo e la sua fonte, e qualcuno che te la spiega.", "proc.more": "Scopri il metodo per intero", "g.h": "Cosa ti garantiamo.", "g1t": "Consegna in questione di giorni.", "g1p": "Dal momento in cui confermi il brief, i risultati ti arrivano in pochi giorni, e te li spieghiamo quando te li consegniamo.", "g2t": "Ogni informazione arriva con la sua fonte.", "g2p": "Se ti diciamo che un'azienda sta assumendo, accanto trovi il link all'annuncio.", "g3t": "Risposte alle tue domande per 30 giorni.", "g3p": "Dopo la consegna, per 30 giorni puoi chiedere qualunque cosa sul tuo report a chi l'ha scritto.", "g5t": "Una sola persona segue il tuo brief.", "g5p": "Chi legge il tuo brief è la stessa persona che scrive il tuo report, dalla prima lettura alla consegna.", "g4t": "Una risposta entro la fine della giornata.", "g4p": "Qualunque cosa ci scrivi, qualcuno ti risponde in giornata.", "end.h1": "Dicci chi", "end.h2": "stai cercando.", "end.p": "Basta una frase. Ti rispondiamo entro la fine della giornata.", "cl.k": "Per il tuo team", "cl.t": "lo spazio di lavoro condiviso per note, file, attività e calendario. Un prodotto a sé.", "c.ex": "Scopri COLLAB", "nav.products": "Soluzioni", "nav.how": "Come funziona", "nav.contact": "Contatti", "nav.dl": "Scarica COLLAB", "foot.sift": "SIFT", "foot.faq": "Domande frequenti", "foot.write": "Scrivici", "foot.reply": "Rispondiamo entro la fine della giornata", "foot.claim": "Tra le righe, oltre la lista.", "foot.li": "Seguici su LinkedIn", "foot.p": "Conoscenza per le decisioni strategiche e commerciali delle aziende B2B: clienti, distributori, fornitori, partner e concorrenti, in Italia e all'estero."}};</script>
+<script src="assets/home-v3.js"></script>
 <script src="assets/examples.js" defer></script>
-<script src="assets/swag.js" defer></script>
-<script src="/assets/cookie-notice.js" defer></script>
-<script src="assets/stato.js" defer></script>
-<script>/* Accesso nascosto al gioco: tre clic rapidi sul logo della home aprono la pagina 404 con "Setaccia". Un clic solo torna in cima, come prima. */
-(function(){var a=document.querySelector('.sn-logo');if(!a)return;var n=0,t=null;
-a.addEventListener('click',function(e){e.preventDefault();n++;clearTimeout(t);
-  if(n>=3){n=0;location.href='404.html#gioca';return;}
-  t=setTimeout(function(){n=0;window.scrollTo({top:0,behavior:'smooth'});},420);});})();</script>
 <script src="assets/nav.js" defer></script>
+<script src="/assets/cookie-notice.js" defer></script>
 </body>
 </html>
