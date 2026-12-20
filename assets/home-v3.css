@@ -375,3 +375,48 @@ html,body{overflow-x:clip}@media(max-width:480px){.ln .w{letter-spacing:inherit}
   .hero h1 .ln:nth-child(2){padding-left:.42em}
 }
 @media(max-width:760px){.hero h1{font-size:clamp(56px,16vw,84px);line-height:.92}}
+/* ===== v9 (20/12): gerarchia forte. Etichetta, frase, una riga, un'azione. Soluzioni come due grandi schede ===== */
+.ey{display:inline-flex;align-items:center;gap:10px;font:500 15px/1 var(--display);letter-spacing:-.005em;color:var(--g3);margin:0 0 clamp(22px,2.4vw,34px)}
+.ey:before{content:"";width:8px;height:8px;border-radius:50%;background:#6FEBBD;box-shadow:0 0 0 4px rgba(111,235,189,.18)}
+.pos .ey,.end .ey{color:#9FE8CD}
+.sol .sec-h{font-size:clamp(44px,6vw,96px);line-height:.98;letter-spacing:-.045em;max-width:12em}
+.sol .sec-sub{font-size:clamp(18px,1.5vw,21px);max-width:36em;margin-top:22px}
+.duo.pcs{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,1.6vw,24px);--gap:clamp(16px,1.6vw,24px);--pp:clamp(26px,3vw,48px);max-width:1520px;margin:clamp(64px,7vw,104px) auto 0;padding:0 var(--pad)}
+.pc{position:relative;display:flex;flex-direction:column;background:#003D32;color:#F2FBF7;border-radius:30px;padding:var(--pp);text-decoration:none;min-height:clamp(560px,52vw,760px);
+  transition:transform .6s var(--ease),box-shadow .6s var(--ease)}
+.pc:hover{transform:translateY(-4px);box-shadow:0 40px 80px -40px rgba(0,40,32,.6)}
+.pc-top{display:flex;align-items:center;gap:14px}
+.pc-top .plogo{width:46px;height:auto;border-radius:23%;box-shadow:none}
+.pc-name{font:700 clamp(26px,2.2vw,34px)/1 var(--display);letter-spacing:-.04em;color:#fff}
+.pc-view{font:500 15px/1 var(--sans);color:#8FD9BF;margin-left:4px}
+.pc-go{margin-left:auto;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.22);display:grid;place-items:center;font-size:18px;color:#fff;transition:background .3s,transform .4s var(--ease)}
+.pc:hover .pc-go{background:#6FEBBD;color:#003D32;transform:rotate(-45deg)}
+.pc .sv{margin:clamp(26px,3vw,44px) 0 0}
+.pc .sv figcaption{color:#9FC9BA;font-size:14.5px;margin-top:16px;min-height:0}
+.pc-bot{display:flex;flex-direction:column;margin-top:auto;padding-top:clamp(28px,3vw,44px)}
+.pc .q{font:600 clamp(26px,2.5vw,40px)/1.1 var(--display);letter-spacing:-.035em;color:#fff;max-width:14em}
+.pc .s{font:400 16.5px/1.6 var(--sans);color:#BFE3D6;margin-top:16px;max-width:32em}
+.pc-cta{display:inline-flex;align-items:center;gap:8px;margin-top:26px;font:600 16px var(--display);color:#6FEBBD}
+.duo.pcs .duo-br{grid-column:1/-1;grid-row:2;margin-top:clamp(40px,4vw,64px)}
+.pc.a{grid-row:1;grid-column:1}.pc.l{grid-row:1;grid-column:2}
+/* disegni su fondo scuro */
+.pc .sv .dt{fill:#2D7564}
+.pc .sv .hi circle,.pc .sv .pick circle{fill:#6FEBBD}
+.pc .sv .hi text,.pc .sv .pick text{fill:#DFF7EE}
+.pc .sv .pick .halo,.pc .sv .core .halo{stroke:#6FEBBD;fill:none}
+.pc .sv .br{stroke:#6FEBBD}
+.pc .sv .core circle{fill:#0A5143}
+.pc .sv .core text{fill:#F2FBF7}
+.pc .sv .fc path{stroke:#6FEBBD;opacity:.7}
+.pc .sv .fc circle{fill:#003D32;stroke:#6FEBBD}
+.pc .sv .fc text{fill:#E4F6EF}
+.pc.a .sv-c:after{left:100%;width:calc(var(--gap) + 2*var(--pp));background:#6FEBBD;z-index:2}
+.duo.pcs .pc.l .sv .br{transition-delay:2.6s}
+@media(max-width:900px){
+  .duo.pcs{grid-template-columns:1fr}
+  .pc.a,.pc.l{grid-column:1;grid-row:auto}.duo.pcs .duo-br{grid-row:auto}
+  .pc{min-height:0}
+  .pc.a .sv-c:after{display:none}
+}
+.pc.a .sv-c:after{content:"";position:absolute;top:calc(50% - 1px);height:2px;transform:scaleX(0);transform-origin:left;transition:transform .9s var(--ease) 1.9s}.pc.a .sv.on .sv-c:after{transform:scaleX(1)}@media(max-width:900px){.pc.a .sv-c:after{display:none}}
+@media(max-width:560px){.pc-view{display:none}.pc .sv .fc text{font-size:25px!important}.pc .sv .hi text,.pc .sv .pick text{font-size:24px!important}.pc .sv .core text{font-size:19px!important}}

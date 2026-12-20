@@ -18,12 +18,6 @@
   apply();
   var rz;window.addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(apply,150)});
   new MutationObserver(apply).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
-  /* linea di lettura: si riempie mentre scorri la pagina (le schede prodotto scorrono dentro #tour) */
-  var bar=document.createElement('span');bar.className='sn-read';bar.setAttribute('aria-hidden','true');sn.appendChild(bar);
-  var box=document.getElementById('tour'),tk=false;
-  function rd(){tk=false;var el=box||document.documentElement,top=box?box.scrollTop:window.scrollY,h=(box?box.scrollHeight-box.clientHeight:el.scrollHeight-innerHeight)||1;
-    sn.style.setProperty('--read',Math.min(1,Math.max(0,top/h)).toFixed(4));}
-  (box||window).addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(rd);}},{passive:true});rd();
   var m=sn.querySelector('.sn-menu');
   if(m){
     m.querySelectorAll('.sn-panel a').forEach(function(a){a.addEventListener('click',function(){m.removeAttribute('open')})});
