@@ -63,7 +63,7 @@
   var T={
     "SIFT \u00b7 Signal-driven account research for B2B teams":"SIFT \u00b7 Ricerca sulle aziende basata sui segnali, per team B2B",
     "Products: ARGUS, LYNX & COLLAB | SIFT":"Prodotti: ARGUS, LYNX e COLLAB | SIFT",
-    "How it works: Method & team | SIFT":"Come funziona: metodo e team | SIFT",
+    "The method | SIFT":"Il metodo | SIFT",
     "Contact: Book a call | SIFT":"Contatti: prenota una call | SIFT",
     "ARGUS: Signal-scored lead lists | SIFT":"ARGUS: liste di contatti valutate sui segnali | SIFT",
     "LYNX: Account intelligence & strategic briefs | SIFT":"LYNX: schede aziende e analisi strategiche | SIFT",

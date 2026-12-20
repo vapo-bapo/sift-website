@@ -67,6 +67,6 @@
 
   /* tre clic sul logo aprono il gioco nascosto, un clic torna in cima */
   var a=document.querySelector('.sn-logo');
-  if(a){var n=0,t=null;a.addEventListener('click',function(e){e.preventDefault();n++;clearTimeout(t);if(n>=3){n=0;location.href='404.html#gioca';return;}
+  if(a&&document.body.classList.contains('home')){var n=0,t=null;a.addEventListener('click',function(e){e.preventDefault();n++;clearTimeout(t);if(n>=3){n=0;location.href='404.html#gioca';return;}
     t=setTimeout(function(){n=0;window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});},420);});}
 })();

@@ -2,8 +2,8 @@
    La lingua la decide la pagina (attributo lang di <html>); qui si segue e basta. */
 (function(){
   var T={
-    en:{how:'How it works',ask:'Tell us who you\'re looking for',askS:'Get in touch',dl:'Download COLLAB',menu:'Menu',home:'SIFT home',lang:'Language'},
-    it:{how:'Come funziona',ask:'Dicci chi cerchi',askS:'Dicci chi cerchi',dl:'Scarica COLLAB',menu:'Menu',home:'SIFT, pagina iniziale',lang:'Lingua'}
+    en:{how:'The method',ask:'Tell us who you\'re looking for',askS:'Get in touch',dl:'Download COLLAB',menu:'Menu',home:'SIFT home',lang:'Language'},
+    it:{how:'Il metodo',ask:'Dicci chi cerchi',askS:'Dicci chi cerchi',dl:'Scarica COLLAB',menu:'Menu',home:'SIFT, pagina iniziale',lang:'Lingua'}
   };
   var sn=document.getElementById('sn');if(!sn)return;
   function lang(){return (document.documentElement.lang||'').slice(0,2)==='it'?'it':'en'}
