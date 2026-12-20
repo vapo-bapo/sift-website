@@ -6,7 +6,7 @@
 
   var D={
     it:{
-      head:'LYNX · Analisi azienda',file:'Report 0427',date:'14 nov 2026',demo:'Esempio dimostrativo · azienda, concorrenti e segnali inventati',
+      head:'LYNX · Analisi azienda',file:'Dossier 0427',date:'14 nov 2026',demo:'Esempio dimostrativo · azienda, concorrenti e segnali inventati',
       tabs:['Panoramica','Mercato','Segnali','Da dove partire'],page:'Pagina',of:'di',
       p1:{name:'Valtera Software',sub:'Gestionale per aziende di distribuzione · Padova',
         sum:'Ha aperto una sede a Monaco a settembre e sta costruendo per la prima volta una squadra commerciale.',
@@ -30,7 +30,7 @@
         steps:['Muoviti questa settimana, mentre la squadra prende forma.','Porta un numero: quanto tempo perde oggi chi entra nella squadra a costruirsi una lista.','Parla del mercato tedesco: è dove stanno andando.']}
     },
     en:{
-      head:'LYNX · Company analysis',file:'Report 0427',date:'14 Nov 2026',demo:'Illustrative sample · company, competitors and signals invented',
+      head:'LYNX · Company analysis',file:'Dossier 0427',date:'14 Nov 2026',demo:'Illustrative sample · company, competitors and signals invented',
       tabs:['Overview','Market','Signals','Where to start'],page:'Page',of:'of',
       p1:{name:'Valtera Software',sub:'ERP for distribution companies · Padua',
         sum:'Opened an office in Munich in September and is building a sales team for the first time.',
