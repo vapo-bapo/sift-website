@@ -574,3 +574,9 @@ html,body{overflow-x:clip}@media(max-width:480px){.ln .w{letter-spacing:inherit}
 .path .path-more{margin-top:clamp(36px,4vw,56px)}
 @media(max-width:900px){.path-idx{grid-template-columns:1fr 1fr;gap:28px 20px}}
 .adv-line .k{color:var(--g3)}
+
+/* lembo arricciato: bordi curvi e punta arrotondata (20/12 sera) */
+.peel-back,.peel-back:after{clip-path:polygon(0.0% 0.0%,1.5% 9.1%,2.7% 18.1%,3.7% 26.9%,4.5% 35.5%,5.0% 44.0%,5.3% 52.3%,5.3% 60.5%,5.1% 68.5%,4.7% 76.3%,4.0% 84.0%,3.3% 87.7%,3.2% 90.8%,3.8% 93.2%,5.0% 95.0%,6.8% 96.2%,9.2% 96.8%,12.3% 96.7%,16.0% 96.0%,23.7% 95.3%,31.5% 94.9%,39.5% 94.7%,47.7% 94.7%,56.0% 95.0%,64.5% 95.5%,73.1% 96.3%,81.9% 97.3%,90.9% 98.5%,100.0% 100.0%)}
+.peel-back{background:linear-gradient(225deg,rgba(255,255,255,0) 49.4%,rgba(255,255,255,.9) 50%,rgba(255,255,255,0) 51.5%),radial-gradient(90% 90% at 18% 82%,#FFFFFF 0%,#E4FBF1 30%,#B6F2D9 62%,#7FE6BF 100%)}
+.peel{filter:drop-shadow(-6px 9px 9px rgba(0,30,24,.38)) drop-shadow(-1px 1px 1.5px rgba(0,30,24,.3))}
+.pc:after{content:"";position:absolute;top:0;right:0;width:calc(var(--c)*1.25);height:calc(var(--c)*1.25);pointer-events:none;z-index:2;background:linear-gradient(225deg,rgba(0,0,0,0) 38%,rgba(0,20,16,.28) 40%,rgba(0,20,16,0) 62%)}
