@@ -346,3 +346,23 @@ html,body{overflow-x:clip}@media(max-width:480px){.ln .w{letter-spacing:inherit}
 @media(min-width:761px){.hero h1{font-size:min(104px,6.2vw,calc((100vw - var(--H)*1.2667*.53 - 8vw)/9.3))}}
 .end h2{max-width:none;font-size:clamp(44px,6vw,96px)}
 .pr .plogo{width:clamp(44px,3.6vw,56px);height:auto;flex:none;border-radius:22%;box-shadow:0 10px 24px -12px rgba(0,61,50,.55)}
+/* ===== v7 (20/12): più respiro ===== */
+:root{--pad:clamp(24px,6vw,112px)}
+.pos{padding:clamp(130px,17vw,250px) 0 clamp(120px,15vw,220px)}
+.sol{padding:clamp(140px,17vw,250px) 0 clamp(120px,14vw,200px)}
+.time{padding:clamp(100px,12vw,180px) 0 clamp(130px,15vw,220px)}
+.path{padding:clamp(130px,16vw,230px) 0}
+.guar{padding:clamp(130px,16vw,230px) 0}
+.end{padding:clamp(140px,18vw,260px) 0}
+.hero-lead{margin-top:clamp(36px,4vw,56px)}.hero-ctas{margin-top:clamp(40px,4.5vw,64px)}
+.sec-sub,.pos-sub,.hero-lead p{line-height:1.7}
+.duo{column-gap:clamp(56px,8vw,160px);margin-top:clamp(80px,9vw,140px);max-width:1520px}
+.pr-view{margin-bottom:28px}
+.sv figcaption{margin-top:22px}
+.pr-txt{padding-top:clamp(48px,5vw,72px);margin-top:clamp(40px,4vw,56px)}
+.pr .q{margin:30px 0 16px}.pr .s{margin-bottom:36px;line-height:1.7}
+.pr .ft{padding:26px 0;gap:28px}
+.pr dd{line-height:1.7}
+.pr .go{margin-top:28px}
+.duo-br{margin-top:clamp(72px,8vw,120px)}
+.pr .plogo{border-radius:23%}
