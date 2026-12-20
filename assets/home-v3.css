@@ -366,3 +366,12 @@ html,body{overflow-x:clip}@media(max-width:480px){.ln .w{letter-spacing:inherit}
 .pr .go{margin-top:28px}
 .duo-br{margin-top:clamp(72px,8vw,120px)}
 .pr .plogo{border-radius:23%}
+/* titolo ancora più grande: il simbolo si sposta un po' a sinistra per fargli spazio */
+@media(min-width:761px){
+  .orbit{transform:translate3d(calc(var(--H)*1.2667*-.6),calc(var(--sn-h,76px) - var(--H)*.2),0)!important}
+  .hero-in{padding-left:calc(var(--H)*1.2667*.4 + clamp(28px,3vw,56px))}
+  .hero h1{line-height:.9;letter-spacing:-.055em;font-size:min(184px,calc((100vw - var(--H)*1.2667*.4 - 7vw)/7.6))}
+  html[lang=en] .hero h1{font-size:min(184px,calc((100vw - var(--H)*1.2667*.4 - 7vw)/9.8))}
+  .hero h1 .ln:nth-child(2){padding-left:.42em}
+}
+@media(max-width:760px){.hero h1{font-size:clamp(56px,16vw,84px);line-height:.92}}
