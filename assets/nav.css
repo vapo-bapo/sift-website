@@ -118,3 +118,11 @@ footer .f-bottom{padding-top:14px!important;padding-bottom:18px!important}
 .sn-home{display:inline-flex;align-items:center;gap:7px}
 .sn-home svg{flex:none;opacity:.9}
 .sn-panel .sn-home{gap:10px}
+/* pagine prodotto: barra, menu e footer nei colori del prodotto, niente menta (21/12) */
+body.pg-argus,body.pg-lynx{--sn-dim:color-mix(in srgb,var(--mint2) 80%,#fff)}
+body.pg-argus .sn,body.pg-lynx .sn,body.pg-argus .sn-panel,body.pg-lynx .sn-panel{background:var(--g1)}
+body.pg-argus .sn-cta,body.pg-lynx .sn-cta{background:var(--mint);color:var(--g1)!important}
+body.pg-argus .sn-read,body.pg-lynx .sn-read{background:var(--mint)}
+body.pg-argus footer,body.pg-lynx footer{background:var(--g1)}
+body.pg-argus footer .f-col h2,body.pg-lynx footer .f-col h2{color:var(--mint)!important}
+body.pg-argus footer .f-col span,body.pg-lynx footer .f-col span{color:var(--mint2)}
