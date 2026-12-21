@@ -615,3 +615,80 @@ body.pg-argus .btn:hover{background:#D9E2A0}body.pg-lynx .btn:hover{background:#
 body.pg-argus .rep-sec,body.pg-lynx .rep-sec{background:var(--pale);border-color:var(--line)}
 body.pg-argus .step-eyebrow:before,body.pg-lynx .step-eyebrow:before{display:none}
 body.pg-argus .orbit,body.pg-lynx .orbit{color:var(--g1)}
+
+/* ===== revisione spazi del designer (21/12) ===== */
+/* ===== spazi (21/12): una sola scala di spazi per tutte le pagine che usano questo foglio =====
+   Da aggiungere in coda a home-v3.css. Tocca solo margini, padding, larghezze e allineamenti.
+   Cinque misure, sempre le stesse:
+   --sp-1  dettaglio (etichetta e titolo dentro le righe, piccoli scarti)
+   --sp-2  etichetta -> titolo
+   --sp-3  titolo -> testo, testo -> pulsanti o elenco
+   --sp-4  intestazione -> contenuto; mezzo passo tra capitoli sullo stesso fondo
+   --sp-5  respiro di una sezione (sopra e sotto)
+   Regola dei fondi: due sezioni sullo stesso fondo non sommano due respiri pieni. */
+:root{
+  --sp-1:clamp(12px,1.2vw,16px);
+  --sp-2:clamp(18px,1.8vw,26px);
+  --sp-3:clamp(26px,2.8vw,40px);
+  --sp-4:clamp(44px,5vw,72px);
+  --sp-5:clamp(80px,9vw,136px)
+}
+
+/* --- respiro delle sezioni --- */
+.pos,.sol,.time,.path,.advh,.end,.msteps,.adv,.mguar,.vs-sec,.rep-sec{padding-top:var(--sp-5);padding-bottom:var(--sp-5)}
+.phero{padding-top:var(--sp-5);padding-bottom:var(--sp-5)}
+.mfaq{padding-top:0;padding-bottom:var(--sp-5)}
+/* stesso fondo, sezioni che si toccano: un respiro e mezzo, non due */
+.sol{padding-bottom:var(--sp-4)}                 /* home: soluzioni -> il tempo */
+.time{padding-top:var(--sp-4)}
+.adv{padding-bottom:var(--sp-4)}                 /* Il metodo: Advisory -> garanzie */
+.mguar{padding-top:var(--sp-4);padding-bottom:var(--sp-4)} /* garanzie -> domande */
+.mfaq{padding-top:var(--sp-4)}
+/* pagine prodotto: i capitoli sono un racconto unico, si separano di un solo respiro */
+.pg-prod .phero{padding-bottom:var(--sp-4)}
+.ch{padding-top:var(--sp-4);padding-bottom:var(--sp-4)}
+.ch:has(+.rep-sec),.ch:has(+.end){padding-bottom:var(--sp-5)}
+.ch.vs-sec{padding-bottom:var(--sp-5)}
+.ch.rep-sec{padding-top:var(--sp-5);padding-bottom:var(--sp-5)}
+
+/* --- etichetta -> titolo --- */
+.ey,.vs-sec .step-eyebrow,.rep-sec .step-eyebrow,.mrow-tag{margin-bottom:var(--sp-2)}
+.mrow-tag{margin-bottom:var(--sp-1)}
+
+/* --- titolo -> testo --- */
+.pos-sub,.sol .sec-sub,.msteps .sec-sub,.ch-p,.phero-lead,.rep-sec .sub,.end p{margin-top:var(--sp-3)}
+.adv-p,.advh-p{margin-top:var(--sp-3);margin-bottom:var(--sp-3)}
+.hero-lead{margin-top:var(--sp-3)}
+.guar-big p,.mg p{margin-top:var(--sp-1)}
+
+/* --- testo -> pulsanti, link, elenchi --- */
+.hero-ctas,.phero .hero-ctas,.end .btn,.path .path-more,.ch-l{margin-top:var(--sp-3)}
+.end-note{margin-top:var(--sp-2)}
+
+/* --- intestazione -> contenuto --- */
+.exr,.duo.pcs,.calc,.path-idx,.mrows,.mg{margin-top:var(--sp-4)}
+.duo.pcs .duo-br{margin-top:var(--sp-4)}
+.rep-sec .dossier{padding-top:var(--sp-4);padding-bottom:0}
+
+/* --- larghezze e allineamenti: un solo bordo sinistro per testi e blocchi --- */
+.duo.pcs{max-width:var(--max)}                   /* le due schede partono dal filo dei titoli */
+.pc{min-height:clamp(480px,42vw,600px)}
+.vs-sec .container,.rep-sec .container{max-width:var(--max)}
+/* il confronto: etichetta, titolo e testo in alto, niente vuoto sopra il titolo */
+.vs-head{align-items:start;margin-bottom:var(--sp-3);gap:var(--sp-2) var(--sp-4)}
+.vs-head p{padding-top:.4em}
+/* colonne di testo: due misure di riga */
+.sol .sec-sub,.msteps .sec-sub,.advh-p,.adv-p,.rep-sec .sub,.vs-sec .vs-head p{max-width:36em}
+.ch-p,.ch-l{max-width:34em}
+
+/* --- telefono e tablet --- */
+@media(max-width:900px){
+  .ch-in{gap:var(--sp-4)}
+  .pr.l{margin-top:var(--sp-4)}
+  .mrow{gap:var(--sp-1)}
+}
+@media(max-width:760px){
+  .hero{padding-bottom:var(--sp-4)}
+  .hero-ctas{margin-top:var(--sp-3)}
+  .vs-head{gap:var(--sp-1)}
+}
