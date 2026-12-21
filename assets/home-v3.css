@@ -788,3 +788,4 @@ body.pg-argus #sn .sn-lang .lang-btn:not([aria-pressed=true]),body.pg-lynx #sn .
   .vs-in button,.vs-seg button{font-size:13px;padding:0 4px}
   .dz-tabs button{padding:0 8px}
 }
+.rv:focus,.rv:focus-within{opacity:1!important;transform:none!important;filter:none!important}
