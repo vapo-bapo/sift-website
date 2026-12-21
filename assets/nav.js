@@ -2,10 +2,12 @@
    La lingua la decide la pagina (attributo lang di <html>); qui si segue e basta. */
 (function(){
   var T={
-    en:{how:'The method',ask:'Tell us who you\'re looking for',askS:'Get in touch',dl:'Download COLLAB',menu:'Menu',home:'SIFT home',lang:'Language'},
-    it:{how:'Il metodo',ask:'Dicci chi cerchi',askS:'Dicci chi cerchi',dl:'Scarica COLLAB',menu:'Menu',home:'SIFT, pagina iniziale',lang:'Lingua'}
+    en:{how:'The method',ask:'Tell us who you\'re looking for',askS:'Get in touch',dl:'Download COLLAB',menu:'Menu',home:'SIFT home',lang:'Language',hm:'Home'},
+    it:{how:'Il metodo',ask:'Dicci chi cerchi',askS:'Dicci chi cerchi',dl:'Scarica COLLAB',menu:'Menu',home:'SIFT, pagina iniziale',lang:'Lingua',hm:'Home'}
   };
   var sn=document.getElementById('sn');if(!sn)return;
+  var HI='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>';
+  [sn.querySelector('.sn-main'),sn.querySelector('.sn-panel')].forEach(function(box){if(!box||box.querySelector('.sn-home'))return;var a=document.createElement('a');a.className='sn-home';a.href='index.html';a.setAttribute('data-page','index');a.innerHTML=HI+'<span data-sn="hm">Home</span>';box.insertBefore(a,box.firstChild)});
   function lang(){return (document.documentElement.lang||'').slice(0,2)==='it'?'it':'en'}
   function apply(){
     var l=lang(),t=T[l];

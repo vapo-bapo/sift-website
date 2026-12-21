@@ -114,3 +114,7 @@ footer .f-col span{padding:4px 0!important;flex-basis:100%;font-size:14px;color:
 footer .f-bottom{padding-top:14px!important;padding-bottom:18px!important}
 @media(max-width:900px){footer .foot,.site-foot .foot{grid-template-columns:1fr 1fr!important}footer .f-brand{grid-column:1/-1}}
 @media(max-width:560px){footer .foot,.site-foot .foot{grid-template-columns:1fr!important;padding-top:36px!important}}
+/* link chiaro per tornare alla home (21/12) */
+.sn-home{display:inline-flex;align-items:center;gap:7px}
+.sn-home svg{flex:none;opacity:.9}
+.sn-panel .sn-home{gap:10px}
