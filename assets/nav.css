@@ -153,3 +153,11 @@ footer .dl-x,.site-foot .dl-x{display:none}
 }
 body.pg-argus .sn-main a[aria-current=page]:after,body.pg-lynx .sn-main a[aria-current=page]:after{background:var(--mint)}
 @media(min-width:941px){.sn-side{margin-left:0!important}}
+/* pulsante della barra: nascosto finché si vede quello dell'apertura; tolto in contatti e demo (21/12) */
+.sn-cta{transition:opacity .3s,visibility .3s}
+.sn-cta.sn-cta-off{opacity:0;visibility:hidden;pointer-events:none}
+html[data-pg=contact] .sn-cta,html[data-pg=demo] .sn-cta{display:none!important}
+/* meno pulsanti doppi (revisione pulsanti 21/12) */
+.contact-card .btn{display:none!important}
+.tour-exit{display:none!important}
+.tour-foot a[data-i18n="nav.back"],.tour-legal a[data-i18n="rep.faq"]{display:none}
