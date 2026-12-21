@@ -706,3 +706,85 @@ body.pg-argus footer .f-claim,body.pg-lynx footer .f-claim{color:var(--mint)}
 /* domande frequenti divise per argomento (21/12) */
 .fq-g{font:600 13px/1.2 var(--sans);letter-spacing:.02em;color:var(--g3);margin:clamp(34px,3.4vw,48px) 0 6px}
 .fqs .fq-g:first-child{margin-top:0}
+
+/* ===== revisione grafica 21/12 sera ===== */
+/* ===== QA grafica (21/12): piccole correzioni visive. Da aggiungere in coda ad assets/home-v3.css =====
+   Pagine: index, about, argus, lynx. Solo stile: nessun testo, nessuna struttura, palette invariate. */
+
+/* --- home: l'esempio di report non si apriva mai. Il sipario partiva da clip-path 100%, quindi l'area
+   visibile era zero e l'IntersectionObserver (soglia .18) non scattava: restava un blocco vuoto nella fascia scura */
+.exr.rv:not(.on){clip-path:inset(0 0 76% 0 round 22px)}
+
+/* --- home, telefono: il simbolo accanto al titolo copriva la prima riga del testo sotto */
+@media(max-width:760px){body.home .hero h1{min-height:calc(40px + 37.8vw)}}
+
+/* --- home: anello di focus delle schede ARGUS e LYNX tagliato dal clip-path dell'angolo: lo porto dentro */
+.pc:focus-visible{outline-offset:-7px}
+
+/* --- home: righe orfane ("passeggiata.", "calma.") */
+#time-h,.time-t{text-wrap:pretty}
+.pc .s{text-wrap:pretty}
+
+/* --- home: note in grigio chiaro sotto la soglia di leggibilità (4,1 e 3,8:1) */
+.time-src,.calc-note,.exr-a small{color:var(--dim)}
+.exr-k{color:var(--mint2)}
+
+/* --- home, calcolatore: campi non allineati quando le etichette vanno a capo in modo diverso,
+   numeri grandi che escono dalle schede su 320 */
+.calc label{justify-content:space-between}
+@media(max-width:420px){
+  .calc-out div{padding:16px 16px}
+  .calc-out b{font-size:clamp(30px,9.4vw,38px)}
+}
+@media(max-width:360px){.calc-out{grid-template-columns:1fr}}
+
+/* --- home: schede ARGUS e LYNX, testo con la tinta menta sul fondo del prodotto */
+.pc.a .s,.pc.l .s{color:color-mix(in srgb,#fff 80%,var(--P3))}
+.pc.a .pc-f,.pc.l .pc-f{color:color-mix(in srgb,#fff 92%,var(--P3))}
+
+/* --- Il metodo: etichetta "Quattro passi" verde scuro su fondo verde scuro (2,3:1) */
+.msteps .ey{color:#9FE8CD}
+
+/* ===== pagine prodotto: niente menta SIFT dentro ARGUS e LYNX ===== */
+body.pg-argus,body.pg-lynx{--sn-line:color-mix(in srgb,var(--mint) 24%,var(--g1))}
+body.pg-argus .sn-panel,body.pg-lynx .sn-panel{box-shadow:0 18px 30px color-mix(in srgb,var(--g1) 35%,transparent)}
+body.pg-argus #sn .sn-lang .lang-btn:not([aria-pressed=true]),body.pg-lynx #sn .sn-lang .lang-btn:not([aria-pressed=true]){color:var(--sn-dim)!important}
+/* schermate di esempio (.ui) */
+:is(.pg-argus,.pg-lynx) .ui{color:color-mix(in srgb,var(--mint2) 22%,#fff);box-shadow:0 50px 90px -50px color-mix(in srgb,var(--g1) 55%,transparent)}
+:is(.pg-argus,.pg-lynx) :is(.ui-h,.ui-ar small,.ui .lb,.ui-co em){color:var(--mint)}
+:is(.pg-argus,.pg-lynx) .ui-ex{color:color-mix(in srgb,var(--mint2) 72%,var(--g1))}
+:is(.pg-argus,.pg-lynx) .chip{background:color-mix(in srgb,var(--mint) 10%,transparent);border-color:color-mix(in srgb,var(--mint) 28%,transparent);color:color-mix(in srgb,var(--mint2) 55%,#fff)}
+:is(.pg-argus,.pg-lynx) :is(.ui-note,.ui-fun div){color:color-mix(in srgb,var(--mint2) 78%,var(--g1))}
+:is(.pg-argus,.pg-lynx) .ui-fun .on{background:color-mix(in srgb,var(--mint) 14%,transparent);outline-color:color-mix(in srgb,var(--mint) 40%,transparent)}
+:is(.pg-argus,.pg-lynx) :is(.ui-rows p,.ui-co p,.ui-miss p){color:color-mix(in srgb,var(--mint2) 85%,#fff)}
+:is(.pg-argus,.pg-lynx) .ui-sec p{color:color-mix(in srgb,var(--mint2) 22%,#fff)}
+:is(.pg-argus,.pg-lynx) .ui-ask .q{color:color-mix(in srgb,var(--mint2) 55%,#fff);border-color:color-mix(in srgb,var(--mint) 30%,transparent)}
+:is(.pg-argus,.pg-lynx) .end h2 .ln:nth-child(2){color:var(--mint)}
+:is(.pg-argus,.pg-lynx) .dz-ask{color:var(--ink)}
+:is(.pg-argus,.pg-lynx) .dz-tabs button span{color:color-mix(in srgb,var(--dim) 80%,var(--bg))}
+:is(.pg-argus,.pg-lynx) .dz-tabs button[aria-selected=true] span{color:var(--pe)}
+/* footer */
+:is(.pg-argus,.pg-lynx) :is(.f-li,.f-bottom){border-color:color-mix(in srgb,var(--mint) 28%,var(--g1))}
+:is(.pg-argus,.pg-lynx) :is(.f-col a,.f-bottom a){color:color-mix(in srgb,var(--mint2) 40%,#fff)}
+
+/* --- ARGUS, il confronto: la lista comprata resta spenta ma leggibile (era 2,2-3,1:1) */
+.vs-raw .vs-hd span,.vs-raw .vs-hd em,.vs-raw .vs-n small,.vs-raw .vs-w{color:#5F6B68}
+.vs-raw .vs-s{color:#646F6C}
+
+/* --- pagine prodotto, telefono: elementi che uscivano dalle schede */
+.ui-ar span{flex:1 1 auto;min-width:0}.ui-ar small{flex:none}
+@media(max-width:560px){
+  .ui-h,.ui-act{flex-wrap:wrap}
+  .ui-fun div{padding:14px 10px}
+  .ui-fun b{font-size:clamp(20px,6.4vw,28px)}
+  .dz-foot{flex-wrap:wrap;gap:4px 16px}
+}
+@media(max-width:400px){.ds-t{font-size:26px}}
+/* home, 320-380: nell'esempio la colonna del punteggio schiacciava il nome dell'azienda */
+@media(max-width:380px){.exr-row{grid-template-columns:1fr}.exr-a{grid-column:1;grid-row:auto;text-align:left}.exr-a i{margin-left:0}}
+@media(max-width:360px){
+  .ui-fun{grid-template-columns:1fr}
+  .ui-fun div{flex-direction:row;align-items:baseline;justify-content:space-between}
+  .vs-in button,.vs-seg button{font-size:13px;padding:0 4px}
+  .dz-tabs button{padding:0 8px}
+}

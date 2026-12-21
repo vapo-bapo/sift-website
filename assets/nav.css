@@ -161,3 +161,22 @@ html[data-pg=contact] .sn-cta,html[data-pg=demo] .sn-cta{display:none!important}
 .contact-card .btn{display:none!important}
 .tour-exit{display:none!important}
 .tour-foot a[data-i18n="nav.back"],.tour-legal a[data-i18n="rep.faq"]{display:none}
+
+/* ===== revisione grafica 21/12 sera ===== */
+/* ===== QA grafica (21/12): piccole correzioni visive. Da aggiungere in coda ad assets/nav.css =====
+   Pensato per collab, contact, demo, download, privacy, cookie. nav.css si carica su tutte le pagine,
+   quindi ogni regola qui è scritta per non toccare le altre (selettori delle sole pagine interne o del footer comune). */
+
+/* --- footer, 901-1180 px: l'indirizzo email usciva dalla sua colonna fino al bordo pagina */
+@media(min-width:901px){footer .foot,.site-foot .foot{grid-template-columns:1.3fr 1fr 1.4fr minmax(min-content,1fr)!important}}
+
+/* --- Scarica COLLAB: pulsante "Scrivici" scuro su fondo scuro, quasi invisibile */
+.dl-help .btn-outline{color:#F7FCFA!important;border-color:rgba(247,252,250,.45)!important}
+.dl-help .btn-outline:hover{color:#fff!important;border-color:#6FEBBD!important}
+
+/* --- "Preferenze cookie" nel footer sotto la soglia di leggibilità (4,4:1) */
+body:not(.pg-argus):not(.pg-lynx) .f-co .ck-pref{color:#9FE3CB}
+.tour-legal .ck-pref{color:rgba(247,252,250,.74)}
+
+/* --- COLLAB: testi grigi delle schermate di esempio sotto 3:1 */
+body:not([class]) :is(.screen-title,.notes-label,.notes-main>p,.files-meta,.files-search,.fc,.dropzone .max,.cal-meta,.dow,.cal-cell,.scroll-hint span){color:#5F6E69}
