@@ -1,6 +1,5 @@
 User-agent: *
 Allow: /
 Disallow: /_archivio/
-Disallow: /video/
 Disallow: /data/
 Sitemap: https://www.sifttechnology.com/sitemap.xml
