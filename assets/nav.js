@@ -11,7 +11,7 @@
   function lang(){return (document.documentElement.lang||'').slice(0,2)==='it'?'it':'en'}
   function apply(){
     var l=lang(),t=T[l];
-    var nr=window.innerWidth<560;sn.querySelectorAll('[data-sn]').forEach(function(e){var k=e.getAttribute('data-sn');if(k==='ask'&&nr&&!e.closest('.sn-panel'))k='askS';var v=t[k];if(v)e.textContent=v});
+    var nr=window.innerWidth<560||(l==='en'&&window.innerWidth<1300);sn.querySelectorAll('[data-sn]').forEach(function(e){var k=e.getAttribute('data-sn');if(k==='ask'&&nr&&!e.closest('.sn-panel'))k='askS';var v=t[k];if(v)e.textContent=v});
     sn.querySelectorAll('[data-sn-al]').forEach(function(e){var v=t[e.getAttribute('data-sn-al')];if(v)e.setAttribute('aria-label',v)});
     sn.querySelectorAll('.sn-lang button').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-lang')===l?'true':'false')});
   }

@@ -126,3 +126,12 @@ body.pg-argus .sn-read,body.pg-lynx .sn-read{background:var(--mint)}
 body.pg-argus footer,body.pg-lynx footer{background:var(--g1)}
 body.pg-argus footer .f-col h2,body.pg-lynx footer .f-col h2{color:var(--mint)!important}
 body.pg-argus footer .f-col span,body.pg-lynx footer .f-col span{color:var(--mint2)}
+/* barra: niente sovrapposizioni e voci raggruppate, Home | prodotti | Il metodo (21/12) */
+@media(min-width:941px){.sn-main{position:static;transform:none;margin:0 auto}}
+.sn-main .sn-home,.sn-main a[data-page=about]{position:relative}
+.sn-main .sn-home{margin-right:10px}
+.sn-main a[data-page=about]{margin-left:10px}
+.sn-main .sn-home:after,.sn-main a[data-page=about]:before{content:"";position:absolute;top:50%;width:1px;height:18px;margin-top:-9px;background:rgba(255,255,255,.22)}
+.sn-main .sn-home:after{right:-8px}
+.sn-main a[data-page=about]:before{left:-8px}
+body.pg-argus .sn-lang button,body.pg-lynx .sn-lang button{color:var(--sn-dim)}body.pg-argus .sn-lang button[aria-pressed=true],body.pg-lynx .sn-lang button[aria-pressed=true]{color:var(--sn-ink)}
