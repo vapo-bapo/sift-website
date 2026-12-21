@@ -703,3 +703,6 @@ body.pg-argus .end .ey,body.pg-lynx .end .ey{color:var(--mint)}
 body.pg-argus .end .lnk,body.pg-lynx .end .lnk{color:var(--mint2);border-color:color-mix(in srgb,var(--mint2) 60%,transparent)}
 body.pg-argus footer,body.pg-lynx footer{color:color-mix(in srgb,var(--mint2) 75%,#fff);border-top-color:color-mix(in srgb,var(--mint) 25%,transparent)}
 body.pg-argus footer .f-claim,body.pg-lynx footer .f-claim{color:var(--mint)}
+/* domande frequenti divise per argomento (21/12) */
+.fq-g{font:600 13px/1.2 var(--sans);letter-spacing:.02em;color:var(--g3);margin:clamp(34px,3.4vw,48px) 0 6px}
+.fqs .fq-g:first-child{margin-top:0}
