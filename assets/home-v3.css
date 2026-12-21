@@ -582,3 +582,10 @@ html,body{overflow-x:clip}@media(max-width:480px){.ln .w{letter-spacing:inherit}
 .pc:after{content:"";position:absolute;top:0;right:0;width:calc(var(--c)*1.25);height:calc(var(--c)*1.25);pointer-events:none;z-index:2;background:linear-gradient(225deg,rgba(0,0,0,0) 38%,rgba(0,20,16,.28) 40%,rgba(0,20,16,0) 62%)}
 /* titolo di Il metodo più lungo dopo i testi nuovi: due righe pulite (20/12) */
 @media(min-width:761px){.pg:not(.pg-prod) .phero h1{font-size:min(104px,calc((100vw - var(--H,700px)*1.2667*.4 - 8vw)/12.5))}.pg:not(.pg-prod) .phero h1 .ln{text-wrap:nowrap;white-space:nowrap!important}}
+/* telefono: il simbolo SIFT accanto a "Il mercato, messo a fuoco." come su computer (21/12) */
+@media(max-width:760px){
+  body.home .orbit{--H:44vw;top:calc(150px - 4.2vw);transform:translate3d(calc(var(--H)*1.2667*-.6),0,0)!important}
+  body.home .hero-in{padding-top:40px}
+  body.home .hero h1{font-size:11.2vw;padding-left:calc(44vw*1.2667*.4 + 14px)}
+}
+@media(max-width:760px){body.home .orbit{position:absolute}html[lang=en] body.home .hero h1{font-size:9.4vw}}
