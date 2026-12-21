@@ -135,3 +135,21 @@ body.pg-argus footer .f-col span,body.pg-lynx footer .f-col span{color:var(--min
 .sn-main .sn-home:after{right:-8px}
 .sn-main a[data-page=about]:before{left:-8px}
 body.pg-argus .sn-lang button,body.pg-lynx .sn-lang button{color:var(--sn-dim)}body.pg-argus .sn-lang button[aria-pressed=true],body.pg-lynx .sn-lang button[aria-pressed=true]{color:var(--sn-ink)}
+/* footer senza scelta lingua (la lingua si cambia solo dalla barra) e "Scarica COLLAB" su una riga (21/12) */
+footer .lang2,footer [data-lang],.site-foot [data-lang],.site-foot .lang2{display:none!important}
+footer .dl-x,.site-foot .dl-x{display:none}
+/* barra più ordinata: logo a sinistra, tutto il resto in un solo gruppo a destra, pagina attiva sottolineata (21/12) */
+@media(min-width:941px){
+  .sn-main{margin:0 8px 0 auto!important;gap:2px}
+  .sn-main a{padding:0 12px;background:none!important;position:relative}
+  .sn-main a[aria-current=page]{color:var(--sn-ink)}
+  .sn-main a[aria-current=page]:after{content:"";position:absolute;left:12px;right:12px;bottom:9px;height:2px;border-radius:2px;background:var(--sn-mint,#6FEBBD)}
+  .sn-main .sn-home,.sn-main a[data-page=about]{margin:0}
+  .sn-main .sn-home:after{display:none}
+  .sn-main a[data-page=about]:before{display:none}
+  .sn-main .sn-home[aria-current=page]:after{display:block;right:12px;top:auto;width:auto;margin:0;height:2px;background:var(--sn-mint,#6FEBBD)}
+  .sn-side{gap:14px}
+  .sn-util{padding-left:14px;border-left:1px solid rgba(255,255,255,.16)}
+}
+body.pg-argus .sn-main a[aria-current=page]:after,body.pg-lynx .sn-main a[aria-current=page]:after{background:var(--mint)}
+@media(min-width:941px){.sn-side{margin-left:0!important}}
