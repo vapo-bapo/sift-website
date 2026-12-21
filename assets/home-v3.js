@@ -7,6 +7,8 @@
   /* lingua */
   function applyLang(l){
     document.documentElement.lang=l;
+    var TT={'SIFT · Knowledge for strategic and commercial decisions':'SIFT · Conoscenza per le decisioni strategiche e commerciali','The method | SIFT':'Il metodo | SIFT','ARGUS: the right companies, and why | SIFT':'ARGUS: le aziende giuste, e perché | SIFT','LYNX: one company, read in 360 degrees | SIFT':'LYNX: un\'azienda, letta a 360 gradi | SIFT'};
+    if(!window.__tEN)window.__tEN=document.title;document.title=l==='it'&&TT[window.__tEN]?TT[window.__tEN]:window.__tEN;
     document.querySelectorAll('[data-i18n]').forEach(function(el){var v=D[l]&&D[l][el.getAttribute('data-i18n')];if(v!==undefined)el.innerHTML=v;});
     document.querySelectorAll('[data-aria-en]').forEach(function(e){e.setAttribute('aria-label',e.getAttribute('data-aria-'+l));});
     document.querySelectorAll('[data-lang]').forEach(function(b){var on=b.getAttribute('data-lang')===l;if(b.tagName==='BUTTON')b.setAttribute('aria-pressed',on);else if(on)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');});

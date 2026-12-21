@@ -67,9 +67,12 @@
     "Contact: Book a call | SIFT":"Contatti: prenota una call | SIFT",
     "ARGUS: Signal-scored lead lists | SIFT":"ARGUS: liste di contatti valutate sui segnali | SIFT",
     "LYNX: Account intelligence & strategic briefs | SIFT":"LYNX: schede aziende e analisi strategiche | SIFT",
-    "COLLAB: Your team's shared workspace | SIFT":"COLLAB: lo spazio di lavoro condiviso del tuo team | SIFT"
+    "COLLAB: Your team's shared workspace | SIFT":"COLLAB: lo spazio di lavoro condiviso del tuo team | SIFT",
+    "Contact: Get in touch | SIFT":"Contatti: scrivici | SIFT",
+    "Book a COLLAB demo | SIFT":"Prenota una demo di COLLAB | SIFT",
+    "Download COLLAB for Mac and Windows | SIFT":"Scarica COLLAB per Mac e Windows | SIFT"
   };
-  var A={"Main":"Principale","SIFT home":"SIFT, pagina iniziale","Language":"Lingua","Products":"Prodotti","Company":"Azienda","Layout of one line of the report":"Layout di una riga del report","Fragments we read":"I frammenti che leggiamo"};
+  var A={"Main":"Principale","SIFT home":"SIFT, pagina iniziale","Language":"Lingua","Products":"Prodotti","Company":"Azienda","Solutions":"Soluzioni","Layout of one line of the report":"Layout di una riga del report","Fragments we read":"I frammenti che leggiamo"};
   var en=null;
   function apply(){
     var it=document.documentElement.lang==='it';
