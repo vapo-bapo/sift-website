@@ -598,3 +598,20 @@ html,body{overflow-x:clip}@media(max-width:480px){.ln .w{letter-spacing:inherit}
 .advh h2{font:600 clamp(40px,5vw,80px)/1 var(--display);letter-spacing:-.045em;color:var(--ink)}
 .advh-p{max-width:36em;margin:clamp(24px,2.6vw,36px) 0 clamp(22px,2.4vw,32px);font-size:clamp(17px,1.4vw,20px);line-height:1.65;color:var(--dim)}
 .advh h2 .ln:nth-child(2){font-weight:300;letter-spacing:-.035em;color:var(--g3);padding-left:.5em}
+/* ===== palette prodotti in prova (21/12, Davis: ARGUS oliva n.7, LYNX bordeaux su sabbia n.9) ===== */
+.pc.a{--P1:#2E3316;--P2:#6B7A2A;--P3:#C9D38A;--P4:#F5F6E8}
+.pc.l{--P1:#5A1F2B;--P2:#7A2E3B;--P3:#D79AA5;--P4:#F3EFE6}
+.pc.a,.pc.l{background:var(--P1)}
+.pc.a .pc-cta,.pc.l .pc-cta,.pc.a .pc-view,.pc.l .pc-view{color:var(--P3)}
+.pc.a:focus-visible,.pc.l:focus-visible{outline-color:var(--P3)}
+.pc.a .peel-back,.pc.l .peel-back{background:linear-gradient(225deg,rgba(255,255,255,0) 49.4%,rgba(255,255,255,.9) 50%,rgba(255,255,255,0) 51.5%),radial-gradient(90% 90% at 18% 82%,#FFFFFF 0%,var(--P4) 32%,var(--P3) 100%);color:var(--P1)}
+body.pg-argus{--g1:#2E3316;--g2:#4A5420;--g3:#5E6B24;--mint:#C9D38A;--mint2:#E3E9BE;--pale:#EEF0DC;--bg:#F7F8EE;--line:#DDE1C4;--ink:#1F2310;--dim:#4C5236}
+body.pg-lynx{--g1:#5A1F2B;--g2:#6B2734;--g3:#7A2E3B;--mint:#D79AA5;--mint2:#EBC9CF;--pale:#EFE7DC;--bg:#F8F4EE;--line:#E6D8CC;--ink:#2A1015;--dim:#5A4448}
+body.pg-argus .ui,body.pg-lynx .ui{background:var(--g1)}
+body.pg-argus .ui-btn,body.pg-lynx .ui-btn{background:var(--mint);color:var(--g1)}
+body.pg-argus :is(.ui-fun .on b,.ui-co .sc,.ui-reg,.ui sup),body.pg-lynx :is(.ui-fun .on b,.ui-co .sc,.ui-reg,.ui sup){color:var(--mint)}
+body.pg-argus .ui-reg,body.pg-lynx .ui-reg{background:color-mix(in srgb,var(--mint) 14%,transparent)}
+body.pg-argus .btn:hover{background:#D9E2A0}body.pg-lynx .btn:hover{background:#E3B0B9}
+body.pg-argus .rep-sec,body.pg-lynx .rep-sec{background:var(--pale);border-color:var(--line)}
+body.pg-argus .step-eyebrow:before,body.pg-lynx .step-eyebrow:before{display:none}
+body.pg-argus .orbit,body.pg-lynx .orbit{color:var(--g1)}
