@@ -692,3 +692,9 @@ body.pg-argus .orbit,body.pg-lynx .orbit{color:var(--g1)}
   .hero-ctas{margin-top:var(--sp-3)}
   .vs-head{gap:var(--sp-1)}
 }
+/* ===== palette prodotti scelta da Davis il 21/12 sera: n.4, ARGUS ultravioletto, LYNX lime acido (sostituisce oliva e bordeaux) ===== */
+.pc.a{--P1:#24104F;--P2:#6B3CE0;--P3:#B48CFF;--P4:#F1ECFF}
+.pc.l{--P1:#1E2A06;--P2:#7FA80F;--P3:#D4FF3A;--P4:#F4FADF}
+body.pg-argus{--g1:#24104F;--g2:#3A1F7A;--g3:#6B3CE0;--mint:#B48CFF;--mint2:#DCCBFF;--pale:#F1ECFF;--bg:#FAF8FF;--line:#E2DAF7;--ink:#170A33;--dim:#4A3F66}
+body.pg-lynx{--g1:#1E2A06;--g2:#33450C;--g3:#5A780A;--mint:#D4FF3A;--mint2:#EBFFA6;--pale:#F4FADF;--bg:#FBFDF3;--line:#E3EDC4;--ink:#141C04;--dim:#48522F}
+body.pg-argus .btn:hover{background:#C8A8FF}body.pg-lynx .btn:hover{background:#E2FF73}
