@@ -211,3 +211,6 @@ body>footer .f-bottom{padding-top:12px!important;padding-bottom:14px!important}
   body>footer nav.f-col a{min-height:36px!important}
   body>footer nav.f-col+nav.f-col{grid-template-columns:auto auto!important;gap:0 18px!important}
   body>footer div.f-col{grid-template-columns:auto!important}}
+/* footer a tutta larghezza, sullo stesso filo della barra (22/12) */
+body>footer .foot,body>footer .f-bottom,.site-foot .foot,.site-foot .f-bottom{max-width:none!important;width:auto!important;margin:0!important;padding-left:clamp(16px,3vw,40px)!important;padding-right:clamp(16px,3vw,40px)!important}
+.site-foot .f-bottom:before{left:0!important;right:0!important}

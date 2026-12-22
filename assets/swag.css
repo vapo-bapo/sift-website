@@ -367,9 +367,10 @@ html,body{overflow-x:clip!important;overflow-y:visible!important}
 
 /* ---------- Prodotti: stampa del dossier ---------- */
 .dz-acts{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.dz-print{border:1px solid color-mix(in srgb,var(--ink) 30%,transparent);background:none;cursor:pointer;font-family:inherit;color:var(--sw-deep)}
-.dz-print:hover{border-color:var(--sw-deep)}
-@media(max-width:600px){.dz-acts{width:100%;flex-direction:column;align-items:stretch}.dz-print{justify-content:center;min-height:48px}}
+.dz-acts .dz-print{border:0;border-radius:0;background:none;box-shadow:none;padding:10px 0;margin-right:12px;cursor:pointer;font-family:inherit;color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+.dz-acts .dz-print:before,.dz-acts .dz-print:after{display:none}
+.dz-acts .dz-print:is(:hover,:focus-visible){color:var(--g3);background:none;box-shadow:none;transform:none}
+@media(max-width:600px){.dz-acts{width:100%;flex-direction:column;align-items:stretch}.dz-acts .dz-print{justify-content:center;min-height:48px;margin-right:0}}
 #dzPrint{display:none;--pp:var(--bg);--pi:var(--ink);--pm:var(--dim);--pl:var(--line);--pe:var(--g3)}
 @media print{
   @page{size:A4;margin:14mm}
@@ -539,3 +540,4 @@ body.pg-argus,body.pg-lynx{--sw-ink:var(--ink);--sw-dark:var(--g1);--sw-dark2:va
 .dz-srcs{margin:10px 0 0;padding:0 0 0 1.9em;columns:2;column-gap:32px;font-size:13px;line-height:1.5}
 .dz-srcs li{break-inside:avoid;margin:0 0 5px}
 @media(max-width:560px){.dz-srcs{columns:1}}
+@media(max-width:600px){.dz-after .btn{justify-content:center;text-align:center}}
