@@ -182,3 +182,6 @@ body:not(.pg-argus):not(.pg-lynx) .f-co .ck-pref{color:#9FE3CB}
 body:not([class]) :is(.screen-title,.notes-label,.notes-main>p,.files-meta,.files-search,.fc,.dropzone .max,.cal-meta,.dow,.cal-cell,.scroll-hint span){color:#5F6E69}
 .tour-lang{display:none!important}
 .legal-note:empty{display:none}
+.skip{position:absolute;left:-999px;top:8px;background:#003D32;color:#fff;padding:10px 16px;border-radius:8px;z-index:2000}.skip:focus{left:16px}
+
+.card-mail{color:inherit;text-decoration:underline;text-underline-offset:4px}

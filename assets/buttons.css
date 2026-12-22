@@ -70,7 +70,7 @@ body:not(:has(#tour)) .nav-inner:has(.nav-cta:active),header.wrap nav:has(.btn:a
 @media (prefers-reduced-motion:no-preference){
   :is(.btn-outline,.btn-ghost)::before{transform:scaleY(.35);transform-origin:50% 100%}
   /* lampo ogni tanto sui tasti principali, a riposo */
-  :is(.btn-primary,.btn-amber,.btn-dark,.btn-onDark)::before{animation:btn-sheen 6s cubic-bezier(.45,.05,.2,1) 1.2s infinite}
+  :is(.btn-primary,.btn-amber,.btn-dark,.btn-onDark)::before{animation:btn-sheen 6s cubic-bezier(.45,.05,.2,1) 1.2s 1}
   @media (hover:hover) and (pointer:fine){
     :is(.btn,.nav-cta,.alt-chip,.site-foot .f-li,.tour-exit):hover{transform:translateY(-2px)}
     :is(.btn-primary,.btn-amber,.btn-dark,.btn-onDark,.nav-cta):hover::before{animation:btn-sheen-hover .85s var(--btn-ease) 1 both}

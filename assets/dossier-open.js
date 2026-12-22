@@ -10,7 +10,7 @@
   tr();new MutationObserver(tr).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
   document.querySelectorAll('.dossier').forEach(function(dos){
     var cover=dos.querySelector('.ds-cover'),stage=dos.querySelector('.ds-stage');
-    function openD(){dos.classList.add('open');}
+    function openD(){if(dos.classList.contains('open'))return;var f=document.activeElement===cover;dos.classList.add('open');if(cover){cover.tabIndex=-1;cover.setAttribute('aria-hidden','true');if(f){var n=dos.querySelector('button:not(.ds-cover)');if(n)n.focus({preventScroll:true});}}}
     if(cover)cover.addEventListener('click',openD);
     if(reduce||!('IntersectionObserver' in window))openD();
     else{var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){setTimeout(openD,900);io.disconnect();}});},{threshold:.15});io.observe(dos);}

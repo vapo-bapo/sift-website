@@ -9,7 +9,7 @@
 /* ---------- palette (02/12/2026): struttura verde SIFT, colore del prodotto solo sui dettagli (ARGUS ambra, LYNX corallo) ---------- */
 html[data-pal=a]{--p-ink:#0B2A23;--p-dim:#3F5A52;--p-faint:#5E726C;--p-line:#D5E8DF;--p-line2:#B9D9CB;--p-accent:#0F7A64;--p-accent-soft:rgba(15,122,100,.10);--p-fluo:#F2B544;--p-fluo-rgb:242,181,68;--p-bg0:#F7FCFA;--p-t0:#FFFFFF;--p-t1:#EEF6F2;--p-t2:#E2F0EA;--p-t3:#D2E8DE;--p-d1:#FFFFFF;--p-d2:#FFFFFF;--p-d3:#F3F9F6;--p-dline:#DCEBE4;--p-dline2:#C6DFD4;--p-dtext:#0B2A23;--p-ddim:#3F5A52;--p-dfaint:#5E726C;--p-dacc:#0F7A64;--p-grad:linear-gradient(95deg,#0F7A64,#0F7A64);--p-signal:#F2B544;--p-prod:#F2B544;--p-prod-rgb:242,181,68;--p-prod-ink:#7A5000}
 html[data-pal=b]{--p-ink:#0B2A23;--p-dim:#3F5A52;--p-faint:#5E726C;--p-line:#D5E8DF;--p-line2:#B9D9CB;--p-accent:#0F7A64;--p-accent-soft:rgba(15,122,100,.10);--p-fluo:#FF7A59;--p-fluo-rgb:255,122,89;--p-bg0:#F7FCFA;--p-t0:#FFFFFF;--p-t1:#EEF6F2;--p-t2:#E2F0EA;--p-t3:#D2E8DE;--p-d1:#FFFFFF;--p-d2:#FFFFFF;--p-d3:#F3F9F6;--p-dline:#DCEBE4;--p-dline2:#C6DFD4;--p-dtext:#0B2A23;--p-ddim:#3F5A52;--p-dfaint:#5E726C;--p-dacc:#0F7A64;--p-grad:linear-gradient(95deg,#0F7A64,#0F7A64);--p-prod:#FF7A59;--p-prod-rgb:255,122,89;--p-prod-ink:#A8361C}
-html[data-pal=c]{--p-ink:#14201C;--p-dim:#56645F;--p-faint:#8A9893;--p-line:#E3ECE8;--p-line2:#CFE0D9;--p-accent:#0E8A63;--p-accent-soft:rgba(18,165,119,.10);--p-fluo:#12A577;--p-fluo-rgb:18,165,119;--p-bg0:#F5FAF8;--p-t0:#FFFFFF;--p-t1:#EEF7F3;--p-t2:#E2F2EA;--p-t3:#D2EBDF;--p-d1:#FFFFFF;--p-d2:#FFFFFF;--p-d3:#F3F8F6;--p-dline:#E3ECE8;--p-dline2:#CFE0D9;--p-dtext:#14201C;--p-ddim:#56645F;--p-dfaint:#8A9893;--p-dacc:#0E8A63;--p-grad:linear-gradient(95deg,#0E8A63,#12A577)}
+html[data-pal=c]{--p-ink:#14201C;--p-dim:#56645F;--p-faint:#8A9893;--p-line:#E3ECE8;--p-line2:#CFE0D9;--p-accent:#0B7352;--p-accent-soft:rgba(18,165,119,.10);--p-fluo:#12A577;--p-fluo-rgb:18,165,119;--p-bg0:#F5FAF8;--p-t0:#FFFFFF;--p-t1:#EEF7F3;--p-t2:#E2F2EA;--p-t3:#D2EBDF;--p-d1:#FFFFFF;--p-d2:#FFFFFF;--p-d3:#F3F8F6;--p-dline:#E3ECE8;--p-dline2:#CFE0D9;--p-dtext:#14201C;--p-ddim:#56645F;--p-dfaint:#8A9893;--p-dacc:#0B7352;--p-grad:linear-gradient(95deg,#0B7352,#0E8A63)}
 
 /* ---------- caratteri ---------- */
 html[data-pal=a] body{--display:'Archivo',sans-serif}
@@ -118,3 +118,5 @@ body:has(#tour) .tour-legal a{color:inherit;text-decoration:underline;text-under
 /* tasto per saltare al report d'esempio (11/12/2026) */
 html[data-pal] body:has(#tour) .rep-jump{display:inline-flex;align-items:center;font:600 14px 'Sora',sans-serif;color:#0A5143;background:#fff;border:2px solid #0A5143;border-radius:999px;padding:12px 22px;text-decoration:none}
 html[data-pal] body:has(#tour) .rep-jump:hover{background:#0A5143;color:#fff}
+body:has(#tour) .notes-btn,body:has(#tour) .cal-chip.hl{color:#fff!important}
+@media (prefers-reduced-motion:reduce){body:has(#tour) .scroll-hint{animation:none!important}body:has(#tour) .tour{scroll-behavior:auto!important}}

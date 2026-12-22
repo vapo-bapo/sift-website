@@ -9,8 +9,21 @@
   var HI='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>';
   [sn.querySelector('.sn-main'),sn.querySelector('.sn-panel')].forEach(function(box){if(!box||box.querySelector('.sn-home'))return;var a=document.createElement('a');a.className='sn-home';a.href='index.html';a.setAttribute('data-page','index');a.innerHTML=HI+'<span data-sn="hm">Home</span>';box.insertBefore(a,box.firstChild)});
   function lang(){return (document.documentElement.lang||'').slice(0,2)==='it'?'it':'en'}
-  function apply(){
-    var l=lang(),t=T[l];
+  var sk=null;if(!document.querySelector('.skip')){sk=document.createElement('a');sk.className='skip';sk.href='#'+(document.getElementById('main')?'main':'tour');document.body.insertBefore(sk,document.body.firstChild)}
+  var pgm=(location.pathname.split('/').pop()||'').replace(/\.html$/,'');
+  var MAIL={contact:{it:['Richiesta dal sito','La mia azienda:\nChi cerco, o quale azienda voglio conoscere:\nDove:\nLa decisione che devo prendere:\n'],en:['Website enquiry','My company:\nWho I\'m looking for, or the company I want to know:\nWhere:\nThe decision I need to make:\n']},
+    demo:{it:['Demo COLLAB','Azienda:\nQuanti siamo:\nStrumenti che usiamo oggi:\n'],en:['COLLAB demo','Company:\nTeam size:\nTools we use today:\n']}}[pgm];
+  function langBits(l){
+    document.querySelectorAll('[data-tx-en]').forEach(function(e){e.textContent=e.getAttribute('data-tx-'+l)});
+    document.querySelectorAll('footer a[href="cookie.html"],.tour-foot a[href="cookie.html"]').forEach(function(a){a.textContent=l==='it'?'Cookie':'Cookies'});
+    if(!MAIL)return;var to='general@sifttechnology.com',s=encodeURIComponent(MAIL[l][0]),b=encodeURIComponent(MAIL[l][1].replace(/\n/g,'\r\n'));
+    document.querySelectorAll('a[href*="subject="],a[href*="mail.google.com"]').forEach(function(a){var h=a.href;
+      if(h.indexOf('mailto:')===0)a.href='mailto:'+to+'?subject='+s+'&body='+b;
+      else if(h.indexOf('https://mail.google.com/')===0)a.href='https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(to)+'&su='+s+'&body='+b;
+      else if(h.indexOf('https://outlook.office.com/')===0)a.href='https://outlook.office.com/mail/deeplink/compose?to='+encodeURIComponent(to)+'&subject='+s+'&body='+b});
+  }
+  function apply(){langBits(lang());
+    var l=lang(),t=T[l];if(sk)sk.textContent=l==='it'?'Vai al contenuto':'Skip to content';
     var nr=window.innerWidth<560||(l==='en'&&window.innerWidth<1300);sn.querySelectorAll('[data-sn]').forEach(function(e){var k=e.getAttribute('data-sn');if(k==='ask'&&nr&&!e.closest('.sn-panel'))k='askS';var v=t[k];if(v)e.textContent=v});
     sn.querySelectorAll('[data-sn-al]').forEach(function(e){var v=t[e.getAttribute('data-sn-al')];if(v)e.setAttribute('aria-label',v)});
     sn.querySelectorAll('.sn-lang button').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-lang')===l?'true':'false')});

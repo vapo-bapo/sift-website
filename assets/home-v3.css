@@ -1,7 +1,7 @@
 /* SIFT · home, versione 3 (19/12/2026). Un solo foglio per la home: niente strati vecchi.
    Il racconto scorre in sette tempi: promessa, posizione, soluzioni, tempo, percorso, garanzie, chiusura. */
 :root{
-  --ink:#06241E;--dim:#3F5A52;--faint:#6B7F78;--g1:#003D32;--g2:#0A5143;--g3:#0F7A64;--mint:#6FEBBD;--mint2:#B8F5DD;--pale:#EAF6F0;--bg:#F7FCFA;--line:#D3E6DD;
+  --ink:#06241E;--dim:#3F5A52;--faint:#5F6E69;--g1:#003D32;--g2:#0A5143;--g3:#0F7A64;--mint:#6FEBBD;--mint2:#B8F5DD;--pale:#EAF6F0;--bg:#F7FCFA;--line:#D3E6DD;
   --display:'Sora','Inter',system-ui,sans-serif;--sans:'Inter',system-ui,sans-serif;
   --pad:clamp(20px,4vw,64px);--max:1240px;--ease:cubic-bezier(.2,.75,.15,1)
 }
@@ -49,7 +49,7 @@ p{text-wrap:pretty}
 .hero-lead p:first-child{font-weight:500;color:var(--ink)}
 .hero-ctas{display:flex;align-items:center;gap:30px;flex-wrap:wrap;margin-top:38px}
 .scroll-cue{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);width:1.5px;height:48px;background:linear-gradient(var(--g3),transparent);opacity:.6}
-.scroll-cue:after{content:"";position:absolute;left:-3px;top:0;width:7.5px;height:7.5px;border-radius:50%;background:var(--g3);animation:cue 2.4s var(--ease) infinite}
+.scroll-cue:after{content:"";position:absolute;left:-3px;top:0;width:7.5px;height:7.5px;border-radius:50%;background:var(--g3);animation:cue 2.4s var(--ease) 2}
 @keyframes cue{0%{transform:translateY(0);opacity:0}25%{opacity:1}100%{transform:translateY(40px);opacity:0}}
 
 /* 2 · Posizione: fascia scura, titolo grande, esempi nel formato del report */
@@ -789,3 +789,9 @@ body.pg-argus #sn .sn-lang .lang-btn:not([aria-pressed=true]),body.pg-lynx #sn .
   .dz-tabs button{padding:0 8px}
 }
 .rv:focus,.rv:focus-within{opacity:1!important;transform:none!important;filter:none!important}
+/* il footer del sito colorava anche il piede del report e del dossier d'esempio (22/12) */
+body.pg-argus main footer,body.pg-lynx main footer{background:none!important;color:var(--dim)!important;border-top-color:var(--line)!important}
+body.pg-argus main footer *,body.pg-lynx main footer *{color:inherit!important}
+.dz-tabs button{align-items:center!important}
+/* LYNX: titolo su due righe, il pulsante sta nella prima schermata */
+@media(min-width:1101px){body.pg-lynx .phero h1{font-size:min(80px,5.2vw);max-width:none}body.pg-lynx .phero h1 .ln{white-space:nowrap}}
