@@ -1,7 +1,6 @@
-/* SIFT · report ARGUS d'esempio (pagina Prodotti). Aziende, segnali e fonti inventati. Nessuna richiesta di rete. */
+/* SIFT · ARGUS: il blocco interattivo della pagina e le 4 pagine del PDF d'esempio, con gli stessi dati. Aziende, segnali e fonti inventati. Nessuna richiesta di rete. */
 (function(){
   var root=document.getElementById('az');if(!root)return;
-  var wrap=document.getElementById('azDos');
   function lang(){return (document.documentElement.lang||'en').slice(0,2)==='it'?'it':'en';}
   function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
   function n(v,L){return L==='it'?String(v).replace(/\B(?=(\d{3})+(?!\d))/g,'.'):String(v).replace(/\B(?=(\d{3})+(?!\d))/g,',');}
@@ -25,27 +24,11 @@
         ['Piave Plastiche','Moulding · Belluno',64,'Added a second shift and is hiring a maintenance technician with PLC skills.','Job ad · 15 Oct']]
   };
 
-  /* scheda di ogni azienda: dimensione, criteri (1 sì, .5 in parte, 0 non risulta), da verificare, primo passo */
-  var CARD={it:[['Circa 140 dipendenti',[1, 1, 1, 1, 0.5],'Data di avvio della linea: il comunicato non la indica.','Apre una linea automatizzata: entra mentre il progetto prende forma.'],
-      ['Circa 95 dipendenti',[1, 1, 1, 1, 0],'Dipendenti: il dato più recente è del 2024.','Tre tecnici in arrivo: parla di come farli partire in fretta.'],
-      ['Circa 210 dipendenti',[1, 1, 0.5, 1, 0.5],'Dimensione: con il nuovo reparto potrebbe superare i 250 dipendenti.','Parla del nuovo reparto di assemblaggio: è lì che cambia il lavoro.'],
-      ['Circa 180 dipendenti',[1, 1, 1, 0.5, 0.5],'Fornitore del progetto: nessuna fonte lo indica.','Chiedi come tracciano i pezzi oggi: è il problema che stanno risolvendo.'],
-      ['Circa 50 dipendenti',[1, 1, 0.5, 1, 0],'Dipendenti: due fonti danno numeri diversi, 48 e 60.','Sta costruendo adesso il reparto qualità: parti dai tempi, non dal prodotto.'],
-      ['Circa 160 dipendenti',[1, 1, 1, 0.5, 0],'Tempi del secondo stabilimento: la notizia non li riporta.','Parti dal secondo stabilimento, prima che entri in funzione.'],
-      ['Circa 75 dipendenti',[0.5, 1, 1, 0.5, 0],'Settore: il sito non chiarisce se produce o installa soltanto.','Hanno appena investito in macchinari: chiedi cosa devono far rendere.'],
-      ['Circa 55 dipendenti',[0.5, 1, 0.5, 0.5, 0],'Settore: una parte del lavoro è per conto terzi.','Parti dalla manutenzione: è la figura che stanno cercando.']],
-    en:[['About 140 employees',[1, 1, 1, 1, 0.5],'Start date of the line: the announcement doesn\'t give one.','Opening an automated line: get in while the project is being defined.'],
-      ['About 95 employees',[1, 1, 1, 1, 0],'Headcount: the latest figure is from 2024.','Three technicians arriving: talk about getting them up to speed.'],
-      ['About 210 employees',[1, 1, 0.5, 1, 0.5],'Size: the new department could take it past 250 employees.','Talk about the new assembly department: that is where the work is changing.'],
-      ['About 180 employees',[1, 1, 1, 0.5, 0.5],'Supplier for the project: no source names one.','Ask how they trace parts today: it is the problem they are solving.'],
-      ['About 50 employees',[1, 1, 0.5, 1, 0],'Headcount: two sources give different figures, 48 and 60.','It is building its quality team now: lead with timing, not with your product.'],
-      ['About 160 employees',[1, 1, 1, 0.5, 0],'Timing of the second plant: the news story doesn\'t say.','Start from the second plant, before it opens.'],
-      ['About 75 employees',[0.5, 1, 1, 0.5, 0],'Sector: the website doesn\'t make clear whether it manufactures or only installs.','They have just invested in machinery: ask what it has to deliver.'],
-      ['About 55 employees',[0.5, 1, 0.5, 0.5, 0],'Sector: part of the work is done for third parties.','Start from maintenance: it is the role they are hiring for.']]};
+  /* scheda di ogni azienda: dipendenti, criteri (1 sì, .5 in parte, 0 non risulta), a = non trovato / b = non verificato, primo passo */
+  var CARD={"it": [["Circa 140", [1, 1, 1, 1], "a", "La data di avvio della linea.", "Apre una linea automatizzata: entra mentre il progetto prende forma."], ["Circa 95", [1, 1, 1, 0.5], "b", "I dipendenti di oggi: il dato più recente è del 2024.", "Tre tecnici in arrivo: parla di come farli partire in fretta."], ["Circa 210", [1, 1, 1, 0.5], "a", "Quante persone lavoreranno nel nuovo reparto.", "Parla del nuovo reparto di assemblaggio: è lì che cambia il lavoro."], ["Circa 180", [0.5, 1, 1, 1], "a", "Il fornitore scelto per il progetto.", "Chiedi come tracciano i pezzi oggi: è il problema che stanno risolvendo."], ["Tra 48 e 60", [1, 1, 0.5, 0.5], "b", "I dipendenti: due fonti danno numeri diversi, 48 e 60.", "Sta costruendo adesso il reparto qualità: parti dai tempi, non dal prodotto."], ["Circa 160", [1, 1, 1, 0], "a", "I tempi del secondo stabilimento.", "Parti dal secondo stabilimento, prima che entri in funzione."], ["Circa 75", [0.5, 1, 1, 0.5], "a", "Se produce o installa soltanto: il sito non lo chiarisce.", "Hanno appena investito in macchinari: chiedi cosa devono far rendere."], ["Circa 55", [0.5, 1, 1, 0], "b", "Quanto lavora per conto terzi: lo dichiara solo l'azienda.", "Parti dalla manutenzione: è la figura che stanno cercando."]], "en": [["About 140", [1, 1, 1, 1], "a", "The start date of the line.", "Opening an automated line: get in while the project is being defined."], ["About 95", [1, 1, 1, 0.5], "b", "Current headcount: the latest figure is from 2024.", "Three technicians arriving: talk about getting them up to speed."], ["About 210", [1, 1, 1, 0.5], "a", "How many people will work in the new department.", "Talk about the new assembly department: that is where the work is changing."], ["About 180", [0.5, 1, 1, 1], "a", "The supplier chosen for the project.", "Ask how they trace parts today: it is the problem they are solving."], ["48 to 60", [1, 1, 0.5, 0.5], "b", "Headcount: two sources give different figures, 48 and 60.", "It is building its quality team now: lead with timing, not with your product."], ["About 160", [1, 1, 1, 0], "a", "The timing of the second plant.", "Start from the second plant, before it opens."], ["About 75", [0.5, 1, 1, 0.5], "a", "Whether it manufactures or only installs: the website doesn't make it clear.", "They have just invested in machinery: ask what it has to deliver."], ["About 55", [0.5, 1, 1, 0], "b", "How much it works for third parties: only the company says so.", "Start from maintenance: it is the role they are hiring for."]]};
 
   var D={
     it:{
-      cover:{file:'Ricerca 0612',date:'28 nov 2026',k:'ARGUS · Ricerca di aziende',t:'Manifattura B2B, Triveneto',m:'Sintesi · Lista · Mercato · Da dove partire',open:'Apri il report',stamp:'Esempio'},
       head:'ARGUS · Ricerca di aziende',file:'Ricerca 0612',date:'28 nov 2026',demo:'Esempio dimostrativo · aziende, segnali e fonti inventati',
       tabs:['Sintesi','Le aziende','Il mercato','Da dove partire'],page:'Pagina',of:'di',
       p1:{askL:'La richiesta',ask:'Aziende manifatturiere B2B nel Triveneto, da 50 a 250 dipendenti, che stanno digitalizzando la produzione.',
@@ -55,7 +38,7 @@
         avgL:'Affinità media',avgS:'delle 42 aziende in linea',
         hist:[['90-100',6],['80-89',14],['70-79',13],['60-69',9]]},
       p2:{lead:'Otto delle 42 aziende, in ordine di affinità',th:'Soglia di affinità 60',cols:['Azienda','Affinità','Perché è qui','Fonte'],more:'Le altre 34 aziende sono nel report completo, con la stessa scheda.',
-        cr:['Settore','Area','Dimensione','Digitalizzazione','Progetto in corso'],st:['sì','in parte','non risulta'],chk:'Da verificare',step:'Primo passo',tap:'Tocca un\'azienda per aprire la sua scheda',exN:'L\'affinità misura quanto l\'azienda corrisponde al profilo che ci hai dato, non quanto è probabile che compri.'},
+        cr:['Settore','Area','Dimensione','Digitalizzazione'],st:['sì','in parte','non risulta'],chk:'Cosa non ho trovato',nf:{a:'Non trovato',b:'Non verificato'},step:'Primo passo',exN:'L\'affinità misura quanto l\'azienda corrisponde al profilo che ci hai dato, non quanto è probabile che compri.'},
       p3:{sigL:'I segnali che le hanno portate in lista',sig:[['Assunzioni tecniche',17],['Nuove linee o reparti',11],['Investimenti in bilancio',7],['Nuovi prodotti o servizi',4],['Nuove sedi',3]],
         geoL:'Dove sono',geo:[['Vicenza',11],['Padova',9],['Treviso',7],['Verona',6],['Udine',4],['Trento',3],['Belluno',2]],
         exL:'Le 144 che non sono in lista, e perché',ex:[['Nessun segnale recente',61],['Fuori dimensione',58],['Non manifatturiere',25]],
@@ -68,7 +51,6 @@
         note:'Nel report completo ogni azienda in linea ha la sua riga su da dove partire.'}
     },
     en:{
-      cover:{file:'Search 0612',date:'28 Nov 2026',k:'ARGUS · Company search',t:'B2B manufacturing, north-east Italy',m:'Summary · List · Market · Where to start',open:'Open the report',stamp:'Sample'},
       head:'ARGUS · Company search',file:'Search 0612',date:'28 Nov 2026',demo:'Illustrative sample · companies, signals and sources invented',
       tabs:['Summary','The companies','The market','Where to start'],page:'Page',of:'of',
       p1:{askL:'The request',ask:'B2B manufacturers in north-east Italy, 50 to 250 employees, that are digitising production.',
@@ -78,7 +60,7 @@
         avgL:'Average affinity',avgS:'across the 42 matching companies',
         hist:[['90-100',6],['80-89',14],['70-79',13],['60-69',9]]},
       p2:{lead:'Eight of the 42 companies, ordered by affinity',th:'Affinity threshold 60',cols:['Company','Affinity','Why it is here','Source'],more:'The other 34 companies are in the full report, with the same detail.',
-        cr:['Sector','Area','Size','Digitisation','Project under way'],st:['yes','in part','not found'],chk:'To verify',step:'First step',tap:'Tap a company to open its card',exN:'Affinity measures how closely the company matches the profile you gave us, not how likely it is to buy.'},
+        cr:['Sector','Area','Size','Digitisation'],st:['yes','in part','not found'],chk:'What I could not find',nf:{a:'Not found',b:'Not verified'},step:'First step',exN:'Affinity measures how closely the company matches the profile you gave us, not how likely it is to buy.'},
       p3:{sigL:'The signals that put them on the list',sig:[['Technical hiring',17],['New lines or departments',11],['Investment shown in the accounts',7],['New products or services',4],['New sites',3]],
         geoL:'Where they are',geo:[['Vicenza',11],['Padua',9],['Treviso',7],['Verona',6],['Udine',4],['Trento',3],['Belluno',2]],
         exL:'The 144 that did not make the list, and why',ex:[['No recent signal',61],['Outside the size range',58],['Not manufacturers',25]],
@@ -92,7 +74,7 @@
     }
   };
 
-  var cur=0,op=0,reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var op=0,reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function ring(v){var r=44,c=2*Math.PI*r,off=c*(1-v/100);
     return '<svg class="dz-ring" viewBox="0 0 108 108" aria-hidden="true"><circle cx="54" cy="54" r="'+r+'" class="trk"/><circle cx="54" cy="54" r="'+r+'" class="val" style="stroke-dasharray:'+c.toFixed(1)+';--off:'+off.toFixed(1)+';--full:'+c.toFixed(1)+'"/></svg>';}
   function bars(list,max){return '<ul class="az-bars">'+list.map(function(b){return '<li><span>'+esc(b[0])+'</span><i><b style="--v:'+(b[1]/max*100).toFixed(0)+'%"></b></i><em>'+b[1]+'</em></li>';}).join('')+'</ul>';}
@@ -105,13 +87,13 @@
         '<div class="dz-why"><b>'+esc(p.why)+'</b><p>'+esc(p.whyT)+'</p></div></div>'+
         '<div class="dz-score"><div class="dz-ringw">'+ring(79)+'<span class="dz-sv">79</span></div><p class="dz-sl"><b>'+esc(p.avgL)+'</b> '+esc(p.avgS)+'</p>'+bars(p.hist,14)+'</div></div>';}
     if(i===1){var p=d.p2,R=ROWS[L];
-      return '<div class="dz-lrow"><p class="dz-lead">'+esc(p.lead)+'<small class="al-tap">'+esc(p.tap)+'</small></p><span class="az-th">'+esc(p.th)+'</span></div>'+
+      return '<div class="dz-lrow"><p class="dz-lead">'+esc(p.lead)+'</p><span class="az-th">'+esc(p.th)+'</span></div>'+
         '<div class="al-table" role="table"><div class="al-row al-th" role="row">'+['#'].concat(p.cols).map(function(c){return '<span role="columnheader">'+esc(c)+'</span>';}).join('')+'</div>'+
         R.map(function(r,k){var c=CARD[L][k],o=k===op;return '<div class="al-row'+(o?' is-op':'')+'" role="row" data-k="'+k+'"><span class="al-n" role="cell">'+(k+1)+'</span><span class="al-co" role="cell"><button type="button" class="al-b" aria-expanded="'+o+'">'+esc(r[0])+'</button><small>'+esc(r[1])+'</small></span>'+
           '<span class="al-af" role="cell"><b>'+r[2]+'</b><i aria-hidden="true"><em style="--v:'+((r[2]-40)/60*100).toFixed(0)+'%"></em><u style="--t:33%"></u></i></span>'+
           '<span class="al-why" role="cell">'+esc(r[3])+'</span><span class="al-src" role="cell">'+esc(r[4])+'</span>'+
           '<div class="al-d" role="cell"'+(o?'':' hidden')+'><ul class="al-cr">'+p.cr.map(function(t,z){var v=c[1][z],w=v>=1?0:v>0?1:2;return '<li class="c'+w+'"><i aria-hidden="true"></i><b>'+esc(t)+'</b><small>'+esc(z===2&&w===0?c[0]:p.st[w])+'</small></li>';}).join('')+'</ul>'+
-          '<div class="al-2"><p class="al-chk"><b>'+esc(p.chk)+'</b>'+esc(c[2])+'</p><p class="al-stp"><b>'+esc(p.step)+'</b>'+esc(c[3])+'</p></div></div></div>';}).join('')+'</div>'+
+          '<div class="al-2"><p class="al-chk"><b>'+esc(p.chk)+'</b><i class="nf">'+esc(p.nf[c[2]])+'</i> '+esc(c[3])+'</p><p class="al-stp"><b>'+esc(p.step)+'</b>'+esc(c[4])+'</p></div></div></div>';}).join('')+'</div>'+
         '<p class="dz-fine">'+esc(p.exN)+'</p>'+
         '<p class="dz-fine">'+esc(p.more)+'</p>';}
     if(i===2){var p=d.p3;
@@ -123,32 +105,63 @@
       '</ol>'+seg(p.calL,p.cal,42)+'<p class="dz-fine">'+esc(p.note)+'</p>';
   }
 
-  function cover(d){if(!wrap)return;var c=d.cover;
-    wrap.querySelectorAll('[data-az]').forEach(function(e){var k=e.getAttribute('data-az');if(c[k]!==undefined)e.textContent=c[k];});
-    var b=wrap.querySelector('.ds-cover');if(b)b.setAttribute('aria-label',(lang()==='it'?'Apri il report ARGUS d\'esempio':'Open the sample ARGUS report'));
-    root.setAttribute('aria-label',lang()==='it'?'Report ARGUS d\'esempio, aziende inventate':'Sample ARGUS report, invented companies');}
-
-  /* cambio pagina: le linguette restano al loro posto, cambia solo il foglio. Nessun salto della pagina. */
-  function pageTo(i,focus){var L=lang(),d=D[L];cur=i;
-    var pg=root.querySelector('.dz-page');pg.classList.remove('turn');pg.innerHTML=page(cur,d,L);pg.setAttribute('aria-labelledby','azt'+i);
-    if(!reduce){void pg.offsetWidth;pg.classList.add('turn');}
-    root.querySelector('.dz-pn').textContent=d.page+' '+(i+1)+' '+d.of+' '+d.tabs.length;
-    root.querySelectorAll('[role=tab]').forEach(function(b,k){b.setAttribute('aria-selected',String(k===i));b.tabIndex=k===i?0:-1;if(k===i&&focus)b.focus({preventScroll:true});});}
-  function render(){
-    var L=lang(),d=D[L];cover(d);
-    root.innerHTML='<header class="dz-head"><span class="dz-h">'+esc(d.head)+'</span><span class="dz-meta">'+esc(d.file)+' · '+esc(d.date)+'</span></header>'+
-      '<div class="dz-tabs" role="tablist">'+d.tabs.map(function(t,i){return '<button type="button" role="tab" id="azt'+i+'" aria-controls="azp" aria-selected="'+(i===cur)+'" tabindex="'+(i===cur?0:-1)+'"><span>0'+(i+1)+'</span>'+esc(t)+'</button>';}).join('')+'</div>'+
-      '<section class="dz-page" id="azp" role="tabpanel" aria-labelledby="azt'+cur+'">'+page(cur,d,L)+'</section>'+
-      '<footer class="dz-foot"><span>'+esc(d.demo)+'</span><span class="dz-pn">'+esc(d.page)+' '+(cur+1)+' '+esc(d.of)+' 4</span></footer>';
-    var tabs=root.querySelectorAll('[role=tab]');
-    tabs.forEach(function(b,i){
-      b.addEventListener('click',function(){if(i!==cur)pageTo(i,false);});
-      b.addEventListener('keydown',function(e){var k=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!k)return;e.preventDefault();pageTo((cur+k+tabs.length)%tabs.length,true);});
-    });
-  }
-  root.addEventListener('click',function(e){var r=e.target.closest('.al-row[data-k]');if(!r||e.target.closest('.al-d'))return;var k=+r.getAttribute('data-k');op=op===k?-1:k;
-    root.querySelectorAll('.al-row[data-k]').forEach(function(x){var o=+x.getAttribute('data-k')===op;x.classList.toggle('is-op',o);x.querySelector('.al-d').hidden=!o;x.querySelector('.al-b').setAttribute('aria-expanded',String(o));});});
-  render();
+  /* ---- il blocco interattivo: una sola ricerca d'esempio, dalla frase a chi contattare ---- */
+  var M={"it": {"steps": [["Tu scrivi", "Basta una frase. Niente filtri da imparare e niente codici di settore."], ["ARGUS capisce", "Trasforma la frase in criteri. Tocca un criterio per vedere da quale parola nasce."], ["Legge il mercato", "Passa in rassegna registri, siti e notizie. Chi non c'entra resta fuori."], ["Ordina e spiega", "Tocca un'azienda e leggi perché è qui. Quello che ARGUS non trova, te lo scrive."], ["Da dove partire", "Chi contattare prima, e con quale argomento."]], "go": ["Avvia la ricerca", "Leggi il mercato", "Guarda la lista", "Da dove parto?", "Ricomincia"], "q": [["Aziende manifatturiere B2B", 0], ["nel", -1], ["Triveneto,", 1], ["da 50 a 250 dipendenti,", 2], ["che stanno", -1], ["digitalizzando la produzione", 3]], "cr": [["Settore", "Manifattura B2B", "Cosa produce, dal registro e dal sito"], ["Area", "Triveneto", "Sede e stabilimenti"], ["Dimensione", "50-250 dipendenti", "L'ultimo dato pubblico"], ["Digitalizzazione", "Produzione", "Annunci, investimenti, linee nuove"]], "fun": [["1.240", "esaminate", "Ogni punto è un'azienda. ARGUS legge bilanci, annunci, notizie e siti."], ["186", "analizzate", "Lette una per una. 144 restano fuori, ed ecco perché."], ["42", "in linea", "Vicenza, Padova e Treviso da sole ne contano 27. Questi i segnali che le hanno portate qui."]], "raw": "Lista comprata", "arg": "ARGUS", "fl": "Filtro: codici ATECO 25-28 · Veneto, Friuli, Trentino · 50-249 dipendenti", "fa": "Cosa sta facendo ogni azienda, con la fonte", "ord0": "In ordine alfabetico", "ord1": "In ordine di affinità", "why": "Perché è qui", "src": "Fonte", "no": "Non indicato", "inr": "Rientra nel filtro", "out": "Il filtro non l'avrebbe trovata", "fit": "affinità", "emp": "dipendenti", "rn": "Un nome, una città, un codice. Il resto lo devi scoprire tu.", "note": "L'affinità dice quanto l'azienda è vicina alla tua richiesta, non quanto è probabile che compri.", "first": "Parti da", "of": "aziende", "arch": "La ricerca resta in ARGUS: la riapri quando vuoi e scarichi il report in PDF o DOCX.", "x": "Aziende, segnali e fonti inventati", "al": "I passaggi della ricerca"}, "en": {"steps": [["You write", "One sentence is enough. No filters to learn, no sector codes."], ["ARGUS understands", "It turns the sentence into criteria. Tap a criterion to see which words it comes from."], ["It reads the market", "It goes through registers, websites and news. Whoever doesn't fit stays out."], ["It ranks and explains", "Tap a company and read why it is here. What ARGUS can't find, it tells you."], ["Where to start", "Who to contact first, and what to talk about."]], "go": ["Start the search", "Read the market", "See the list", "Where do I start?", "Start again"], "q": [["B2B manufacturers", 0], ["in", -1], ["north-east Italy,", 1], ["50 to 250 employees,", 2], ["that are", -1], ["digitising production", 3]], "cr": [["Sector", "B2B manufacturing", "What it makes, from the register and the website"], ["Area", "North-east Italy", "Head office and plants"], ["Size", "50-250 employees", "The latest public figure"], ["Digitisation", "Production", "Job ads, investments, new lines"]], "fun": [["1,240", "scanned", "Each dot is a company. ARGUS reads accounts, job ads, news and websites."], ["186", "analysed", "Read one by one. 144 stay out, and here is why."], ["42", "matching", "Vicenza, Padua and Treviso alone account for 27. These are the signals that brought them here."]], "raw": "Bought list", "arg": "ARGUS", "fl": "Filter: ATECO sector codes 25-28 · Veneto, Friuli, Trentino · 50-249 employees", "fa": "What each company is doing, with the source", "ord0": "In alphabetical order", "ord1": "Ranked by affinity", "why": "Why it is here", "src": "Source", "no": "Not stated", "inr": "Matches the filter", "out": "The filter would have missed it", "fit": "affinity", "emp": "employees", "rn": "A name, a city, a code. The rest is up to you.", "note": "Affinity tells you how close the company is to your request, not how likely it is to buy.", "first": "Start with", "of": "companies", "arch": "The search stays in ARGUS: reopen it whenever you like and download the report as PDF or DOCX.", "x": "Companies, signals and sources invented", "al": "The steps of the search"}};
+  var RAW=[["Adige Carpenterie S.r.l.", "Verona", "25.11", -1], ["Aurevex Componenti S.r.l.", "Padova", "28.99", 2], ["Brenta Meccanica S.r.l.", "Vicenza", "25.62", -1], ["Euganea Macchine S.r.l.", "Padova", "28.29", 5], ["Lessinia Impianti S.r.l.", "Verona", "28.21", 6], ["Nordvia Automazione S.r.l.", "Vicenza", "28.99", 0], ["Tecnovela Industrie S.r.l.", "Trento", "28.99", 4], ["Valmora Meccanica S.r.l.", "Treviso", "25.62", 1]];
+  var st=0,cri=-1,fu=0,tab=1,sel=0,whn=0,timer=null;
+  function sent(m){return '<p class="mx-q">'+m.q.map(function(x,k){var on=st>0&&x[1]>=0,w=x[0].split(' ').map(function(t,i){return '<span class="qw" style="--i:'+(k*2+i)+'">'+esc(t)+'</span>';}).join(' ');
+    return x[1]<0?w:'<mark class="'+(on?'on':'')+(on&&cri>=0&&cri!==x[1]?' dim':'')+'" data-m="'+x[1]+'">'+w+'</mark>';}).join(' ')+'</p>';}
+  /* 1.240 punti, uno per azienda: 186 analizzate, 42 in linea */
+  var ORD=(function(){var a=[],i,r=7;for(i=0;i<1240;i++)a.push(i);for(i=1239;i>0;i--){r=Math.sin(i*91.7+4.3)*43758.5453;r-=Math.floor(r);var j=Math.floor(r*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;})();
+  function field(){var C=window.innerWidth<700?40:62,s=10,R=1240/C,k=['','',''];
+    ORD.forEach(function(p,i){k[i<42?2:i<186?1:0]+='M'+(p%C*s+5)+' '+(Math.floor(p/C)*s+5)+'h0';});
+    return '<svg class="mx-dots" viewBox="0 0 '+C*s+' '+R*s+'" aria-hidden="true"><path class="d0" d="'+k[0]+'"/><path class="d1" d="'+k[1]+'"/><path class="d2" d="'+k[2]+'"/></svg>';}
+  function funBody(L){var p=D[L].p3;return fu===0?'':bars(fu===1?p.ex:p.sig,fu===1?61:17);}
+  function detail(L){var m=M[L],p=D[L].p2;
+    if(!tab){var r=RAW[sel]||RAW[0];return '<div class="mx-dh"><div><b>'+esc(r[0])+'</b><small>'+esc(r[1])+' · ATECO '+r[2]+'</small></div></div>'+
+      [m.why,m.src,p.step].map(function(t){return '<p class="mx-no"><small>'+esc(t)+'</small>'+esc(m.no)+'</p>';}).join('')+'<p class="mx-rn">'+esc(m.rn)+'</p>';}
+    var x=ROWS[L][sel],c=CARD[L][sel];
+    return '<div class="mx-dh"><div><b>'+esc(x[0])+'</b><small>'+esc(x[1])+' · '+esc(c[0])+' '+esc(m.emp)+'</small></div><span class="mx-sc">'+x[2]+'<small>'+esc(m.fit)+'</small></span></div>'+
+      '<p class="mx-why"><small>'+esc(m.why)+'</small>'+esc(x[3])+'<i>'+esc(x[4])+'</i></p>'+
+      '<ul class="mx-ck">'+p.cr.map(function(t,z){var w=c[1][z]>=1?0:c[1][z]>0?1:2;return '<li class="c'+w+'"><i aria-hidden="true"></i>'+esc(t)+'<small>'+esc(p.st[w])+'</small></li>';}).join('')+'</ul>'+
+      '<p class="mx-nf"><small>'+esc(p.chk)+'</small><i>'+esc(p.nf[c[2]])+'</i> '+esc(c[3])+'</p>'+
+      '<p class="mx-st"><small>'+esc(p.step)+'</small>'+esc(c[4])+'</p>';}
+  function list(L){var m=M[L],A=tab?ROWS[L]:RAW;
+    return A.map(function(r,k){return '<li><button type="button" data-c="'+k+'" aria-pressed="'+(k===sel)+'">'+(tab?'<b class="n">'+r[2]+'</b>':'<b class="n z">?</b>')+'<span>'+esc(r[0])+'<small>'+esc(tab?r[1]:r[1]+' · '+r[2])+'</small></span>'+(tab&&(k===3||k===7)?'<em>'+esc(m.out)+'</em>':'')+'</button></li>';}).join('');}
+  function view(L){var m=M[L],d=D[L];
+    if(st===1)return '<div class="mx-cr">'+m.cr.map(function(c,k){return '<button type="button" data-cr="'+k+'" aria-pressed="'+(cri===k)+'"><small>'+esc(c[0])+'</small><b>'+esc(c[1])+'</b><span>'+esc(c[2])+'</span></button>';}).join('')+'</div>';
+    if(st===2)return field()+'<div class="mx-fu" data-f="'+fu+'"><div class="mx-fb">'+m.fun.map(function(f,k){return '<button type="button" data-f="'+k+'" aria-pressed="'+(fu===k)+'"><b>'+f[0]+'</b>'+esc(f[1])+'</button>';}).join('')+'</div><div class="mx-ft"><p>'+esc(m.fun[fu][2])+'</p>'+funBody(L)+'</div></div>';
+    if(st===3)return '<div class="mx-lt"><div class="mx-sg" role="group" aria-label="'+esc(m.raw)+' / '+m.arg+'"><button type="button" data-t="0" aria-pressed="'+!tab+'">'+esc(m.raw)+'</button><button type="button" data-t="1" aria-pressed="'+!!tab+'">'+m.arg+'</button></div><p>'+esc(tab?m.fa:m.fl)+'<small>'+esc(tab?m.ord1:m.ord0)+'</small></p></div>'+
+      '<div class="mx-li'+(tab?'':' raw')+'"><ul>'+list(L)+'</ul><div class="mx-d" aria-live="polite">'+detail(L)+'</div></div>'+(tab?'<p class="mx-note">'+esc(m.note)+'</p>':'');
+    if(st===4){var p=d.p4,x=p.prio[whn];return '<div class="mx-wh">'+p.cal.map(function(c,k){return '<button type="button" data-w="'+k+'" style="flex:'+(8+c[1])+'" aria-pressed="'+(k===whn)+'"><b>'+c[1]+'</b><span>'+esc(c[0])+'</span></button>';}).join('')+'</div>'+
+      '<div class="mx-go"><small>'+esc(m.first)+'</small><p><b>'+esc(x[1])+'</b><i>'+x[2]+'</i></p><q>'+esc(x[3])+'</q></div><p class="mx-note">'+esc(m.arch)+'</p>';}
+    return '';}
+  function place(){ /* sul telefono la scheda si apre sotto l'azienda toccata */
+    var d=root.querySelector('.mx-d');if(!d)return;var w=root.querySelector('.mx-li'),b=w.querySelector('[data-c="'+sel+'"]');
+    if(window.innerWidth<900&&b)b.parentNode.appendChild(d);else w.appendChild(d);}
+  function draw(anim){var L=lang(),m=M[L];clearTimeout(timer);
+    root.innerHTML='<div class="mx-s"><ol aria-label="'+esc(m.al)+'">'+m.steps.map(function(s,k){return '<li><button type="button" data-st="'+k+'" aria-current="'+(k===st?'step':'false')+'">'+esc(s[0])+'<span><i>'+esc(s[1])+'</i></span></button></li>';}).join('')+'</ol><p class="mx-now"><b>'+esc(m.steps[st][0])+'</b>'+esc(m.steps[st][1])+'</p></div>'+
+      '<div class="mx-p" data-at="'+st+'">'+sent(m)+'<div class="mx-v'+(anim&&!reduce?' in':'')+'">'+view(L)+'</div><div class="mx-f"><button type="button" class="btn mx-n" data-n>'+esc(m.go[st])+'</button><small>'+esc(m.x)+'</small></div></div>';
+    place();
+    if(st===2&&anim&&!reduce){fu=0;fun(L);timer=setTimeout(function(){fu=1;fun(L);timer=setTimeout(function(){fu=2;fun(L);},1700);},1300);}
+    document.querySelectorAll('.dz-print').forEach(function(a){a.href='assets/esempi/'+a.getAttribute('data-f')+'-'+L+'.pdf';});}
+  function fun(L){var m=M[L],e=root.querySelector('.mx-fu');if(!e)return;e.setAttribute('data-f',fu);root.querySelector('.mx-dots').setAttribute('data-f',fu);
+    e.querySelectorAll('[data-f]').forEach(function(b){b.setAttribute('aria-pressed',String(+b.getAttribute('data-f')===fu));});
+    e.querySelector('.mx-ft').innerHTML='<p>'+esc(m.fun[fu][2])+'</p>'+funBody(L);}
+  function go(k,focus){st=k;cri=-1;fu=reduce?2:0;draw(true);var p=root.querySelector('.mx-p'),b=(document.getElementById('sn')||{}).offsetHeight||68,r=p.getBoundingClientRect();
+    if(r.top<b||r.top>window.innerHeight*.5)window.scrollTo({top:window.scrollY+(window.innerWidth<900?root:p).getBoundingClientRect().top-b-16,behavior:reduce?'auto':'smooth'});
+    if(focus){var f=root.querySelector(focus);if(f)f.focus({preventScroll:true});}}
+  root.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var L=lang(),v;
+    if(b.hasAttribute('data-n'))return go((st+1)%5,'[data-n]');
+    if((v=b.getAttribute('data-st'))!==null)return go(+v,'[data-st="'+v+'"]');
+    if((v=b.getAttribute('data-cr'))!==null){cri=cri===+v?-1:+v;root.querySelectorAll('[data-cr]').forEach(function(x){x.setAttribute('aria-pressed',String(+x.getAttribute('data-cr')===cri));});root.querySelectorAll('mark').forEach(function(x){x.classList.toggle('dim',cri>=0&&+x.getAttribute('data-m')!==cri);});return;}
+    if(b.closest('.mx-fb')){clearTimeout(timer);fu=+b.getAttribute('data-f');fun(L);return;}
+    if((v=b.getAttribute('data-t'))!==null){if(+v===tab)return;tab=+v;sel=0;draw();root.querySelector('[data-t="'+v+'"]').focus({preventScroll:true});return;}
+    if((v=b.getAttribute('data-c'))!==null){sel=+v;root.querySelectorAll('[data-c]').forEach(function(x){x.setAttribute('aria-pressed',String(x===b));});var d=root.querySelector('.mx-d');d.innerHTML=detail(L);place();if(!reduce){d.classList.remove('in');void d.offsetWidth;d.classList.add('in');}return;}
+    if((v=b.getAttribute('data-w'))!==null){whn=+v;draw();root.querySelector('[data-w="'+v+'"]').focus({preventScroll:true});}
+  });
+  var lw=window.innerWidth;window.addEventListener('resize',function(){if((lw<900)!==(window.innerWidth<900)||(lw<700)!==(window.innerWidth<700))draw();lw=window.innerWidth;});
+  draw();
 
   /* Stampa: le 4 pagine in A4, stesso impianto del dossier LYNX */
   function buildPrint(){
@@ -163,5 +176,5 @@
     document.body.appendChild(box);
   }
   window.__sample=function(){buildPrint();document.documentElement.classList.add('dz-printing');}; /* usata solo per generare i PDF in assets/esempi */
-  new MutationObserver(function(){render();}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+  new MutationObserver(function(){draw();}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 })();
