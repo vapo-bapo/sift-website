@@ -10,7 +10,7 @@
     it:{ask:'La tua richiesta',demo:'Esempio illustrativo · aziende inventate',c1:'Azienda',c2:'Affinità',c3:'Perché è qui',c4:'Fonte',pause:'Pausa',play:'Riprendi',
       'ex.al':'Esempi di righe di un report ARGUS','ex.pick':'Scegli un esempio',fit:'affinità con il tuo profilo',n:'Esempio',
       X:[
-        {q:'Clienti per un\'agenzia di formazione commerciale · Nord Italia',n:'Valtera Software',m:'Software gestionale · Padova',a:88,w:'Tre posizioni aperte per commerciali in un mese e una prima sede all\'estero: sta costruendo da zero la sua squadra di vendita.',s:'Pagina "lavora con noi" · 12 nov'},
+        {q:'Clienti per un\'agenzia di formazione commerciale · Nord Italia',n:'Valtera Software',m:'Software gestionale · Padova',a:88,w:'Tre posizioni aperte per commerciali in due settimane e una prima sede all\'estero: sta costruendo da zero la sua squadra di vendita.',s:'Pagina "lavora con noi" · 12 nov'},
         {q:'Distributori · Ferramenta professionale in Germania',n:'Nordost Handel',m:'Distribuzione ferramenta · Monaco di Baviera',a:91,w:'Ha aperto un secondo magazzino e cerca due agenti di lingua italiana: vuole portare in catalogo nuovi marchi italiani.',s:'Notizia di settore · 2 nov'},
         {q:'Fornitori · Imballaggi sostenibili per spedire in Germania',n:'Laguna Packaging',m:'Imballaggi · Venezia',a:90,w:'Nuova certificazione per imballi compostabili e un sito in tedesco appena aperto: si sta preparando a servire clienti tedeschi.',s:'Sito aziendale · 20 nov'},
         {q:'Concorrenti · Chi vende un gestionale come il nostro, Nord Italia',n:'Nordica Sistemi',m:'Software gestionale · Milano',a:81,w:'Ha lanciato un modulo per la logistica: entra nello stesso mercato in cui vendi tu.',s:'Blog aziendale · 6 nov'},
@@ -19,7 +19,7 @@
     en:{ask:'Your request',demo:'Illustrative example · companies invented',c1:'Company',c2:'Affinity',c3:'Why it is here',c4:'Source',pause:'Pause',play:'Resume',
       'ex.al':'Example rows from an ARGUS report','ex.pick':'Pick an example',fit:'affinity with your profile',n:'Example',
       X:[
-        {q:'Clients for a sales training agency · northern Italy',n:'Valtera Software',m:'Business software · Padua',a:88,w:'Three sales roles opened in one month and a first office abroad: it is building its sales team from scratch.',s:'Careers page · 12 Nov'},
+        {q:'Clients for a sales training agency · northern Italy',n:'Valtera Software',m:'Business software · Padua',a:88,w:'Three sales roles opened in two weeks and a first office abroad: it is building its sales team from scratch.',s:'Careers page · 12 Nov'},
         {q:'Distributors · Professional hardware in Germany',n:'Nordost Handel',m:'Hardware distribution · Munich',a:91,w:'Opened a second warehouse and is hiring two Italian-speaking agents: it wants new Italian brands in its catalogue.',s:'Trade news · 2 Nov'},
         {q:'Suppliers · Sustainable packaging for shipping to Germany',n:'Laguna Packaging',m:'Packaging · Venice',a:90,w:'New certification for compostable packaging and a German-language site just launched: it is getting ready to serve German clients.',s:'Company site · 20 Nov'},
         {q:'Competitors · Who sells business software like ours, northern Italy',n:'Nordica Sistemi',m:'Business software · Milan',a:81,w:'Launched a logistics module: it is moving into the market where you sell.',s:'Company blog · 6 Nov'},

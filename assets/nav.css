@@ -201,7 +201,7 @@ body.pg-argus .sn-panel .sn-go,body.pg-lynx .sn-panel .sn-go{color:var(--g1)!imp
 @media(max-width:560px){.sn-side>.sn-cta{display:none}}
 
 /* footer: quattro colonne, ogni voce una riga, tutto sul filo della barra */
-body>footer.ft{position:relative;z-index:3;background:#003D32;color:#A9D3C5;border:0;font:400 15px/1.4 'Inter',sans-serif;padding:0}
+footer.ft{position:relative;z-index:3;background:#003D32;color:#A9D3C5;border:0;font:400 15px/1.4 'Inter',sans-serif;padding:0}
 .ft-in{display:grid;grid-template-columns:minmax(0,1.7fr) repeat(2,minmax(0,1fr)) max-content;gap:32px clamp(24px,4vw,64px);align-items:start;padding:44px clamp(16px,3vw,40px) 36px}
 .ft-logo{display:inline-flex;align-items:center;gap:14px;color:#F7FCFA;text-decoration:none}
 .ft-logo .sy{width:48px;height:38px}.ft-logo .wm-s{width:68px;height:20.5px}
@@ -216,8 +216,21 @@ body>footer.ft{position:relative;z-index:3;background:#003D32;color:#A9D3C5;bord
 .ft-leg{display:flex;flex-wrap:wrap;gap:0 24px}
 .ft-leg a,.ft-leg .ck-pref{padding:4px 0;font:400 13px/20px 'Inter',sans-serif;color:#F7FCFA!important;text-decoration:none!important}
 .ft :focus-visible{outline:2px solid #6FEBBD;outline-offset:3px;border-radius:3px}
-body.pg-argus>footer.ft,body.pg-lynx>footer.ft{background:var(--g1);color:color-mix(in srgb,var(--mint2) 78%,var(--g1))}
+body.pg-argus footer.ft,body.pg-lynx footer.ft{background:var(--g1);color:color-mix(in srgb,var(--mint2) 78%,var(--g1))}
 body.pg-argus .ft-c h2,body.pg-lynx .ft-c h2{color:var(--mint)}
 body.pg-argus :is(.ft-b p,.ft-c span),body.pg-lynx :is(.ft-b p,.ft-c span){color:color-mix(in srgb,var(--mint2) 78%,var(--g1))}
 @media(max-width:940px){.ft-in{grid-template-columns:repeat(3,auto);justify-content:space-between;padding-top:34px;padding-bottom:28px}.ft-b{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:24px}.ft-b p{margin:0}}
 @media(max-width:600px){.ft-in{grid-template-columns:1fr 1fr;gap:26px 24px}.ft-b{display:block}.ft-b p{margin-top:12px}.ft-in>div.ft-c{grid-column:1/-1}.ft-c a{padding:8px 0}.ft-leg a,.ft-leg .ck-pref{padding:10px 0}.ft-end{padding-bottom:22px}}
+
+/* ===== 23/12: COLLAB, Contatti e Demo sullo stesso sistema delle altre pagine ===== */
+.tour footer.ft{scroll-snap-align:end}
+body:has(#tour) .step-eyebrow{padding:0!important;background:none!important;border:0!important;font:700 clamp(17px,1.55vw,22px)/1.2 'Sora',sans-serif!important;letter-spacing:.05em!important;text-transform:uppercase!important}
+body:has(#tour) .step-eyebrow:before{display:none!important}
+body:has(#tour) .headline .accent{display:block!important;font-weight:300!important;padding-left:.42em!important}
+body:has(#tour) .cta-slide .headline .accent{padding-left:0!important}
+html body:has(#tour) #s1 .btn-primary,html[data-pal] body:has(#tour) #s1 .btn-primary,body:has(#tour) .cta-slide .btn-primary{background:#6FEBBD!important;color:#003D32!important;box-shadow:none!important}
+body:has(#tour) .cal-cell .ev{color:#fff!important}
+:is(html[data-pg=contact],html[data-pg=demo]) :is(.page-hero-title,.contact-tagline) em{display:block!important;font-weight:300!important;padding-left:.42em!important}
+:is(html[data-pg=contact],html[data-pg=demo]) :is(.page-hero-title,.contact-tagline) br{display:none}
+:is(html[data-pg=contact],html[data-pg=demo]) .contact-tagline{font-weight:600!important;letter-spacing:-.035em}
+body:has(#tour) #s1 .headline .accent{padding-left:0!important}

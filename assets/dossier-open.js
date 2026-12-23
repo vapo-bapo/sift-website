@@ -2,8 +2,8 @@
    Apre la copertina quando arrivi, inclina leggermente il fascicolo sotto il mouse e traduce le etichette della copertina LYNX. Nessuna richiesta di rete. */
 (function(){
   var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var T={en:{'dz.file':'Dossier 0427','dz.date':'14 Nov 2026','dz.ck':'LYNX · Company analysis','dz.name':'Valtera Software','dz.csub':'Overview · Market · Signals · Where to start','dz.stamp':'Sample','dos.open':'Open the dossier','dz.ask':'Want a dossier like this on a company you care about?'},
-         it:{'dz.file':'Dossier 0427','dz.date':'14 nov 2026','dz.ck':'LYNX · Analisi azienda','dz.name':'Valtera Software','dz.csub':'Panoramica · Mercato · Segnali · Da dove partire','dz.stamp':'Esempio','dos.open':'Apri il dossier','dz.ask':'Vuoi un dossier così su un\'azienda che ti interessa?'}};
+  var T={en:{'dz.file':'Dossier 0427','dz.date':'14 Nov 2026','dz.ck':'LYNX · Company analysis','dz.name':'Valtera Software','dz.csub':'Overview · Market · Signals · Where to start · What\'s missing','dz.stamp':'Sample','dos.open':'Open the dossier','dz.ask':'Want a dossier like this on a company you care about?'},
+         it:{'dz.file':'Dossier 0427','dz.date':'14 nov 2026','dz.ck':'LYNX · Analisi azienda','dz.name':'Valtera Software','dz.csub':'Panoramica · Mercato · Segnali · Da dove partire · Cosa manca','dz.stamp':'Esempio','dos.open':'Apri il dossier','dz.ask':'Vuoi un dossier così su un\'azienda che ti interessa?'}};
   function lang(){return (document.documentElement.lang||'en').slice(0,2)==='it'?'it':'en';}
   /* PDF d'esempio nella lingua della pagina: si scarica, non apre la stampa */
   function dl(){document.querySelectorAll('.dz-print').forEach(function(a){a.href='assets/esempi/'+a.getAttribute('data-f')+'-'+lang()+'.pdf';});}

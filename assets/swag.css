@@ -296,7 +296,7 @@ html[lang="en"] .tip-b::before{content:"Signal"}
 @media(max-width:600px){.dz-after{padding:20px}.dz-after .btn-band,.dz-after .btn{width:100%}}
 
 /* ---------- Come funziona: avanzamento del report ---------- */
-html,body{overflow-x:clip!important;overflow-y:visible!important}
+html:not(.sn-open),html:not(.sn-open) body{overflow-x:clip!important;overflow-y:visible!important}
 .sw-tl{position:relative;margin-top:36px}
 .swt{position:sticky;top:124px;z-index:3;display:grid;align-items:center;height:64px;padding:0 26px;margin-bottom:8px;border-radius:999px;background:color-mix(in srgb,var(--g1) 92%,transparent);border:1px solid var(--g3);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .swt-bar{position:absolute;left:44px;right:44px;top:24px;height:3px;border-radius:3px;background:color-mix(in srgb,var(--mint) 22%,transparent)}

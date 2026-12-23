@@ -814,4 +814,11 @@ body>footer{position:relative;z-index:3}
 @media(min-width:901px){.adv h2{font-size:clamp(36px,3.6vw,54px)}}
 .dz-tabs button{text-align:left}
 main>section:not(.hero){position:relative;z-index:1}
-@media(min-width:761px){.pg .orbit{transform:translate3d(calc(var(--H)*1.2667*-.64),calc(var(--sn-h,68px) - var(--H)*.2),0)!important}}
+@media(min-width:761px){.pg .orbit{--H:min(700px,80vh)!important;transform:translate3d(calc(var(--H)*1.2667*-.62),calc(var(--sn-h,68px) - var(--H)*.2),0)!important}}
+/* revisione d'ordine del 23/12 */
+@media(min-width:761px) and (max-width:1100px){.pg:not(.pg-prod) .phero h1{font-size:6.2vw!important}.pg:not(.pg-prod) .phero h1 .ln{white-space:normal!important;text-wrap:balance!important}}
+.ds-stage{max-width:none!important}
+@media(min-width:761px){.dz-after{margin-top:64px!important}}
+@media(max-width:760px){.end .hero-ctas{align-items:flex-start!important}.end .hero-ctas .lnk{align-self:flex-start!important}}
+.ui-h{flex-wrap:nowrap!important;line-height:1.25}.ui-ex{flex:none}.ui-h+.ui-sec{border-top:0;margin-top:0}
+.pc .q{text-wrap:balance}
