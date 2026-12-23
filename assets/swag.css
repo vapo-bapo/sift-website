@@ -155,7 +155,7 @@ html[lang="en"] .tip-b::before{content:"Signal"}
 .ds-stage{position:relative;transform-style:preserve-3d;transform:rotateX(16deg) rotateY(-18deg) rotateZ(1.2deg) translateY(10px);transition:transform 1.2s var(--sw-ease);max-width:980px;margin:0 auto}
 .dossier.open .ds-stage{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
 .ds-sheet{position:absolute;inset:0;border-radius:18px;background:var(--pale);border:1px solid var(--line);transition:transform 1.2s var(--sw-ease)}
-.ds-s1{transform:translateZ(-10px) translate(8px,8px)}.ds-s2{transform:translateZ(-20px) translate(16px,16px);background:var(--pale)}.ds-s3{transform:translateZ(-30px) translate(24px,24px);background:#D8ECE3}
+.ds-s1{transform:translateZ(-10px) translate(8px,8px)}.ds-s2{transform:translateZ(-20px) translate(16px,16px);background:var(--pale)}.ds-s3{transform:translateZ(-30px) translate(24px,24px);background:var(--mint2)}
 .dossier.open .ds-s1{transform:translateZ(-10px) translate(6px,10px) rotateZ(.5deg)}.dossier.open .ds-s2{transform:translateZ(-20px) translate(12px,19px) rotateZ(1deg)}.dossier.open .ds-s3{transform:translateZ(-30px) translate(18px,28px) rotateZ(1.6deg)}
 /* la pagina */
 .dz{position:relative;z-index:2;background:var(--pp);color:var(--pi);border-radius:18px;border:1px solid var(--pl);box-shadow:0 1px 0 #fff inset,0 40px 80px -30px color-mix(in srgb,var(--g1) 35%,transparent),0 12px 28px -12px color-mix(in srgb,var(--g1) 18%,transparent);padding:28px 36px 22px;font-family:'Inter',system-ui,sans-serif;min-height:560px;display:flex;flex-direction:column;
@@ -174,8 +174,8 @@ html[lang="en"] .tip-b::before{content:"Signal"}
 .dz-tabs button[aria-selected=true] span{color:var(--pe)}
 .dz-tabs button:focus-visible{outline:2px solid var(--pe);outline-offset:-2px}
 .dz-page{flex:1}
-.dz-page.turn{animation:dzTurn .75s var(--sw-ease);transform-origin:left center}
-@keyframes dzTurn{0%{opacity:0;transform:perspective(1400px) rotateY(-32deg) translateX(-14px);filter:blur(1px)}60%{opacity:1}100%{opacity:1;transform:none;filter:none}}
+.dz-page.turn{animation:dzTurn .28s ease-out}
+@keyframes dzTurn{from{opacity:.25}to{opacity:1}}
 .dz-foot{display:flex;justify-content:space-between;gap:16px;margin-top:22px;padding-top:12px;border-top:1px solid var(--pl);font-size:11.5px;color:var(--pm)}
 /* panoramica */
 .dz-id{display:flex;align-items:center;gap:16px;margin-bottom:18px}
@@ -315,57 +315,7 @@ html,body{overflow-x:clip!important;overflow-y:visible!important}
 @media(prefers-reduced-motion:reduce){.swt-bar i,.swt-stop b,.swt-stamp{transition:none}}
 
 /* ---------- Home: la stessa azienda, due volte ---------- */
-@property --x{syntax:'<percentage>';inherits:true;initial-value:50%}
-.sw-vs{padding:clamp(72px,9vw,120px) 0 clamp(40px,5vw,64px)}
-.vs-head{display:grid;grid-template-columns:1fr minmax(260px,420px);gap:24px 56px;align-items:end;margin-bottom:36px}
-.vs-head h2{font:600 clamp(32px,4.2vw,56px)/1.04 'Sora',sans-serif;letter-spacing:-.035em;color:var(--sw-ink);margin:0}
-.vs-head p{margin:0;font-size:16px;line-height:1.6;color:var(--dim)}
-.vs{position:relative;display:grid;grid-template-columns:100%;grid-template-rows:repeat(7,auto);border-radius:22px;overflow:hidden;isolation:isolate;box-shadow:0 30px 60px -30px color-mix(in srgb,var(--g1) 45%,transparent);touch-action:pan-y}
-.vs-l{grid-column:1;grid-row:1/-1;display:grid;grid-template-rows:subgrid;padding:30px 64px 34px}
-.vs-l dl{display:contents}
-.vs-l dl>div{display:grid;grid-template-columns:150px 1fr;gap:16px;padding:15px 0;align-items:baseline}
-.vs-l dt{font-size:13px;font-weight:500}
-.vs-l dd{margin:0;font-size:16px;line-height:1.45}
-.vs-tag{justify-self:start;align-self:start;display:inline-flex;margin:0 0 14px;padding:6px 12px;border-radius:999px;font:600 13px 'Inter',sans-serif}
-.vs-raw{background:#ECEFEE;color:#5E6C68}
-.vs-raw dl>div{border-top:1px solid #D3D9D7}
-.vs-raw dt{color:#7C8986}
-.vs-raw dd{font-family:'Inter',sans-serif;color:#4A5754}
-.vs-raw .vs-tag{background:#DDE2E0;color:#4A5754}
-.vs-sift{background:radial-gradient(60% 90% at 100% 0%,color-mix(in srgb,var(--mint) 20%,transparent),color-mix(in srgb,var(--mint) 0%,transparent) 70%),var(--sw-dark);color:var(--sw-ivory);clip-path:inset(0 calc(100% - var(--x)) 0 0)}
-.vs-sift dl>div{border-top:1px solid color-mix(in srgb,var(--mint) 22%,transparent)}
-.vs-sift dt{color:var(--mint)}
-.vs-sift dd{color:var(--bg)}
-.vs-sift dl>div:nth-child(3) dd{font:500 17px/1.4 'Sora',sans-serif;letter-spacing:-.01em}
-.vs-sift .vs-tag{background:var(--sw-mint);color:var(--g1)}
-.vs-sift .vs-tag,.vs-sift dl{margin-left:0}
-.vs-handle{position:absolute;inset:0;z-index:2;pointer-events:none}
-.vs-handle::before{content:"";position:absolute;top:0;bottom:0;left:var(--x);width:3px;translate:-1.5px 0;background:var(--sw-mint)}
-.vs-handle span{position:absolute;top:50%;left:clamp(26px,var(--x),calc(100% - 26px));width:48px;height:48px;translate:-50% -50%;border-radius:50%;background:var(--sw-mint);box-shadow:0 8px 24px color-mix(in srgb,var(--g1) 35%,transparent);transition:scale .2s}
-.vs-handle span::before,.vs-handle span::after{content:"";position:absolute;top:50%;width:0;height:0;border:6px solid transparent;translate:0 -50%}
-.vs-handle span::before{left:9px;border-right-color:var(--g1)}
-.vs-handle span::after{right:9px;border-left-color:var(--g1)}
-.vs-range{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;z-index:3;-webkit-appearance:none;appearance:none}
-.vs:hover .vs-handle span{scale:1.08}
-.vs.hint{animation:vsHint 1.5s var(--sw-ease)}
-@keyframes vsHint{0%{--x:0%}45%{--x:22%}100%{--x:0%}}
-.vs.snap{transition:--x .6s var(--sw-ease)}
-.vs-seg{display:inline-flex;gap:4px;padding:4px;margin-bottom:16px;border-radius:999px;background:#E3EAE7}
-.vs-seg button{min-height:40px;padding:0 18px;border:0;border-radius:999px;background:none;font:600 14px 'Inter',sans-serif;color:var(--dim);cursor:pointer;transition:background .25s,color .25s}
-.vs-seg button[aria-pressed=true]{background:var(--sw-dark);color:var(--bg)}
-.vs-seg button:focus-visible{outline:2px solid var(--sw-deep);outline-offset:2px}
-.vs-foot{margin:14px 0 0;font-size:12.5px;color:var(--dim)}
-@media(max-width:760px){
-  .vs-head{grid-template-columns:1fr;gap:14px;margin-bottom:24px}
-  .vs-l{padding:22px 18px 24px}
-  .vs-l dl>div{grid-template-columns:1fr;gap:4px;padding:11px 0}
-  .vs-l dt{font-size:12px}.vs-l dd{font-size:15px}
-  .vs-sift dl>div:nth-child(3) dd{font-size:15.5px}
-  .vs-handle,.vs-range{display:none}
-}
-@media(prefers-reduced-motion:reduce){.vs.hint{animation:none}}
-
-/* ---------- Prodotti: stampa del dossier ---------- */
+/* ---------- Prodotti: pagine A4 da cui nasce il PDF d'esempio (assets/esempi)  ---------- */
 .dz-acts{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .dz-acts .dz-print{border:0;border-radius:0;background:none;box-shadow:none;padding:10px 0;margin-right:12px;cursor:pointer;font-family:inherit;color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
 .dz-acts .dz-print:before,.dz-acts .dz-print:after{display:none}
@@ -457,7 +407,7 @@ footer .dl-x{color:inherit!important;padding:0!important}
 
 /* ---------- report ARGUS d'esempio (02/12/2026) ---------- */
 .rep-sec{background:var(--bg-secondary,var(--pale));border-top:1px solid var(--border,var(--line));border-bottom:1px solid var(--border,var(--line))}
-.dossier-a .ds-tab{background:#F2B544;color:#3A2600}
+.dossier-a .ds-tab{background:var(--mint);color:var(--g1)}
 .dossier-a .ds-cover{background:linear-gradient(135deg,var(--g2) 0%,var(--g1) 100%)}
 .az-ask{padding:16px 18px;border-radius:12px;background:var(--pale);margin-bottom:20px}
 .az-k{font:600 12px 'Sora',sans-serif;color:var(--pe)}
@@ -541,3 +491,7 @@ body.pg-argus,body.pg-lynx{--sw-ink:var(--ink);--sw-dark:var(--g1);--sw-dark2:va
 .dz-srcs li{break-inside:avoid;margin:0 0 5px}
 @media(max-width:560px){.dz-srcs{columns:1}}
 @media(max-width:600px){.dz-after .btn{justify-content:center;text-align:center}}
+
+.dossier.open .ds-stage{transform:none}
+#dzPrint .dzp-logo .sy{width:30px;height:24px}#dzPrint .dzp-logo .wm-s{width:44px;height:13.3px}
+#dzPrint footer.dz-foot,#dzPrint footer.dz-foot *{background:none!important;color:var(--dim)!important}

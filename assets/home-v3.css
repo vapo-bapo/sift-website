@@ -799,3 +799,19 @@ body>footer{position:relative;z-index:3}
 .pc{-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
 .pc-cta .ar{display:inline-block;transition:transform .35s var(--ease)}
 @media(hover:hover) and (pointer:fine){.pc:hover .pc-cta .ar{transform:translateX(5px)}}
+
+/* ===== 23/12 ===== */
+/* il simbolo grande resta nell'apertura: non segue più la pagina */
+.orbit{position:absolute!important;opacity:1!important;color:#0A5143}
+/* etichette di sezione (SIFT CONSULTING, IL METODO...): si devono leggere, non intuire */
+.ey,.vs-sec .step-eyebrow,.rep-sec .step-eyebrow,.mrow-tag{font-family:var(--display)!important;font-size:clamp(17px,1.55vw,22px)!important;font-weight:700!important;line-height:1.2!important;letter-spacing:.05em!important}
+/* SIFT Consulting: un pulsante solo suo, a contorno */
+.adv-acts{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-top:var(--sp-3)}
+.btn-q{display:inline-flex;align-items:center;min-height:50px;padding:0 26px;border:1.5px solid var(--g3);border-radius:999px;font:600 16px/1 var(--sans);color:var(--g3);text-decoration:none;transition:background .25s,color .25s}
+@media(hover:hover) and (pointer:fine){.btn-q:hover{background:var(--g3);color:#fff}}
+.btn-q:focus-visible{outline:2px solid var(--g3);outline-offset:3px}
+.fq-g{font-size:16px;font-weight:700}
+@media(min-width:901px){.adv h2{font-size:clamp(36px,3.6vw,54px)}}
+.dz-tabs button{text-align:left}
+main>section:not(.hero){position:relative;z-index:1}
+@media(min-width:761px){.pg .orbit{transform:translate3d(calc(var(--H)*1.2667*-.64),calc(var(--sn-h,68px) - var(--H)*.2),0)!important}}

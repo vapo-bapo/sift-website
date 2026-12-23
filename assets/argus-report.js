@@ -108,37 +108,38 @@
     var b=wrap.querySelector('.ds-cover');if(b)b.setAttribute('aria-label',(lang()==='it'?'Apri il report ARGUS d\'esempio':'Open the sample ARGUS report'));
     root.setAttribute('aria-label',lang()==='it'?'Report ARGUS d\'esempio, aziende inventate':'Sample ARGUS report, invented companies');}
 
-  function render(anim){
+  /* cambio pagina: le linguette restano al loro posto, cambia solo il foglio. Nessun salto della pagina. */
+  function pageTo(i,focus){var L=lang(),d=D[L];cur=i;
+    var pg=root.querySelector('.dz-page');pg.classList.remove('turn');pg.innerHTML=page(cur,d,L);pg.setAttribute('aria-labelledby','azt'+i);
+    if(!reduce){void pg.offsetWidth;pg.classList.add('turn');}
+    root.querySelector('.dz-pn').textContent=d.page+' '+(i+1)+' '+d.of+' '+d.tabs.length;
+    root.querySelectorAll('[role=tab]').forEach(function(b,k){b.setAttribute('aria-selected',String(k===i));b.tabIndex=k===i?0:-1;if(k===i&&focus)b.focus({preventScroll:true});});}
+  function render(){
     var L=lang(),d=D[L];cover(d);
     root.innerHTML='<header class="dz-head"><span class="dz-h">'+esc(d.head)+'</span><span class="dz-meta">'+esc(d.file)+' · '+esc(d.date)+'</span></header>'+
       '<div class="dz-tabs" role="tablist">'+d.tabs.map(function(t,i){return '<button type="button" role="tab" id="azt'+i+'" aria-controls="azp" aria-selected="'+(i===cur)+'" tabindex="'+(i===cur?0:-1)+'"><span>0'+(i+1)+'</span>'+esc(t)+'</button>';}).join('')+'</div>'+
-      '<section class="dz-page'+(anim?' turn':'')+'" id="azp" role="tabpanel" aria-labelledby="azt'+cur+'">'+page(cur,d,L)+'</section>'+
+      '<section class="dz-page" id="azp" role="tabpanel" aria-labelledby="azt'+cur+'">'+page(cur,d,L)+'</section>'+
       '<footer class="dz-foot"><span>'+esc(d.demo)+'</span><span class="dz-pn">'+esc(d.page)+' '+(cur+1)+' '+esc(d.of)+' 4</span></footer>';
-    root.querySelectorAll('[role=tab]').forEach(function(b,i){
-      b.addEventListener('click',function(){if(i===cur)return;cur=i;render(!reduce);root.querySelector('#azt'+i).focus();});
-      b.addEventListener('keydown',function(e){var k=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!k)return;e.preventDefault();cur=(cur+k+4)%4;render(!reduce);root.querySelector('#azt'+cur).focus();});
+    var tabs=root.querySelectorAll('[role=tab]');
+    tabs.forEach(function(b,i){
+      b.addEventListener('click',function(){if(i!==cur)pageTo(i,false);});
+      b.addEventListener('keydown',function(e){var k=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!k)return;e.preventDefault();pageTo((cur+k+tabs.length)%tabs.length,true);});
     });
   }
-  render(false);
+  render();
 
   /* Stampa: le 4 pagine in A4, stesso impianto del dossier LYNX */
   function buildPrint(){
     var L=lang(),d=D[L],old=document.getElementById('dzPrint');if(old)old.remove();
-    var logo=document.querySelector('.f-logo svg, .logo svg'),mark=logo?logo.outerHTML:'';
+    var logo=document.querySelector('.sn-logo'),mark=logo?logo.innerHTML:'';
     var box=document.createElement('div');box.id='dzPrint';box.setAttribute('aria-hidden','true');
     box.innerHTML=d.tabs.map(function(t,i){
-      return '<article class="dzp-sheet dz az"><header class="dzp-top"><span class="dzp-logo">'+mark+'<b>SIFT</b></span><span class="dzp-meta">'+esc(d.head)+' · '+esc(d.file)+' · '+esc(d.date)+'</span></header>'+
+      return '<article class="dzp-sheet dz az"><header class="dzp-top"><span class="dzp-logo">'+mark+'</span><span class="dzp-meta">'+esc(d.head)+' · '+esc(d.file)+' · '+esc(d.date)+'</span></header>'+
         '<h2 class="dzp-h"><span>0'+(i+1)+'</span>'+esc(t)+'</h2><section class="dz-page">'+page(i,d,L)+'</section>'+
         '<footer class="dz-foot"><span>'+esc(d.demo)+'</span><span class="dz-pn">'+esc(d.page)+' '+(i+1)+' '+esc(d.of)+' 4</span></footer></article>';
     }).join('');
     document.body.appendChild(box);
   }
-  window.__azPrint=function(){
-    buildPrint();document.documentElement.classList.add('dz-printing');
-    var done=function(){document.documentElement.classList.remove('dz-printing');window.removeEventListener('afterprint',done);};
-    window.addEventListener('afterprint',done);
-    setTimeout(function(){window.print();},60);
-  };
-  var pb=document.querySelector('.az-print');if(pb)pb.addEventListener('click',window.__azPrint);
-  new MutationObserver(function(){render(false);}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+  window.__sample=function(){buildPrint();document.documentElement.classList.add('dz-printing');}; /* usata solo per generare i PDF in assets/esempi */
+  new MutationObserver(function(){render();}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 })();
