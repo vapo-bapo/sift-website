@@ -25,6 +25,24 @@
         ['Piave Plastiche','Moulding · Belluno',64,'Added a second shift and is hiring a maintenance technician with PLC skills.','Job ad · 15 Oct']]
   };
 
+  /* scheda di ogni azienda: dimensione, criteri (1 sì, .5 in parte, 0 non risulta), da verificare, primo passo */
+  var CARD={it:[['Circa 140 dipendenti',[1, 1, 1, 1, 0.5],'Data di avvio della linea: il comunicato non la indica.','Apre una linea automatizzata: entra mentre il progetto prende forma.'],
+      ['Circa 95 dipendenti',[1, 1, 1, 1, 0],'Dipendenti: il dato più recente è del 2024.','Tre tecnici in arrivo: parla di come farli partire in fretta.'],
+      ['Circa 210 dipendenti',[1, 1, 0.5, 1, 0.5],'Dimensione: con il nuovo reparto potrebbe superare i 250 dipendenti.','Parla del nuovo reparto di assemblaggio: è lì che cambia il lavoro.'],
+      ['Circa 180 dipendenti',[1, 1, 1, 0.5, 0.5],'Fornitore del progetto: nessuna fonte lo indica.','Chiedi come tracciano i pezzi oggi: è il problema che stanno risolvendo.'],
+      ['Circa 50 dipendenti',[1, 1, 0.5, 1, 0],'Dipendenti: due fonti danno numeri diversi, 48 e 60.','Sta costruendo adesso il reparto qualità: parti dai tempi, non dal prodotto.'],
+      ['Circa 160 dipendenti',[1, 1, 1, 0.5, 0],'Tempi del secondo stabilimento: la notizia non li riporta.','Parti dal secondo stabilimento, prima che entri in funzione.'],
+      ['Circa 75 dipendenti',[0.5, 1, 1, 0.5, 0],'Settore: il sito non chiarisce se produce o installa soltanto.','Hanno appena investito in macchinari: chiedi cosa devono far rendere.'],
+      ['Circa 55 dipendenti',[0.5, 1, 0.5, 0.5, 0],'Settore: una parte del lavoro è per conto terzi.','Parti dalla manutenzione: è la figura che stanno cercando.']],
+    en:[['About 140 employees',[1, 1, 1, 1, 0.5],'Start date of the line: the announcement doesn\'t give one.','Opening an automated line: get in while the project is being defined.'],
+      ['About 95 employees',[1, 1, 1, 1, 0],'Headcount: the latest figure is from 2024.','Three technicians arriving: talk about getting them up to speed.'],
+      ['About 210 employees',[1, 1, 0.5, 1, 0.5],'Size: the new department could take it past 250 employees.','Talk about the new assembly department: that is where the work is changing.'],
+      ['About 180 employees',[1, 1, 1, 0.5, 0.5],'Supplier for the project: no source names one.','Ask how they trace parts today: it is the problem they are solving.'],
+      ['About 50 employees',[1, 1, 0.5, 1, 0],'Headcount: two sources give different figures, 48 and 60.','It is building its quality team now: lead with timing, not with your product.'],
+      ['About 160 employees',[1, 1, 1, 0.5, 0],'Timing of the second plant: the news story doesn\'t say.','Start from the second plant, before it opens.'],
+      ['About 75 employees',[0.5, 1, 1, 0.5, 0],'Sector: the website doesn\'t make clear whether it manufactures or only installs.','They have just invested in machinery: ask what it has to deliver.'],
+      ['About 55 employees',[0.5, 1, 0.5, 0.5, 0],'Sector: part of the work is done for third parties.','Start from maintenance: it is the role they are hiring for.']]};
+
   var D={
     it:{
       cover:{file:'Ricerca 0612',date:'28 nov 2026',k:'ARGUS · Ricerca di aziende',t:'Manifattura B2B, Triveneto',m:'Sintesi · Lista · Mercato · Da dove partire',open:'Apri il report',stamp:'Esempio'},
@@ -37,7 +55,7 @@
         avgL:'Affinità media',avgS:'delle 42 aziende in linea',
         hist:[['90-100',6],['80-89',14],['70-79',13],['60-69',9]]},
       p2:{lead:'Otto delle 42 aziende, in ordine di affinità',th:'Soglia di affinità 60',cols:['Azienda','Affinità','Perché è qui','Fonte'],more:'Le altre 34 aziende sono nel report completo, con la stessa scheda.',
-        exT:'Come si legge 94',exS:'Nordvia Automazione, criterio per criterio',ex:[['Settore: manifattura B2B',1,'Automazione industriale'],['Area: Triveneto',1,'Sede a Vicenza'],['Dimensione: 50-250 dipendenti',1,'Circa 140 dipendenti'],['Sta digitalizzando la produzione',1,'Nuova linea automatizzata, 18 nov'],['Progetto già in corso',.8,'Linea annunciata, non ancora avviata']],exN:'L\'affinità misura quanto l\'azienda corrisponde al profilo che ci hai dato, non quanto è probabile che compri.'},
+        cr:['Settore','Area','Dimensione','Digitalizzazione','Progetto in corso'],st:['sì','in parte','non risulta'],chk:'Da verificare',step:'Primo passo',tap:'Tocca un\'azienda per aprire la sua scheda',exN:'L\'affinità misura quanto l\'azienda corrisponde al profilo che ci hai dato, non quanto è probabile che compri.'},
       p3:{sigL:'I segnali che le hanno portate in lista',sig:[['Assunzioni tecniche',17],['Nuove linee o reparti',11],['Investimenti in bilancio',7],['Nuovi prodotti o servizi',4],['Nuove sedi',3]],
         geoL:'Dove sono',geo:[['Vicenza',11],['Padova',9],['Treviso',7],['Verona',6],['Udine',4],['Trento',3],['Belluno',2]],
         exL:'Le 144 che non sono in lista, e perché',ex:[['Nessun segnale recente',61],['Fuori dimensione',58],['Non manifatturiere',25]],
@@ -60,7 +78,7 @@
         avgL:'Average affinity',avgS:'across the 42 matching companies',
         hist:[['90-100',6],['80-89',14],['70-79',13],['60-69',9]]},
       p2:{lead:'Eight of the 42 companies, ordered by affinity',th:'Affinity threshold 60',cols:['Company','Affinity','Why it is here','Source'],more:'The other 34 companies are in the full report, with the same detail.',
-        exT:'How to read 94',exS:'Nordvia Automazione, criterion by criterion',ex:[['Sector: B2B manufacturing',1,'Industrial automation'],['Area: north-east Italy',1,'Based in Vicenza'],['Size: 50-250 employees',1,'About 140 employees'],['Digitising production',1,'New automated line, 18 Nov'],['Project already under way',.8,'Line announced, not yet running']],exN:'Affinity measures how closely the company matches the profile you gave us, not how likely it is to buy.'},
+        cr:['Sector','Area','Size','Digitisation','Project under way'],st:['yes','in part','not found'],chk:'To verify',step:'First step',tap:'Tap a company to open its card',exN:'Affinity measures how closely the company matches the profile you gave us, not how likely it is to buy.'},
       p3:{sigL:'The signals that put them on the list',sig:[['Technical hiring',17],['New lines or departments',11],['Investment shown in the accounts',7],['New products or services',4],['New sites',3]],
         geoL:'Where they are',geo:[['Vicenza',11],['Padua',9],['Treviso',7],['Verona',6],['Udine',4],['Trento',3],['Belluno',2]],
         exL:'The 144 that did not make the list, and why',ex:[['No recent signal',61],['Outside the size range',58],['Not manufacturers',25]],
@@ -74,7 +92,7 @@
     }
   };
 
-  var cur=0,reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var cur=0,op=0,reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function ring(v){var r=44,c=2*Math.PI*r,off=c*(1-v/100);
     return '<svg class="dz-ring" viewBox="0 0 108 108" aria-hidden="true"><circle cx="54" cy="54" r="'+r+'" class="trk"/><circle cx="54" cy="54" r="'+r+'" class="val" style="stroke-dasharray:'+c.toFixed(1)+';--off:'+off.toFixed(1)+';--full:'+c.toFixed(1)+'"/></svg>';}
   function bars(list,max){return '<ul class="az-bars">'+list.map(function(b){return '<li><span>'+esc(b[0])+'</span><i><b style="--v:'+(b[1]/max*100).toFixed(0)+'%"></b></i><em>'+b[1]+'</em></li>';}).join('')+'</ul>';}
@@ -87,12 +105,14 @@
         '<div class="dz-why"><b>'+esc(p.why)+'</b><p>'+esc(p.whyT)+'</p></div></div>'+
         '<div class="dz-score"><div class="dz-ringw">'+ring(79)+'<span class="dz-sv">79</span></div><p class="dz-sl"><b>'+esc(p.avgL)+'</b> '+esc(p.avgS)+'</p>'+bars(p.hist,14)+'</div></div>';}
     if(i===1){var p=d.p2,R=ROWS[L];
-      return '<div class="dz-lrow"><p class="dz-lead">'+esc(p.lead)+'</p><span class="az-th">'+esc(p.th)+'</span></div>'+
+      return '<div class="dz-lrow"><p class="dz-lead">'+esc(p.lead)+'<small class="al-tap">'+esc(p.tap)+'</small></p><span class="az-th">'+esc(p.th)+'</span></div>'+
         '<div class="al-table" role="table"><div class="al-row al-th" role="row">'+['#'].concat(p.cols).map(function(c){return '<span role="columnheader">'+esc(c)+'</span>';}).join('')+'</div>'+
-        R.map(function(r,k){return '<div class="al-row" role="row"><span class="al-n" role="cell">'+(k+1)+'</span><span class="al-co" role="cell"><b>'+esc(r[0])+'</b><small>'+esc(r[1])+'</small></span>'+
+        R.map(function(r,k){var c=CARD[L][k],o=k===op;return '<div class="al-row'+(o?' is-op':'')+'" role="row" data-k="'+k+'"><span class="al-n" role="cell">'+(k+1)+'</span><span class="al-co" role="cell"><button type="button" class="al-b" aria-expanded="'+o+'">'+esc(r[0])+'</button><small>'+esc(r[1])+'</small></span>'+
           '<span class="al-af" role="cell"><b>'+r[2]+'</b><i aria-hidden="true"><em style="--v:'+((r[2]-40)/60*100).toFixed(0)+'%"></em><u style="--t:33%"></u></i></span>'+
-          '<span class="al-why" role="cell">'+esc(r[3])+'</span><span class="al-src" role="cell">'+esc(r[4])+'</span></div>';}).join('')+'</div>'+
-        '<div class="az-ex"><div class="az-exh"><b>'+esc(p.exT)+'</b><span>'+esc(p.exS)+'</span></div><ul>'+p.ex.map(function(x){return '<li class="'+(x[1]>=1?'ok':'pt')+'"><i aria-hidden="true"></i><span>'+esc(x[0])+'</span><small>'+esc(x[2])+'</small></li>';}).join('')+'</ul><p>'+esc(p.exN)+'</p></div>'+
+          '<span class="al-why" role="cell">'+esc(r[3])+'</span><span class="al-src" role="cell">'+esc(r[4])+'</span>'+
+          '<div class="al-d" role="cell"'+(o?'':' hidden')+'><ul class="al-cr">'+p.cr.map(function(t,z){var v=c[1][z],w=v>=1?0:v>0?1:2;return '<li class="c'+w+'"><i aria-hidden="true"></i><b>'+esc(t)+'</b><small>'+esc(z===2&&w===0?c[0]:p.st[w])+'</small></li>';}).join('')+'</ul>'+
+          '<div class="al-2"><p class="al-chk"><b>'+esc(p.chk)+'</b>'+esc(c[2])+'</p><p class="al-stp"><b>'+esc(p.step)+'</b>'+esc(c[3])+'</p></div></div></div>';}).join('')+'</div>'+
+        '<p class="dz-fine">'+esc(p.exN)+'</p>'+
         '<p class="dz-fine">'+esc(p.more)+'</p>';}
     if(i===2){var p=d.p3;
       return '<div class="dz-cols az-c3"><div><p class="dz-lead">'+esc(p.sigL)+'</p>'+bars(p.sig,17)+'</div><div><p class="dz-lead">'+esc(p.geoL)+'</p>'+bars(p.geo,11)+'</div></div>'+
@@ -126,6 +146,8 @@
       b.addEventListener('keydown',function(e){var k=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!k)return;e.preventDefault();pageTo((cur+k+tabs.length)%tabs.length,true);});
     });
   }
+  root.addEventListener('click',function(e){var r=e.target.closest('.al-row[data-k]');if(!r||e.target.closest('.al-d'))return;var k=+r.getAttribute('data-k');op=op===k?-1:k;
+    root.querySelectorAll('.al-row[data-k]').forEach(function(x){var o=+x.getAttribute('data-k')===op;x.classList.toggle('is-op',o);x.querySelector('.al-d').hidden=!o;x.querySelector('.al-b').setAttribute('aria-expanded',String(o));});});
   render();
 
   /* Stampa: le 4 pagine in A4, stesso impianto del dossier LYNX */
