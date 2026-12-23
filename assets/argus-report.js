@@ -149,7 +149,7 @@
     e.querySelectorAll('[data-f]').forEach(function(b){b.setAttribute('aria-pressed',String(+b.getAttribute('data-f')===fu));});
     e.querySelector('.mx-ft').innerHTML='<p>'+esc(m.fun[fu][2])+'</p>'+funBody(L);}
   function go(k,focus){st=k;cri=-1;fu=reduce?2:0;draw(true);var p=root.querySelector('.mx-p'),b=(document.getElementById('sn')||{}).offsetHeight||68,r=p.getBoundingClientRect();
-    if(r.top<b||r.top>window.innerHeight*.5)window.scrollTo({top:window.scrollY+(window.innerWidth<900?root:p).getBoundingClientRect().top-b-16,behavior:reduce?'auto':'smooth'});
+    if(r.top<b||r.top>window.innerHeight*.5)(window.siftGo||function(y){window.scrollTo(0,y);})(window.scrollY+(window.innerWidth<900?root:p).getBoundingClientRect().top-b-16);
     if(focus){var f=root.querySelector(focus);if(f)f.focus({preventScroll:true});}}
   root.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var L=lang(),v;
     if(b.hasAttribute('data-n'))return go((st+1)%5,'[data-n]');
@@ -166,7 +166,7 @@
   /* Stampa: le 4 pagine in A4, stesso impianto del dossier LYNX */
   function buildPrint(){
     var L=lang(),d=D[L],old=document.getElementById('dzPrint');if(old)old.remove();
-    var logo=document.querySelector('.sn-logo'),mark=logo?logo.innerHTML:'';
+    var logo=document.querySelector('.head .logo'),mark=logo?logo.innerHTML:'';
     var box=document.createElement('div');box.id='dzPrint';box.setAttribute('aria-hidden','true');
     box.innerHTML=d.tabs.map(function(t,i){
       return '<article class="dzp-sheet dz az"><header class="dzp-top"><span class="dzp-logo">'+mark+'</span><span class="dzp-meta">'+esc(d.head)+' · '+esc(d.file)+' · '+esc(d.date)+'</span></header>'+
