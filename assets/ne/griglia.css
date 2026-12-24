@@ -240,3 +240,16 @@ body:not(.pg-home) #main .fine h2{font-size:clamp(2.4rem,5.4vw,5.9rem)}body:not(
 @media(width<=760px){#main .usi h2,#main .c-h h2{font-size:clamp(2.2rem,9.6vw,3rem);letter-spacing:-.035em;line-height:1.02}#main .usi-l strong{font-size:1.55rem}#main .c-h .gr{font-size:1.45rem;margin-top:1rem}}
 /* home: i due pulsanti restano affiancati anche sui portatili piccoli */
 @media(width>=900px){#main .hero-foot .actions{flex-wrap:nowrap;justify-content:flex-end}#main .hero-foot .actions .btn{white-space:nowrap}}
+/* il confronto si dichiara da solo: come si fa di solito, come con SIFT */
+#main .cambio-t{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);margin-top:var(--v-s);padding-bottom:.9rem;font-size:var(--guida);font-weight:570;letter-spacing:-.02em}
+#main .cambio-t span:first-child{grid-column:3/7;color:var(--soft);text-decoration:line-through;text-decoration-thickness:1px}
+#main .cambio-t span:last-child{grid-column:7/-1;color:var(--smeraldo)}
+#main .cambio-t+dl{margin-top:0}
+#main .cambio dt{font-weight:500;color:var(--soft)}
+/* le fonti contano: titolo della stessa misura delle altre sezioni principali */
+#main .fonti h2{font-size:var(--h-m);letter-spacing:-.038em;line-height:1.02;grid-column:1/-1}
+/* conto del team */
+#main .conto h3{grid-column:1/5;font-size:var(--h-s);font-weight:570;font-stretch:110%;letter-spacing:-.03em;line-height:1.08;margin:0;align-self:start}
+#main .conto>.lead{grid-column:5/-1;margin:0;align-self:start}
+@media(width<=900px){#main .cambio-t span:first-child{grid-column:1/5}#main .cambio-t span:last-child{grid-column:5/-1}}
+@media(width<=600px){#main .cambio-t{display:flex;justify-content:flex-start;gap:1.5rem}#main .conto h3,#main .conto>.lead{grid-column:1/-1}}
