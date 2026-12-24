@@ -26,6 +26,8 @@
     t.forEach(function(b,i){b.addEventListener('click',function(){go(b);});b.addEventListener('keydown',function(e){var k={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(k){e.preventDefault();go(t[(i+k+t.length)%t.length],true);}});});});
   /* Esc chiude il menu del telefono, ovunque sia il fuoco */
   document.addEventListener('keydown',function(e){var b=document.querySelector('.menu-btn');if(e.key==='Escape'&&b&&b.getAttribute('aria-expanded')==='true'){b.click();b.focus();}});
+  /* se lo schermo si allarga (telefono girato) il menu aperto si chiude, altrimenti la pagina resta ferma */
+  addEventListener('resize',function(){var b=document.querySelector('.menu-btn');if(b&&b.getAttribute('aria-expanded')==='true'&&!b.offsetParent&&getComputedStyle(b).display==='none')b.click();});
   /* frasi e fonti */
   $('.fonti').forEach(function(f){var a=$('[data-f]',f);a.forEach(function(b){function s(){a.forEach(function(x){x.setAttribute('aria-pressed',String(x===b));});$('.f',f).forEach(function(x){x.hidden=x.dataset.i!==b.dataset.f;});}b.addEventListener('click',s);b.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();s();}});});});
   /* contatti: prepara la mail nella posta di chi scrive, qui non arriva niente */
