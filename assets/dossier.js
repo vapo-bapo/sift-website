@@ -130,7 +130,7 @@
       :'<div class="lx-f"><p>'+esc(m.fl)+'</p><p class="lx-in">'+esc(m.q)+'<i aria-hidden="true"></i></p><p class="lx-fh">'+esc(no?m.only:m.fh)+'</p><ul>'+m.hits.map(function(h,k){return '<li><button type="button" data-hit="'+k+'"><b>'+esc(h[0])+'</b><small>'+esc(h[1])+'</small><span>'+esc(m.open)+'</span></button></li>';}).join('')+'</ul></div>';
     root.className='mx mx-l dz'+(op?' is-open':'');
     root.innerHTML='<div class="mx-s">'+nav+'</div><div class="mx-p">'+card+'</div>';mark();
-    document.querySelectorAll('.dz-print').forEach(function(a){a.href='assets/esempi/'+a.getAttribute('data-f')+'-'+L+'.pdf';});}
+    document.querySelectorAll('.dz-print').forEach(function(a){a.setAttribute('href',a.getAttribute('href').replace(/-(it|en)\.pdf$/,'-'+L+'.pdf'));});}
   function first(){var L=lang(),d=D[L],m=M[L];if(sr&&cites(d,m,sr).indexOf(ch)>=0)return;for(var n=1;n<11;n++)if(cites(d,m,n).indexOf(ch)>=0){sr=n;return;}}
   function up(){var p=root.querySelector('.mx-p'),b=(document.getElementById('sn')||{}).offsetHeight||68,r=p.getBoundingClientRect();
     if(r.top<b||r.top>window.innerHeight*.5)(window.siftGo||function(y){window.scrollTo(0,y);})(window.scrollY+r.top-b-16);}

@@ -42,7 +42,7 @@
     if(box) return;
     box=document.createElement('div'); box.className='ck'; box.setAttribute('role','region');
     var p=document.createElement('p'), txt=document.createElement('span'), a=document.createElement('a'), bt=document.createElement('div');
-    a.href='/cookie.html'; bt.className='bt';
+    a.href='/cookie/'; bt.className='bt';
     p.appendChild(txt); p.appendChild(document.createTextNode(' ')); p.appendChild(a); box.appendChild(p); box.appendChild(bt);
     var yes,no,ok;
     if(GA_ID){ no=document.createElement('button'); no.type='button'; no.className='n'; yes=document.createElement('button'); yes.type='button'; yes.className='y'; bt.appendChild(no); bt.appendChild(yes);

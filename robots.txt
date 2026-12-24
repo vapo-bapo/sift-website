@@ -1,4 +1,3 @@
 User-agent: *
 Allow: /
-Disallow: /_archivio/
-Sitemap: https://www.sifttechnology.com/sitemap.xml
+Sitemap: https://www.sifttechnology.com/sitemap-index.xml

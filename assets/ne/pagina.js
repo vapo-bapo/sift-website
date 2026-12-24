@@ -19,8 +19,8 @@
   function calc(){if(!cP)return;var h=Math.round(Math.max(0,parseFloat(cP.value)||0)*Math.max(0,parseFloat(String(cO.value).replace(',','.'))||0)*42.5);
     document.getElementById('cH').textContent=fmt(h);document.getElementById('cS').textContent=fmt(Math.round(h*9/17));}
   if(cP){cP.addEventListener('input',calc);cO.addEventListener('input',calc);}
-  var l='en';try{l=localStorage.getItem('sift-lang')||((navigator.language||'').slice(0,2).toLowerCase()==='it'?'it':'en');}catch(e){}
-  apply(l==='it'?'it':'en');
+  var l='it';try{l=localStorage.getItem('sift-lang')||'it';}catch(e){}
+  apply(l==='en'?'en':'it');
   /* linguette: chi stai cercando */
   $('[role=tablist]').forEach(function(tl){var t=$('[role=tab]',tl);function go(b,f){t.forEach(function(x){var on=x===b;x.setAttribute('aria-selected',String(on));x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on;});if(f)b.focus();}
     t.forEach(function(b,i){b.addEventListener('click',function(){go(b);});b.addEventListener('keydown',function(e){var k={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(k){e.preventDefault();go(t[(i+k+t.length)%t.length],true);}});});});
@@ -43,5 +43,5 @@
   var u=navigator.userAgent,mac=/Macintosh/.test(u)&&!(navigator.maxTouchPoints>1),win=/Windows/.test(u),rc=document.getElementById(mac?'card-mac':win?'card-win':'-');if(rc){rc.classList.add('rec');}
   var dm=document.getElementById('dlMobile');if(dm)dm.hidden=mac||win||!/Mobi|Android|iPhone|iPad/.test(u)&&!(navigator.maxTouchPoints>1);
   /* marchio: tre tocchi aprono il gioco nascosto */
-  var lg=document.querySelector('.head .logo');if(lg&&document.body.classList.contains('pg-home')){var n=0,tm;lg.addEventListener('click',function(e){e.preventDefault();n++;clearTimeout(tm);if(n>=3){location.href='404.html#gioca';return;}tm=setTimeout(function(){n=0;if(window.siftGo)siftGo(0);else scrollTo(0,0);},400);});}
+  var lg=document.querySelector('.head .logo');if(lg&&document.body.classList.contains('pg-home')){var n=0,tm;lg.addEventListener('click',function(e){e.preventDefault();n++;clearTimeout(tm);if(n>=3){location.href=(document.querySelector('link[href$="assets/ne/base.css"]').getAttribute('href').indexOf('../')===0?'../':'')+'404.html#gioca';return;}tm=setTimeout(function(){n=0;if(window.siftGo)siftGo(0);else scrollTo(0,0);},400);});}
 })();

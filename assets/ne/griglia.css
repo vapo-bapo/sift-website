@@ -210,3 +210,22 @@ body:not(.pg-home) #main .fine h2{font-size:clamp(2.4rem,5.4vw,5.9rem)}body:not(
 .lente{transition:opacity .35s}html.ambient-on:not([data-tone=abete]) .lente{opacity:0}
 #main .mx-p[data-at="0"] .mx-q{font-size:clamp(28px,3.7vw,60px)}
 #dzPrint .al-cr{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+/* ---- dive in */
+#main .porte>.wrap{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut)}
+#main .porte{padding-block:var(--v-l) var(--v-m)}
+#main .porte article{grid-column:1/7;display:flex;flex-direction:column;align-items:flex-start;padding-top:1.5rem;border-top:2px solid var(--ink)}#main .porte article+article{grid-column:7/-1}
+#main .porte img{border-radius:15px}#main .porte h2{margin:1.5rem 0 .8rem -.04em;font-size:var(--h-l);font-weight:590;font-stretch:113%;letter-spacing:-.04em;line-height:.95}
+#main .porte .lead{max-width:22em}#main .dq{margin:2rem 0;padding-top:1.25rem;font-size:var(--h-s);font-weight:570;font-stretch:110%;letter-spacing:-.03em;line-height:1.14;max-width:14em}#main .porte .btn{margin-top:auto}
+@media(width<=760px){#main .porte article,#main .porte article+article{grid-column:1/-1}#main .porte article+article{margin-top:4rem}}
+/* ---- revisione con le guide (impeccable, taste, ui-ux-pro-max) */
+.ambient-on:is([data-tone=abete],[data-tone=fondo]) :is(.tone-chiaro,.tone-avorio,.tone-argus){--bg:#085141}
+.ambient-on:is([data-tone=chiaro],[data-tone=avorio]) .tone:not(.tone-chiaro,.tone-avorio,.tone-argus){--bg:#f7fcfa}
+.ambient-on:is([data-tone=chiaro],[data-tone=avorio]) .ft-leg :is(a,button){color:#0a6b55!important}
+#main :is(.p-argus,.p-lynx,.cambi,.fine) h2,#main .hero h1,#main .apre h1,#main .ct h1,#main .porte h2{letter-spacing:-.04em}#main .pg-l h1{letter-spacing:-.045em}
+#main .mx-l .mx-s i:not(span i){color:#4a6a5e}.pg-lynx #main .mx-s button:not([aria-current=step]){color:#66614c}
+.pg-argus #main .mx-fb button:not([aria-pressed=true]){color:#47705f}.pg-argus #main .mx-s button:not([aria-current=step]){color:#4f7a6b}
+.ambient-on:is([data-tone=abete],[data-tone=fondo]) #main .mx-s button:not([aria-current=step]){color:#b5dccf}
+.mx .rf{position:relative}.mx .rf:after{content:"";position:absolute;inset:-5px -3px}
+#main .mx-li>ul button[aria-pressed=true]{padding-left:10px;border-radius:0;box-shadow:inset 0 2px 0 #FF7A2F}#main .mx-li.raw>ul button[aria-pressed=true]{box-shadow:inset 0 2px 0 #A9BFB7}
+:is(.mx,#dzPrint) :is(.dz-why,.dz-quote,.az-quote){border-left:0!important}
+.pg-dive #main .apre{min-height:min(78svh,44rem)}

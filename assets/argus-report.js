@@ -144,7 +144,7 @@
       '<div class="mx-p" data-at="'+st+'">'+sent(m)+'<div class="mx-v'+(anim&&!reduce?' in':'')+'">'+view(L)+'</div><div class="mx-f"><button type="button" class="btn mx-n" data-n>'+esc(m.go[st])+'</button><small>'+esc(m.x)+'</small></div></div>';
     place();
     if(st===2&&anim&&!reduce){fu=0;fun(L);timer=setTimeout(function(){fu=1;fun(L);timer=setTimeout(function(){fu=2;fun(L);},1700);},1300);}
-    document.querySelectorAll('.dz-print').forEach(function(a){a.href='assets/esempi/'+a.getAttribute('data-f')+'-'+L+'.pdf';});}
+    document.querySelectorAll('.dz-print').forEach(function(a){a.setAttribute('href',a.getAttribute('href').replace(/-(it|en)\.pdf$/,'-'+L+'.pdf'));});}
   function fun(L){var m=M[L],e=root.querySelector('.mx-fu');if(!e)return;e.setAttribute('data-f',fu);root.querySelector('.mx-dots').setAttribute('data-f',fu);
     e.querySelectorAll('[data-f]').forEach(function(b){b.setAttribute('aria-pressed',String(+b.getAttribute('data-f')===fu));});
     e.querySelector('.mx-ft').innerHTML='<p>'+esc(m.fun[fu][2])+'</p>'+funBody(L);}
