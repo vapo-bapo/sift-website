@@ -231,7 +231,6 @@ body:not(.pg-home) #main .fine h2{font-size:clamp(2.4rem,5.4vw,5.9rem)}body:not(
 
 /* leggibilità: i tratti dello sfondo non passano sopra i testi piccoli */
 #main .cambio .dopo,#main .cambio .prima,#main .cambi-top .lead,#main .cambio dt{position:relative;isolation:isolate}
-#main .cambi dl{background:color-mix(in srgb,var(--bg) 88%,transparent);box-shadow:0 0 28px 22px color-mix(in srgb,var(--bg) 88%,transparent)}
 /* il titoletto delle domande segue il tono anche mentre lo sfondo cambia */
 #main .partenze h2{color:var(--ink)!important;opacity:.8}
 /* la mappa tiene il suo fondo chiaro anche quando sotto arriva il verde */
@@ -240,16 +239,32 @@ body:not(.pg-home) #main .fine h2{font-size:clamp(2.4rem,5.4vw,5.9rem)}body:not(
 @media(width<=760px){#main .usi h2,#main .c-h h2{font-size:clamp(2.2rem,9.6vw,3rem);letter-spacing:-.035em;line-height:1.02}#main .usi-l strong{font-size:1.55rem}#main .c-h .gr{font-size:1.45rem;margin-top:1rem}}
 /* home: i due pulsanti restano affiancati anche sui portatili piccoli */
 @media(width>=900px){#main .hero-foot .actions{flex-wrap:nowrap;justify-content:flex-end}#main .hero-foot .actions .btn{white-space:nowrap}}
-/* il confronto si dichiara da solo: come si fa di solito, come con SIFT */
-#main .cambio-t{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);margin-top:var(--v-s);padding-bottom:.9rem;font-size:var(--guida);font-weight:570;letter-spacing:-.02em}
-#main .cambio-t span:first-child{grid-column:3/7;color:var(--soft);text-decoration:line-through;text-decoration-thickness:1px}
-#main .cambio-t span:last-child{grid-column:7/-1;color:var(--smeraldo)}
-#main .cambio-t+dl{margin-top:0}
-#main .cambio dt{font-weight:500;color:var(--soft)}
 /* le fonti contano: titolo della stessa misura delle altre sezioni principali */
 #main .fonti h2{font-size:var(--h-m);letter-spacing:-.038em;line-height:1.02;grid-column:1/-1}
 /* conto del team */
 #main .conto h3{grid-column:1/5;font-size:var(--h-s);font-weight:570;font-stretch:110%;letter-spacing:-.03em;line-height:1.08;margin:0;align-self:start}
 #main .conto>.lead{grid-column:5/-1;margin:0;align-self:start}
-@media(width<=900px){#main .cambio-t span:first-child{grid-column:1/5}#main .cambio-t span:last-child{grid-column:5/-1}}
-@media(width<=600px){#main .cambio-t{display:flex;justify-content:flex-start;gap:1.5rem}#main .conto h3,#main .conto>.lead{grid-column:1/-1}}
+@media(width<=600px){#main .conto h3,#main .conto>.lead{grid-column:1/-1}}
+/* due modi, due mondi: a sinistra chiaro e sparso, a destra un blocco verde in ordine fino al bordo */
+#main .due{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:auto auto repeat(3,auto);column-gap:var(--gut);margin-top:var(--v-s);margin-right:calc((100vw - 100%)/-2)}
+#main .due>div,#main .due ul{display:grid;grid-template-rows:subgrid}
+#main .due ul{grid-row:3/6;list-style:none;margin:0;padding:0}
+#main .due>div{grid-row:1/6;padding-block:clamp(1.75rem,3vw,3rem)}
+#main .vec{grid-column:1/6;position:relative;isolation:isolate}#main .vec:before{content:"";position:absolute;z-index:-1;inset:2rem 0;background:var(--bg);opacity:.8;filter:blur(22px)}
+#main .nuo{grid-column:6/-1;background:#085141;color:#f7fcfa;border-radius:20px 0 0 20px;padding-left:clamp(1.75rem,4vw,4.5rem);padding-right:calc((100vw - min(100vw,var(--max,100vw)))/2 + var(--pad));box-shadow:0 40px 80px -40px #06291f80}
+#main .due h3{margin:0;font-size:var(--h-s);font-weight:570;font-stretch:110%;letter-spacing:-.03em;line-height:1.08}
+#main .vec h3{color:var(--soft)}#main .nuo h3{color:#6febbd}
+#main .tratti{display:block;width:100%;height:clamp(5rem,9vw,8rem);margin:clamp(1.25rem,2vw,2rem) 0 clamp(.75rem,1.4vw,1.5rem);overflow:hidden}
+#main .vec .tratti{fill:var(--soft);fill-opacity:.6;padding-right:2rem}#main .nuo .tratti{fill:#3f8f7a}#main .nuo .tratti .v{fill:#6febbd}
+#main .due li{padding-block:clamp(1.25rem,2vw,2rem);border-top:1px solid}
+#main .vec li{border-color:var(--line);padding-right:2rem}#main .nuo li{border-color:#ffffff2e}
+#main .due small{display:block;margin-bottom:.5rem;font-size:var(--nota)}#main .vec small{color:var(--soft)}#main .nuo small{color:#b5dccf}
+#main .due p{margin:0;max-width:none;font-size:var(--guida);line-height:1.4}
+#main .vec p{color:var(--soft)}
+#main .nuo .forte{font-size:var(--h-s);font-weight:570;font-stretch:110%;letter-spacing:-.03em;line-height:1.12;color:#f7fcfa;max-width:20em}
+#main .nuo .det{margin-top:.6rem;color:#c6e4da}
+@media(width>900px){#main .nuo small{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}}
+@media(prefers-reduced-motion:no-preference){#main .nuo.sparsi .tratti rect{transform-box:fill-box;transform-origin:center;transform:translate(var(--x),var(--y)) rotate(var(--a));transition:transform 1.1s cubic-bezier(.2,.8,.2,1) var(--d)}#main .nuo.sparsi.ord .tratti rect{transform:none}}
+@media(width<=900px){#main .due{display:block;margin-inline:calc(var(--pad)*-1)}#main .due>div,#main .due ul{display:block}#main .vec{padding-inline:var(--pad);padding-bottom:2rem}#main .nuo{border-radius:0;padding-inline:var(--pad);padding-block:2.25rem}#main .vec .tratti,#main .vec li{padding-right:0}}
+#main .nuo .forte,#main .vec p{text-wrap:balance}
+@media(width<=900px){#main .nuo{box-shadow:none}}
