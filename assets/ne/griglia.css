@@ -238,3 +238,5 @@ body:not(.pg-home) #main .fine h2{font-size:clamp(2.4rem,5.4vw,5.9rem)}body:not(
 #main .mappa .mp{background:var(--avorio,#f7f5ee)}
 /* telefono: il titolo della sezione è più grande di quello che contiene */
 @media(width<=760px){#main .usi h2,#main .c-h h2{font-size:clamp(2.2rem,9.6vw,3rem);letter-spacing:-.035em;line-height:1.02}#main .usi-l strong{font-size:1.55rem}#main .c-h .gr{font-size:1.45rem;margin-top:1rem}}
+/* home: i due pulsanti restano affiancati anche sui portatili piccoli */
+@media(width>=900px){#main .hero-foot .actions{flex-wrap:nowrap;justify-content:flex-end}#main .hero-foot .actions .btn{white-space:nowrap}}
