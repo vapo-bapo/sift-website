@@ -229,3 +229,13 @@ body:not(.pg-home) #main .fine h2{font-size:clamp(2.4rem,5.4vw,5.9rem)}body:not(
 #main .mx-li>ul button[aria-pressed=true]{padding-left:10px;border-radius:0;box-shadow:inset 0 2px 0 #FF7A2F}#main .mx-li.raw>ul button[aria-pressed=true]{box-shadow:inset 0 2px 0 #A9BFB7}
 :is(.mx,#dzPrint) :is(.dz-why,.dz-quote,.az-quote){border-left:0!important}
 .pg-dive #main .apre{min-height:min(78svh,44rem)}
+
+/* leggibilità: i tratti dello sfondo non passano sopra i testi piccoli */
+#main .cambio .dopo,#main .cambio .prima,#main .cambi-top .lead,#main .cambio dt{position:relative;isolation:isolate}
+#main .cambi dl{background:color-mix(in srgb,var(--bg) 88%,transparent);box-shadow:0 0 28px 22px color-mix(in srgb,var(--bg) 88%,transparent)}
+/* il titoletto delle domande segue il tono anche mentre lo sfondo cambia */
+#main .partenze h2{color:var(--ink)!important;opacity:.8}
+/* la mappa tiene il suo fondo chiaro anche quando sotto arriva il verde */
+#main .mappa .mp{background:var(--avorio,#f7f5ee)}
+/* telefono: il titolo della sezione è più grande di quello che contiene */
+@media(width<=760px){#main .usi h2,#main .c-h h2{font-size:clamp(2.2rem,9.6vw,3rem);letter-spacing:-.035em;line-height:1.02}#main .usi-l strong{font-size:1.55rem}#main .c-h .gr{font-size:1.45rem;margin-top:1rem}}

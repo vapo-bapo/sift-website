@@ -24,6 +24,8 @@
   /* linguette: chi stai cercando */
   $('[role=tablist]').forEach(function(tl){var t=$('[role=tab]',tl);function go(b,f){t.forEach(function(x){var on=x===b;x.setAttribute('aria-selected',String(on));x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on;});if(f)b.focus();}
     t.forEach(function(b,i){b.addEventListener('click',function(){go(b);});b.addEventListener('keydown',function(e){var k={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(k){e.preventDefault();go(t[(i+k+t.length)%t.length],true);}});});});
+  /* Esc chiude il menu del telefono, ovunque sia il fuoco */
+  document.addEventListener('keydown',function(e){var b=document.querySelector('.menu-btn');if(e.key==='Escape'&&b&&b.getAttribute('aria-expanded')==='true'){b.click();b.focus();}});
   /* frasi e fonti */
   $('.fonti').forEach(function(f){var a=$('[data-f]',f);a.forEach(function(b){function s(){a.forEach(function(x){x.setAttribute('aria-pressed',String(x===b));});$('.f',f).forEach(function(x){x.hidden=x.dataset.i!==b.dataset.f;});}b.addEventListener('click',s);b.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();s();}});});});
   /* contatti: prepara la mail nella posta di chi scrive, qui non arriva niente */
