@@ -1,7 +1,7 @@
 import { defineConfig } from 'astro/config';
 import preact from '@astrojs/preact';
 import sitemap from '@astrojs/sitemap';
-import { cp, readdir, readFile, writeFile, rm } from 'node:fs/promises';
+import { cp, mkdir, readdir, readFile, writeFile, rm } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 
 // SITO_BASE: anteprima su un indirizzo con sottocartella. SITO_LINGUA=en: versione inglese, sotto /en/ (vedi scripts/costruisci.mjs)
@@ -27,8 +27,8 @@ const sottocartella = {
 
 // Vecchi indirizzi .html. Dove esiste una cartella con lo stesso nome la pagina è una copia intera: GitHub Pages confonde i rimandi
 const SITO = 'https://www.sifttechnology.com';
-const copie = ['argus', 'lynx', 'privacy', 'cookie', 'collab', 'demo', 'download'];
-const rimandi = { 'about.html': '/domande/', 'contact.html': '/contatti/', 'products.html': '/' };
+const copie = ['argus', 'lynx', 'privacy', 'cookie', 'demo', 'download'];
+const rimandi = { 'about.html': '/domande/', 'contact.html': '/contatti/', 'products.html': '/', 'collab.html': '/', 'collab/index.html': '/', 'en/collab/index.html': '/en/' };
 const dominio = {
   name: 'dominio',
   hooks: {
@@ -38,6 +38,7 @@ const dominio = {
       await cp(fileURLToPath(new URL('./da-conservare/', import.meta.url)), root, { recursive: true });
       for (const n of copie) await cp(`${root}${n}/index.html`, `${root}${n}.html`);
       for (const [f, a] of Object.entries(rimandi)) {
+        await mkdir(fileURLToPath(new URL('.', new URL(f, dir))), { recursive: true });
         await writeFile(root + f, `<!doctype html><html lang="it"><head><meta charset="utf-8"><title>SIFT</title><meta http-equiv="refresh" content="0; url=${a}"><link rel="canonical" href="${SITO}${a}"></head><body><a href="${a}">Continua sul sito di SIFT</a></body></html>`);
       }
       await writeFile(`${root}.nojekyll`, ''); // senza, GitHub Pages ignora la cartella _astro
