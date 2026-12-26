@@ -1,0 +1,50 @@
+---
+import '@fontsource-variable/urbanist/wght.css';
+// Chi cerchi: per ogni voce una richiesta da scrivere ad Argus e una domanda da fare a Lynx
+const voci = [
+  { k: 'clienti', t: 'Nuovi clienti', a: 'Negozi e catene che stanno aprendo nuovi punti vendita in Veneto e che cercano forni industriali', l: 'Quanto innova quest’azienda, e chi la rifornisce oggi?' },
+  { k: 'fornitori', t: 'Fornitori', a: 'Produttori di imballaggi sostenibili e certificati, che spediscono già in Germania e accettano lotti piccoli', l: 'Come è giudicata la qualità dei suoi prodotti?' },
+  { k: 'concorrenti', t: 'Concorrenti', a: 'Chi vende un gestionale come il nostro nel Nord Italia, ha meno di 50 dipendenti e sta assumendo commerciali', l: 'A quali eventi parteciperà questo concorrente?' },
+  { k: 'distributori', t: 'Distributori', a: 'Distributori di ferramenta professionale in Germania, con magazzino proprio e senza marchi italiani in catalogo', l: 'In quali aree si muove meglio questo distributore?' },
+  { k: 'partner', t: 'Partner', a: 'Studi di ingegneria che seguono progetti di automazione per l’alimentare e cercano un costruttore di macchine', l: 'Con chi ha già lavorato, e su quali progetti?' },
+];
+---
+<section class="tone partenze" data-scene="reticolo" data-tone="abete">
+  <div class="wrap">
+    <h2>Chi stai cercando?</h2>
+    <div class="voci" role="tablist" aria-label="Che cosa cerchi">
+      {voci.map((v, i) => <button type="button" role="tab" id={`t-${v.k}`} aria-controls={`p-${v.k}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{v.t}</button>)}
+    </div>
+    <div class="pani">
+      {voci.map((v, i) => (
+        <div class="pan" role="tabpanel" id={`p-${v.k}`} aria-labelledby={`t-${v.k}`} hidden={i !== 0}>
+          <div class="dom"><b><img src="/argus-logo.webp" width="30" height="30" loading="lazy" decoding="async" alt="" />Chiedi ad Argus, per trovarli</b><p>“{v.a}”</p></div>
+          <div class="dom"><b><img src="/lynx-logo.webp" width="30" height="30" loading="lazy" decoding="async" alt="" />Chiedi a Lynx, per conoscerne uno</b><p>“{v.l}”</p></div>
+        </div>
+      ))}
+    </div>
+    <a class="btn" href="/dive-in/">Prova una ricerca nel Dive in</a>
+  </div>
+</section>
+<script>
+  document.addEventListener('astro:page-load', () => {
+    const box = document.querySelector('.partenze'); if (!box) return;
+    const tabs = [...box.querySelectorAll<HTMLButtonElement>('[role=tab]')];
+    const pick = (t: HTMLButtonElement, focus = false) => { tabs.forEach((x) => { const on = x === t; x.setAttribute('aria-selected', String(on)); x.tabIndex = on ? 0 : -1; document.getElementById(x.getAttribute('aria-controls')!)!.hidden = !on; }); if (focus) t.focus(); };
+    tabs.forEach((t, i) => { t.addEventListener('click', () => pick(t)); t.addEventListener('keydown', (e) => { const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); pick(tabs[(i + d + tabs.length) % tabs.length], true); } }); });
+  });
+</script>
+<style>
+  .partenze { min-height: 100svh; display: flex; align-items: center; padding-block: 5.5rem 2.75rem; } .partenze > .wrap { width: 100%; display: flex; flex-direction: column; align-items: center; text-align: center; }
+  h2 { font-size: var(--t-3); font-weight: 520; font-stretch: 100%; letter-spacing: 0; color: var(--soft); }
+  .voci { display: flex; flex-direction: column; align-items: center; margin-top: clamp(.5rem, 1.6svh, 1.25rem); }
+  .voci button { background: none; border: 0; padding: .05em .2em; font-size: clamp(2.3rem, min(5.2vw, 7svh), 5.2rem); line-height: 1.04; letter-spacing: -.042em; font-weight: 560; font-stretch: 100%; color: #55a58d; transition: color .3s, font-stretch .6s var(--out), font-weight .6s var(--out); }
+  .voci button:hover { color: #a9dccb; } .voci button[aria-selected='true'] { color: var(--ink); font-stretch: 114%; font-weight: 620; }
+  .pani { width: min(66rem, 100%); margin-block: clamp(1.25rem, 3.4svh, 2.5rem); }
+  .pan:not([hidden]) { display: grid; grid-template-columns: 1fr 1fr; animation: su .6s var(--out); }
+  .dom { padding: .25rem clamp(1rem, 3vw, 2.5rem); } .dom + .dom { border-left: 1px solid var(--line); }
+  .dom b { display: flex; justify-content: center; align-items: center; gap: .6rem; font-weight: 600; font-size: 1.0625rem; color: var(--soft); } .dom img { border-radius: 8px; }
+  .dom p { margin-top: .8rem; font-size: var(--t-3); line-height: 1.38; min-height: 4.2em; text-wrap: balance; }
+  @keyframes su { from { opacity: 0; transform: translateY(16px); } }
+  @media (max-width: 760px) { .partenze { padding-block: 5.5rem 3rem; } .pan:not([hidden]) { grid-template-columns: 1fr; gap: 1.5rem; } .dom { padding: 0; } .dom + .dom { border-left: 0; border-top: 1px solid var(--line); padding-top: 1.5rem; } .dom p { min-height: 4.2em; } .dom + .dom p { min-height: 2.8em; } }
+</style>

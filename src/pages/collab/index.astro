@@ -1,0 +1,39 @@
+---
+import '@fontsource-variable/urbanist/wght.css';
+import Base from '../../layouts/Base.astro';
+const eventi = { 4: 'Riunione', 11: 'Revisione', 17: 'Cliente', 24: 'Consegna' };
+const cose = [
+  ['Le note', 'Quello che sa il tuo team, ordinato in cartelle', 'Riepiloghi, informazioni sui clienti, idee. Quello che conta resta in evidenza, il resto si trova con una ricerca.'],
+  ['I file', 'Scegli tu chi vede ogni file', 'Tutta l’azienda, alcune persone o solo tu.'],
+  ['Calendario e attività', 'Le scadenze compaiono dove il team guarda già', 'Assegni un’attività, metti la data e la trovi sul calendario condiviso, con il promemoria.'],
+  ['La chat', 'Le conversazioni restano accanto al lavoro', 'Non più sparse tra caselle email e telefoni.'],
+];
+---
+<Base title="Collab: lo spazio di lavoro del tuo team | SIFT" description="Note, file, calendario, attività e chat del team in un posto solo, al computer e sul telefono.">
+  <section class="tone cl" data-scene="reticolo" data-tone="abete"><div class="wrap">
+    <h1>Note, file e scadenze nello stesso posto</h1>
+    <p class="lead">Collab è lo spazio di lavoro del tuo team, dal computer o dal telefono. È un prodotto a sé: si usa anche senza Argus e Lynx.</p>
+    <div class="actions"><a class="btn" href="/demo/">Prenota una demo</a><a class="btn btn-line" href="/download/">Scarica Collab</a></div>
+  </div></section>
+  <section class="tone tone-chiaro cc" data-scene="nudo" data-tone="chiaro"><div class="wrap">
+    <figure>
+      <div class="app" aria-hidden="true">
+        <div class="no"><b>Note</b><span>Clienti</span><p class="on">Brief di primavera</p><span>Riunioni</span><p>Riunione 16/06</p><span>Progetti</span><p>Lancio sito</p></div>
+        <div class="ca"><b>Giugno</b><div>{Array.from({ length: 28 }, (_, i) => <i>{i + 1}{eventi[i + 1] && <em>{eventi[i + 1]}</em>}</i>)}</div></div>
+      </div>
+      <figcaption>Schermata ricreata con dati d’esempio.</figcaption>
+    </figure>
+    <dl>{cose.map(([k, t, d]) => <div><dt>{k}</dt><dd><p>{t}</p><span>{d}</span></dd></div>)}</dl>
+  </div></section>
+  <section class="tone fi" data-scene="finale" data-tone="abete"><div class="wrap"><h2>Meno tempo a cercare file, più tempo per lavorare</h2><div class="actions"><a class="btn" href="/demo/">Prenota una demo</a><a class="btn btn-line" href="/download/">Scarica Collab</a></div></div></section>
+</Base>
+<style>
+  .cl { min-height: 78svh; display: flex; align-items: flex-end; padding-block: 8rem clamp(3rem, 8vh, 5rem); } .cl .wrap { width: 100%; } h1 { font-size: clamp(2.7rem, 6.2vw, 6.4rem); line-height: .97; letter-spacing: -.042em; font-weight: 590; max-width: 11em; } .cl .lead { margin-block: 1.5rem 2rem; }
+  .cc { padding-block: clamp(4.5rem, 11vh, 7rem); } .cc figure { max-width: 72rem; margin-inline: auto; } figcaption { text-align: center; margin-top: 1rem; font-size: .95rem; color: var(--soft); }
+  .app { display: grid; grid-template-columns: minmax(200px, 3fr) 8fr; overflow: hidden; border-radius: 22px; background: #fff; color: #13211d; font: 500 1rem/1.4 'Urbanist Variable', 'Urbanist ripiego', sans-serif; box-shadow: 0 50px 90px -50px rgb(8 81 65 / .45); } .app > div { padding: clamp(1.1rem, 2.4vw, 2.25rem); } .app b { display: block; margin-bottom: 1rem; font-size: 1.35rem; font-weight: 650; }
+  .no { background: #eff6f3; } .no span { display: block; margin-top: 1rem; color: #4a5f58; font-size: .95rem; } .no p { padding: .5rem .8rem; border-radius: 9px; font-weight: 600; } .no .on { background: #c5eedf; }
+  .ca > div { display: grid; grid-template-columns: repeat(7, 1fr); border: solid #dbe8e3; border-width: 1px 0 0 1px; } .ca i { min-width: 0; min-height: clamp(3.4rem, 6vw, 5.4rem); padding: .4rem .5rem; border: solid #dbe8e3; border-width: 0 1px 1px 0; font-style: normal; color: #4a5f58; } .ca em { display: block; overflow: hidden; margin-top: .2rem; padding: .15rem .45rem; border-radius: 6px; background: #085141; color: #fff; font-style: normal; font-size: .9rem; text-overflow: ellipsis; white-space: nowrap; }
+  dl { margin-top: clamp(3rem, 8vh, 5rem); } dl > div { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: 1rem 3vw; padding: clamp(1.5rem, 3vw, 2.5rem) 0; border-top: 1px solid var(--line); } dt { font-size: var(--t-3); font-weight: 600; } dd { margin: 0; } dd p { font-size: var(--t-2); font-weight: 560; font-stretch: 112%; letter-spacing: -.026em; line-height: 1.1; max-width: 19em; } dd span { display: block; margin-top: .8rem; color: var(--soft); max-width: 40em; }
+  .fi { min-height: 60svh; display: flex; align-items: center; text-align: center; padding-block: clamp(4.5rem, 12vh, 7rem); } .fi h2 { max-width: 14em; margin-inline: auto; } .fi .actions { justify-content: center; margin-top: 2.25rem; }
+  @media (max-width: 760px) { .app { grid-template-columns: minmax(0, 1fr); } .no span, .no p:not(.on) { display: none; } .no b { margin-bottom: .6rem; } .ca i { padding: .3rem; min-height: 3.1rem; font-size: .9rem; } .ca em { font-size: 0; height: .55rem; padding: 0; } dl > div { grid-template-columns: 1fr; gap: .5rem; } }
+</style>

@@ -1,0 +1,13 @@
+---
+import Base from './Base.astro';
+const { title, description, h1, html } = Astro.props;
+---
+<Base title={title} description={description} tone="chiaro">
+  <section class="tone tone-chiaro lg" data-scene="nudo" data-tone="chiaro"><div class="wrap"><h1>{h1}</h1><div class="txt" set:html={html} /></div></section>
+</Base>
+<style>
+  .lg { padding-block: 9.5rem 7rem; } h1 { font-size: var(--t-1); line-height: 1; letter-spacing: -.036em; max-width: 12em; }
+  .txt { max-width: 44rem; margin-top: 3rem; } .txt :global(:is(h2, h3)) { letter-spacing: -.02em; line-height: 1.2; } .txt :global(h2) { font-size: 1.6rem; margin: 2.75rem 0 .75rem; } .txt :global(h3) { font-size: 1.2rem; margin: 1.75rem 0 .4rem; font-weight: 620; } .txt :global(p) { margin-top: .8rem; } .txt :global(ul) { padding-left: 1.2rem; margin-top: .8rem; } .txt :global(li) { padding: .2rem 0; } .txt :global(li::marker) { color: var(--smeraldo); }
+  .txt :global(table) { width: 100%; border-collapse: collapse; margin-top: 1.25rem; } .txt :global(:is(th, td)) { text-align: left; vertical-align: top; padding: .8rem 1rem .8rem 0; border-top: 1px solid var(--line); }
+  @media (max-width: 600px) { .txt :global(:is(table, tbody, thead, tr, td)) { display: block; } .txt :global(th) { display: none; } .txt :global(tr) { border-top: 1px solid var(--line); padding: .7rem 0; } .txt :global(td) { border: 0; padding: .15rem 0; } .txt :global(td:first-child) { font-weight: 600; } }
+</style>

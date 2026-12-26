@@ -1,0 +1,57 @@
+---
+// Il modulo prepara un'email: non invia niente da solo
+const { titolo, testo, domanda, voci, messaggio, tema } = Astro.props;
+---
+  <section class="tone ct" data-scene="contatti" data-tone="abete">
+    <div class="wrap ct-in">
+      <div class="ct-l">
+        <h1>{titolo}</h1>
+        <p class="lead">{testo}</p>
+        <address>
+          <a class="mail" href="mailto:general@sifttechnology.com">general@sifttechnology.com</a>
+          <p>Via Duca degli Abruzzi 5, 35122 Padova</p>
+          <a href="https://www.linkedin.com/company/sift-aicompany/" target="_blank" rel="noopener">LinkedIn</a>
+        </address>
+      </div>
+      <form class="tone-chiaro" data-tema={tema} novalidate>
+        <div class="due">
+          <p class="c"><label for="nome">Nome</label><input id="nome" autocomplete="name" aria-describedby="e-nome" required /><span class="er" id="e-nome" hidden>Scrivi il tuo nome</span></p>
+          <p class="c"><label for="az">Azienda</label><input id="az" autocomplete="organization" aria-describedby="e-az" required /><span class="er" id="e-az" hidden>Scrivi il nome della tua azienda</span></p>
+        </div>
+        <fieldset><legend>{domanda}</legend><div class="sc">{voci.map((x, i) => <label><input type="radio" name="v" value={x} checked={i === 0} /><span>{x}</span></label>)}</div></fieldset>
+        <p class="c"><label for="msg">{messaggio} <i>facoltativo</i></label><textarea id="msg" rows="4"></textarea></p>
+        <button class="btn">Scrivi l’email</button>
+        <p class="nt" role="status">Si apre la tua posta con il messaggio già pronto. <a href="/privacy/">Privacy</a></p>
+        <button class="cp" type="button" hidden>Copia il messaggio</button>
+      </form>
+    </div>
+  </section>
+<script>
+  document.addEventListener('astro:page-load', () => {
+    const form = document.querySelector<HTMLFormElement>('.ct form'); if (!form) return;
+    const [nome, az] = ['#nome', '#az'].map((k) => form.querySelector<HTMLInputElement>(k)!), msg = form.querySelector<HTMLTextAreaElement>('#msg')!;
+    const nt = form.querySelector<HTMLElement>('.nt')!, cp = form.querySelector<HTMLButtonElement>('.cp')!;
+    const mark = (i: HTMLInputElement, bad: boolean) => { i.setAttribute('aria-invalid', String(bad)); document.getElementById(`e-${i.id}`)!.hidden = !bad; };
+    const v = () => form.querySelector<HTMLInputElement>('[name=v]:checked')!.value;
+    const text = () => `Ciao, sono ${nome.value.trim()} di ${az.value.trim()}.\n${form.dataset.tema}: ${v()}.${msg.value.trim() ? `\n\n${msg.value.trim()}` : ''}`;
+    [nome, az].forEach((i) => i.addEventListener('input', () => { if (i.value.trim()) mark(i, false); }));
+    form.addEventListener('submit', (e) => {
+      e.preventDefault(); const bad = [nome, az].filter((i) => { const b = !i.value.trim(); mark(i, b); return b; }); if (bad.length) { bad[0].focus(); return; }
+      location.href = `mailto:general@sifttechnology.com?subject=${encodeURIComponent(`${az.value.trim()}: ${v()}`)}&body=${encodeURIComponent(text())}`;
+      nt.textContent = 'La posta non si è aperta? Copia il messaggio e invialo a general@sifttechnology.com.'; cp.hidden = false;
+    });
+    cp.addEventListener('click', async () => { try { await navigator.clipboard.writeText(text()); cp.textContent = 'Copiato'; } catch { cp.textContent = 'Copia non riuscita'; } setTimeout(() => (cp.textContent = 'Copia il messaggio'), 2200); });
+  });
+</script>
+<style>
+  .ct { min-height: 100svh; display: flex; align-items: center; padding-block: clamp(7.5rem, 15vh, 9rem) clamp(4rem, 10vh, 6rem); } .ct-in { width: 100%; display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: 3rem 7vw; align-items: center; }
+  h1 { font-size: clamp(2.6rem, 5.6vw, 5.8rem); line-height: .98; letter-spacing: -.04em; font-weight: 590; max-width: 7em; } .lead { margin-top: 1.4rem; }
+  address { font-style: normal; margin-top: clamp(2rem, 6vh, 3.5rem); color: var(--soft); line-height: 1.9; } address .mail { font-size: var(--t-3); font-weight: 600; color: var(--carta); overflow-wrap: anywhere; } address a:hover { color: var(--menta); }
+  form { background: var(--carta); color: var(--ink); border-radius: 26px; padding: clamp(1.4rem, 3vw, 2.75rem); display: grid; gap: 1.6rem; } .due { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem 1.25rem; }
+  .c { display: flex; flex-direction: column; gap: .45rem; } .c label, legend { font-weight: 600; } .c label i { font-style: normal; font-weight: 420; color: var(--soft); }
+  .c :is(input, textarea) { width: 100%; background: #fff; border: 1.5px solid #7fa598; border-radius: 13px; padding: .8rem 1rem; min-height: 3.4rem; outline: 0; line-height: 1.5; transition: border-color .2s, box-shadow .2s; } .c textarea { resize: vertical; } .c :is(input, textarea):hover { border-color: #3f6457; } .c :is(input, textarea):focus { border-color: var(--smeraldo); box-shadow: 0 0 0 3px rgb(10 107 85 / .18); } .c [aria-invalid='true'] { border-color: #b3402a; } .er { color: #a03520; font-size: 1rem; }
+  fieldset { border: 0; padding: 0; min-width: 0; } .sc { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; margin-top: .55rem; } .sc label { position: relative; cursor: pointer; } .sc input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; cursor: pointer; } .sc span { display: flex; align-items: center; min-height: 3.2rem; padding: .5rem 1rem; border: 1.5px solid #c3d6ce; border-radius: 13px; line-height: 1.25; transition: background .2s, border-color .2s, color .2s; } .sc label:hover span { border-color: #3f6457; } .sc :checked + span { background: var(--smeraldo); border-color: var(--smeraldo); color: #fff; font-weight: 600; } .sc :focus-visible + span { outline: 2px solid var(--ink); outline-offset: 3px; }
+  form .btn { width: 100%; } .nt { color: var(--soft); font-size: 1rem; margin-top: -.6rem; } .cp { justify-self: start; min-height: 44px; margin-top: -1rem; border: 0; background: none; padding: 0; font-weight: 600; text-decoration: underline; text-underline-offset: .25em; }
+  @media (hover: none) { address a { display: inline-block; padding-block: .45rem; } .nt a { display: inline-block; padding-block: .6rem; } }
+  @media (max-width: 900px) { .ct-in { grid-template-columns: minmax(0, 1fr); } } @media (max-width: 480px) { .due { grid-template-columns: 1fr; } .sc span { padding-inline: .7rem; font-size: 1rem; letter-spacing: -.01em; } }
+</style>

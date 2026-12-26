@@ -1,0 +1,171 @@
+---
+import '@fontsource-variable/geist/wght.css';
+import Base from '../../layouts/Base.astro';
+import { DOSSIER as d, CHAPTERS, COMPANIES } from '../../demo/lynx-data.js';
+import { Icon } from '../../demo/Icon.jsx';
+import geo from '../../data/geo.json';
+const it = (v) => String(v).replace('.', ',');
+const cite = (t) => t.replace(/\[(\d+)\]/g, '<sup>[$1]</sup>');
+const max = Math.max(...d.revenue.map((r) => r.v));
+const mx = Math.max(...d.exp.rows.map((r) => r[1]));
+// Legami scritti nei dossier: ogni riga collega due aziende della demo
+const home = geo.cities[d.city];
+const lega = COMPANIES.filter((c) => c.id !== d.id).map((c) => { const r = c.relations.find(([, v]) => v.startsWith(d.name)); return r && { name: c.name, kind: { Cliente: 'fornitore', Fornitore: 'cliente', Concorrente: 'concorrente' }[r[0]], p: geo.cities[c.city] }; }).filter(Boolean);
+const lato = { 'Bassi Quadri': [-14, 30, 'end'], 'Fonderia Leogra': [14, 34, 'start'], Rosterwerk: [-16, -4, 'end'], 'Torrefazione Sorgente': [16, -12, 'start'] };
+const frase = [['Ha chiuso il 2025 con 18,3 milioni di fatturato', 1], [', vende all’estero il 78% di quello che produce', 3], [', sta costruendo un magazzino automatico', 5], [' e cerca un responsabile automazione', 4], ['.', 0]];
+const fonti = frase.filter((f) => f[1]).map((f) => d.sources.find((s) => s.n === f[1]));
+---
+<Base title="Lynx: il dossier completo di un’azienda | SIFT" description="Scrivi il nome di un’azienda e ricevi un dossier interattivo in dieci capitoli: numeri, mercato, segnali e relazioni, con le fonti e quello che manca." tone="avorio">
+  <section class="tone tone-avorio hero" data-scene="lynxHero" data-tone="avorio">
+    <div class="wrap">
+      <div class="spot" data-spot aria-hidden="true"></div>
+      <img class="logo-p" src="/lynx-logo.webp" width="68" height="68" alt="" />
+      <h1>Lynx legge un’azienda a fondo</h1>
+      <p class="lead">Tu dai un nome. Lynx torna con un dossier in dieci capitoli, dove ogni cifra porta il numero della sua fonte.</p>
+      <div class="actions"><a class="btn" href="/dive-in/#lynx-tramonte">Apri un dossier</a><a class="btn btn-line" href="/contatti/">Parla con noi</a></div>
+    </div>
+  </section>
+
+  <section class="tone tone-avorio cap" data-scene="lynxQuiet" data-tone="avorio" data-progress="passi" data-c="0">
+    <div class="stage"><div class="wrap cap-in">
+      <div class="cap-l">
+        <h2>Dieci capitoli, sempre gli stessi</h2>
+        <p class="lead">Così confronti due aziende senza ricominciare da capo.</p>
+        <ol>{CHAPTERS.map(([, t], i) => <li><button type="button" data-go={i}><span>{String(i + 1).padStart(2, '0')}</span>{t}</button></li>)}</ol>
+      </div>
+      <figure class="libro">
+        <div class="carta">
+          <div class="lato" aria-hidden="true"><img src="/lynx-logo.webp" width="30" height="30" loading="lazy" decoding="async" alt="" /><i class="qui"><Icon n="grid" /></i><i><Icon n="search" /></i></div>
+          <div class="foglio">
+          <header><span class="av" aria-hidden="true">{d.initials}</span><div><b>{d.name}</b><p>P.IVA {d.vat} <mark>confermata dal registro</mark></p></div><span class="rp" aria-hidden="true"><Icon n="doc" s={18} /> Report</span></header>
+          <div class="cz" aria-hidden="true">{CHAPTERS.map(([, t], i) => <span><i>{String(i + 1).padStart(2, '0')}</i> {t}</span>)}</div>
+          <div class="fg">
+            <section data-i="0"><dl class="kp">{d.kpi.map((k) => <div><dt>{k.l}</dt><dd>{k.v}<sup>[{k.n}]</sup></dd></div>)}</dl><h3>In breve</h3><p class="g">{d.brief}<sup>[2]</sup></p><p>{d.who[0]}<sup>[2]</sup></p></section>
+            <section data-i="1"><h3>Dati camerali</h3><dl>{d.registry.slice(0, 5).map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl></section>
+            <section data-i="2"><h3>Per chi vende</h3><ul class="si">{d.sell.good.map((x) => <li>{x}</li>)}</ul><ul class="at">{d.sell.care.slice(0, 1).map((x) => <li>{x}</li>)}</ul></section>
+            <section data-i="3"><h3>Numeri</h3><div class="bars" role="img" aria-label={d.revenue.map((r) => `${r.y}: ${it(r.v)} milioni`).join(', ')}>{d.revenue.map((r) => <div><b>{it(r.v)}</b><i style={`--v:${r.v / max}`}></i><small>{r.y}</small></div>)}</div><p>Fatturato in milioni di euro<sup>[1]</sup></p></section>
+            <section data-i="4"><h3>Commercio estero</h3><p class="g">{d.exp.share}% delle vendite fuori dall’Italia<sup>[3]</sup></p><ul class="ex">{d.exp.rows.map(([k, v]) => <li><span>{k}</span><i style={`--v:${v / mx}`}></i><b>{v}%</b></li>)}</ul></section>
+            <section data-i="5"><h3>Cosa vende</h3><dl>{d.products.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl></section>
+            <section data-i="6"><h3>Dove è forte</h3><dl>{d.where.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl></section>
+            <section data-i="7"><h3>Relazioni</h3><dl>{d.relations.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl></section>
+            <section data-i="8"><h3>Segnali</h3><dl>{d.signals.map((s) => <div><dt>{s.d}</dt><dd>{s.t}<sup>[{s.n}]</sup></dd></div>)}</dl></section>
+            <section data-i="9"><h3>Approfondimenti</h3><p class="g">{d.deep[0].q}</p><p set:html={cite(d.deep[0].a)} /><ul class="dq" aria-hidden="true">{d.deep.slice(1).map((x) => <li>{x.q}</li>)}</ul><p class="ch" aria-hidden="true"><span>Chiedi qualcosa su {d.name}</span><b>Chiedi</b></p></section>
+          </div>
+          </div>
+        </div>
+        <figcaption>L’interfaccia di Lynx, con un’azienda inventata.</figcaption>
+      </figure>
+    </div></div>
+  </section>
+
+  <section class="tone tone-chiaro num" data-scene="carta" data-tone="chiaro">
+    <div class="wrap">
+      <h2>Ogni cifra ha la sua fonte</h2>
+      <p class="lead">Il numero tra parentesi porta al documento da cui viene il dato. Tocca una frase o una fonte.</p>
+      <div class="num-in">
+        <p class="fr">{frase.map(([t, n]) => { const m = t.match(/^(, | )?(.*)$/); return n ? <>{m[1] || ''}<a href={`#fonte-${n}`} data-n={n}>{m[2]}<sup>[{n}]</sup></a></> : t; })}</p>
+        <ol class="fo">{fonti.map((s) => <li id={`fonte-${s.n}`} data-progress="enter"><button type="button" data-n={s.n}><span>[{s.n}]</span><span><b>{s.t}</b>{s.d}<small>{s.when}</small></span></button></li>)}</ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="tone tone-avorio mappa" data-scene="lynxQuiet" data-tone="avorio">
+    <div class="wrap mp-t"><h2>Vedi chi lavora con chi</h2><p class="lead">Raccogli le aziende in liste, guardale su una mappa e segui i legami: da un fornitore al suo cliente, da un cliente al suo concorrente.</p></div>
+    <div class="mp" data-progress="enter" role="img" aria-label={`Mappa: ${d.name} a ${d.city}, collegata a ${lega.map((l) => `${l.name}, ${l.kind}`).join('; ')}`}>
+      <svg viewBox="180 150 860 430" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <image class="eu" data-href="/europa.svg" x="0" y="0" width={geo.w} height={geo.h} />
+      </svg>
+      <svg viewBox="180 150 860 430" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        {lega.map((l, i) => { const [x, y] = l.p, [a, b] = home; const mx2 = (x + a) / 2 + (y - b) * .22, my = (y + b) / 2 - Math.abs(x - a) * .22 - 8; return <path class={`ln ${l.kind}`} d={`M${a} ${b}Q${mx2} ${my} ${x} ${y}`} pathLength="1" style={`--i:${i}`} />; })}
+        {lega.map((l) => { const [dx, dy, an] = lato[l.name] || [14, 5, 'start']; return <g transform={`translate(${l.p[0]} ${l.p[1]})`}><circle r="6" class={`pt ${l.kind}`} /><text x={dx} y={dy} text-anchor={an}>{l.name.length > 16 ? l.name.split(' ').map((w, i) => <tspan x={dx} dy={i * 15}>{w}</tspan>) : l.name}<tspan x={dx} dy="15" class="k">{l.kind}</tspan></text></g>; })}
+        <g transform={`translate(${home[0]} ${home[1]})`}><circle r="15" class="al" /><circle r="8" class="io" /><text x="0" y="-22" text-anchor="middle" class="me">{d.name}</text></g>
+      </svg>
+    </div>
+  </section>
+
+  <section class="tone dom" data-scene="lab" data-tone="abete">
+    <div class="wrap">
+      <h2>Poi fai le tue domande</h2>
+      <p class="lead">Il dossier è il punto di partenza. Chiedi quello che ti serve sapere, Lynx risponde citando le fonti.</p>
+      <div class="qa">
+        <div role="tablist" aria-label="Domande di esempio">{d.deep.map((x, i) => <button type="button" role="tab" id={`q${i}`} aria-controls={`r${i}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{x.q}</button>)}</div>
+        {d.deep.map((x, i) => <div class="ri" role="tabpanel" id={`r${i}`} aria-labelledby={`q${i}`} hidden={i !== 0}><p set:html={cite(x.a)} /></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="tone manca" data-scene="fondo" data-tone="abete">
+    <div class="wrap mn-in">
+      <h2>E ti dice cosa manca</h2>
+      <div><p class="lead">Un dossier onesto finisce con quello che non si è trovato. Lynx lo scrive, invece di riempire il vuoto.</p><ul>{d.missing.map((m) => { const [a, b] = m.split(': '); return <li><b>{a}</b><span>{b[0].toUpperCase() + b.slice(1)}</span></li>; })}</ul><p class="nt">Dal dossier inventato di {d.name}.</p></div>
+    </div>
+  </section>
+
+  <section class="tone fine" data-scene="finale" data-tone="abete">
+    <div class="wrap"><h2>Non sai chi leggere? Parti da Argus</h2><div class="actions"><a class="btn" href="/argus/">Scopri Argus</a><a class="btn btn-line" href="/dive-in/#lynx">Prova Lynx</a></div></div>
+  </section>
+</Base>
+<script>
+  import { vai } from '../../scripts/scorri.js';
+  document.addEventListener('astro:page-load', () => {
+    const cap = document.querySelector<HTMLElement>('.cap'); if (!cap) return;
+    const eu = document.querySelector('.eu'); if (eu) new IntersectionObserver((e, o) => { if (e.some((x) => x.isIntersecting)) { eu.setAttribute('href', eu.getAttribute('data-href')!); o.disconnect(); } }, { rootMargin: '1400px 0px' }).observe(document.querySelector('.mappa')!);
+    const go = [...cap.querySelectorAll<HTMLButtonElement>('[data-go]')], pg = [...cap.querySelectorAll<HTMLElement>('.fg section')], cz = cap.querySelector<HTMLElement>('.cz')!, cs = [...cz.children] as HTMLElement[];
+    let era = -1;
+    cap.addEventListener('progress', (e) => { const i = Math.min(9, Math.floor((e as CustomEvent).detail * 10.4)); if (i === era) return; era = i; cap.dataset.c = String(i); cap.style.setProperty('--c', String(i)); go.forEach((b, k) => b.toggleAttribute('aria-current', k === i)); cs.forEach((x, k) => x.classList.toggle('qui', k === i)); cz.scrollTo({ left: cs[i].offsetLeft - 60, behavior: 'smooth' }); pg.forEach((s, k) => { s.className = k === i ? 'on' : k < i ? 'via' : ''; }); });
+    go.forEach((b, i) => b.addEventListener('click', () => { const r = cap.getBoundingClientRect(); vai(r.top + scrollY + (r.height - innerHeight) * (i + .5) / 10.4); }));
+    const num = document.querySelector<HTMLElement>('.num')!, all = [...num.querySelectorAll<HTMLElement>('[data-n]')];
+    const lit = (n: string) => all.forEach((x) => x.classList.toggle('lit', x.dataset.n === n));
+    num.querySelectorAll('.fr a').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); }));
+    num.querySelectorAll<HTMLElement>('[data-n]').forEach((b) => ['pointerenter', 'focus', 'click'].forEach((ev) => b.addEventListener(ev, () => lit(b.dataset.n!))));
+    lit('1');
+    const tabs = [...document.querySelectorAll<HTMLButtonElement>('.qa [role=tab]')];
+    const pick = (t: HTMLButtonElement) => tabs.forEach((x) => { const on = x === t; x.setAttribute('aria-selected', String(on)); x.tabIndex = on ? 0 : -1; document.getElementById(x.getAttribute('aria-controls')!)!.hidden = !on; });
+    tabs.forEach((t, i) => { t.addEventListener('click', () => pick(t)); t.addEventListener('keydown', (e) => { const k = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (k) { e.preventDefault(); const n = tabs[(i + k + tabs.length) % tabs.length]; pick(n); n.focus(); } }); });
+  });
+</script>
+<style>
+  .spot { display: none; } @media (max-width: 760px) { .spot { display: block; height: clamp(6.5rem, 21svh, 10.5rem); margin-bottom: 1.25rem; } .hero .wrap { padding-top: 5.75rem !important; } }
+  .logo-p { margin-bottom: 1.4rem; border-radius: 15px; }
+  h1 { font-size: clamp(2.8rem, 6.8vw, 7rem); line-height: .96; letter-spacing: -.042em; font-weight: 590; max-width: 7em; }
+  .hero { min-height: 100svh; display: flex; align-items: flex-end; } .hero .wrap { width: 100%; padding-top: 8rem; padding-bottom: clamp(2.5rem, 8vh, 6rem); } .hero .lead { margin-block: 1.6rem 2rem; max-width: 27em; }
+  sup { color: var(--accent); font-size: .68em; font-weight: 550; line-height: 0; letter-spacing: 0; margin-left: .1em; }
+
+  .cap { height: 620vh; --c: 0; } .stage { position: sticky; top: 0; height: 100vh; height: 100svh; display: flex; align-items: center; } .cap-in { width: 100%; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 2rem 6vw; align-items: center; padding-top: 5rem; }
+  .cap h2 { font-size: clamp(2.2rem, 4.2vw, 4.2rem); } .cap .lead { margin-top: 1rem; } .cap ol { list-style: none; padding: 0; margin-top: clamp(1rem, 3.5vh, 2.25rem); }
+  .cap ol button { display: flex; align-items: baseline; gap: .9rem; background: none; border: 0; padding: clamp(.18rem, .55vh, .4rem) 0; font-size: clamp(1.2rem, 1.75vw, 1.7rem); line-height: 1.25; letter-spacing: -.022em; font-weight: 520; color: #79745f; transition: color .3s, font-stretch .5s var(--out); text-align: left; } .cap ol span { font-size: .95rem; letter-spacing: 0; width: 1.4rem; } .cap ol button:hover { color: #4a463a; } .cap ol [aria-current] { color: var(--ink); font-stretch: 118%; font-weight: 640; } .cap ol [aria-current] span { color: var(--smeraldo); }
+  .libro { font-family: 'Geist Variable', 'Geist ripiego', sans-serif; font-weight: 400; } .carta { height: min(40rem, 72svh); background: #f6f5ee; border: 1px solid #ddd6c4; border-radius: 18px; display: grid; grid-template-columns: 4rem minmax(0, 1fr); box-shadow: 0 60px 90px -60px rgb(80 70 40 / .55); overflow: hidden; }
+  .lato { display: flex; flex-direction: column; align-items: center; gap: .5rem; padding-top: 1.15rem; color: #6b675e; } .lato img { border-radius: 8px; margin-bottom: .7rem; } .lato i { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 11px; } .lato .qui { background: #efe6cb; color: #1c1b18; }
+  .foglio { min-width: 0; min-height: 0; display: flex; flex-direction: column; background: #fffefb; border: 1px solid #e3ddcf; border-radius: 13px; margin: .6rem .6rem .6rem 0; overflow: hidden; }
+  .foglio header { display: flex; align-items: center; gap: .9rem; padding: .85rem 1.25rem; } .foglio header > div { flex: 1; min-width: 0; } .foglio header b { display: block; font-size: 1.35rem; font-weight: 640; letter-spacing: -.035em; line-height: 1.2; } .foglio header p { color: #6b675e; font-size: .95rem; line-height: 1.4; } .foglio mark { background: #d9f3e4; color: #11573f; border-radius: 5px; padding: .05rem .45rem; white-space: nowrap; }
+  .av { flex: none; width: 2.9rem; height: 2.9rem; border-radius: 50%; display: grid; place-items: center; background: #e3eee6; color: #0a4a3a; font-weight: 600; } .rp { display: inline-flex; align-items: center; gap: .45rem; background: #1c1b18; color: #fffefb; border-radius: 10px; padding: .55rem .95rem; font-weight: 550; font-size: .98rem; white-space: nowrap; }
+  .cz { position: relative; flex: none; display: flex; gap: .15rem; overflow: hidden; background: #f6f4ea; border-block: 1px solid #e3ddcf; padding: .3rem .75rem; } .cz span { white-space: nowrap; padding: .42rem .7rem; border-radius: 8px; color: #6b675e; font-size: .96rem; } .cz i { font-style: normal; font-size: .84rem; } .cz .qui { background: #dcebe3; color: #1c1b18; font-weight: 550; }
+  .fg { position: relative; flex: 1; min-height: 0; overflow: hidden; } .fg section { position: absolute; inset: 0; padding: 1.5rem clamp(1.1rem, 2.4vw, 2.1rem); opacity: 0; visibility: hidden; transform: translateY(34px); transition: opacity .3s, transform .6s var(--out), visibility 0s .3s; } .fg section.via { transform: translateY(-34px); } .fg section.on { opacity: 1; visibility: visible; transform: none; transition-delay: .06s, .06s, 0s; } html:not(.ambient-on) .fg section:first-child:not(.via) { opacity: 1; visibility: visible; transform: none; }
+  .fg h3 { font-family: inherit; font-stretch: 100%; font-size: clamp(1.6rem, 2.5vw, 2.4rem); font-weight: 640; letter-spacing: -.04em; margin-bottom: 1.1rem; } .fg .g { font-size: clamp(1.2rem, 1.6vw, 1.5rem); line-height: 1.4; letter-spacing: -.015em; margin-bottom: 1rem; } .fg sup { color: #0a6b55; } .fg ul { list-style: none; padding: 0; }
+  .fg dl div { display: grid; grid-template-columns: 11rem 1fr; gap: 1rem; padding: .75rem 0; border-top: 1px solid #ece7db; line-height: 1.4; } .fg dt { color: #6b675e; } .fg dd { margin: 0; font-weight: 550; } .fg .si li, .fg .at li { padding: .7rem 1rem; border-radius: 9px; margin-top: .5rem; background: #e4f3ea; } .fg .at li { background: #f1ede0; }
+  .fg .kp { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: .5rem 1rem; padding-bottom: 1.1rem; margin-bottom: 1.3rem; border-bottom: 1px solid #ece7db; } .fg .kp div { display: block; border: 0; padding: 0; } .fg .kp dt { font-size: .92rem; } .fg .kp dd { font-size: 1.35rem; font-weight: 620; letter-spacing: -.035em; white-space: nowrap; }
+  .fg .dq { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.4rem; } .fg .dq li { border: 1px solid #cfc6ad; border-radius: 99px; padding: .35rem .95rem; } .ch { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: .9rem; border: 1px solid #a89f88; border-radius: 11px; padding: .4rem .4rem .4rem 1rem; color: #6b675e; } .ch b { background: #1c1b18; color: #fffefb; border-radius: 8px; padding: .4rem .95rem; font-weight: 550; }
+  .bars { display: flex; align-items: flex-end; gap: 5%; height: clamp(11rem, 32svh, 18rem); margin-bottom: 1rem; } .bars div { flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: .3rem; } .bars b { font-weight: 600; } .bars small { color: #6b675e; font-size: .95rem; } .bars i { width: 100%; height: calc(var(--v) * 74%); background: #cfdfd3; border-radius: 5px 5px 0 0; transform: scaleY(0); transform-origin: bottom; transition: transform .8s .1s var(--out); } .on .bars i { transform: none; } .bars div:last-child i { background: #0a6b55; }
+  .ex li { display: grid; grid-template-columns: 9rem 1fr 3rem; gap: 1rem; align-items: center; padding: .4rem 0; } .ex i { height: 13px; width: calc(var(--v) * 100%); background: #0a6b55; border-radius: 0 4px 4px 0; transform: scaleX(0); transform-origin: left; transition: transform .8s .1s var(--out); } .on .ex i { transform: none; } .ex b { text-align: right; font-weight: 600; }
+  figcaption { margin-top: 1.75rem; color: var(--soft); font-family: 'Mona Sans Variable', sans-serif; font-size: 1rem; }
+
+  .num { overflow-x: clip; padding-block: clamp(6rem, 15vh, 9rem) clamp(5rem, 12vh, 7.5rem); } .num .lead { margin-top: 1.5rem; } .num-in { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 3rem 6vw; margin-top: clamp(3rem, 8vh, 6rem); align-items: start; }
+  .fr { font-size: clamp(1.6rem, 3.3vw, 3.2rem); line-height: 1.3; letter-spacing: -.026em; font-weight: 480; font-stretch: 108%; text-wrap: wrap; } .fr a { text-decoration: none; -webkit-box-decoration-break: clone; box-decoration-break: clone; background: linear-gradient(#bfeedd, #bfeedd) 0 100% / 100% .1em no-repeat; padding: 0 .06em; border-radius: 5px; transition: background-size .45s var(--out); } .fr a.lit { background-size: 100% 100%; }
+  .fo { list-style: none; padding: 0; } .fo li { opacity: clamp(.001, var(--p) * 1.6, 1); transform: translateX(calc((1 - var(--p)) * 40px)); } .fo button { width: 100%; display: grid; grid-template-columns: 2.5rem 1fr; text-align: left; background: none; border: 0; border-top: 1px solid var(--line); padding: 1.05rem .75rem 1.05rem 0; transition: background .3s, padding .45s var(--out); border-radius: 0; } .fo button > span:first-child { color: var(--accent); font-weight: 600; } .fo b { display: block; font-weight: 620; font-size: 1.2rem; } .fo small { display: block; color: var(--soft); font-size: 1rem; } .fo button.lit { background: #d6f3e8; padding-left: .9rem; }
+
+  .mappa { padding-block: clamp(5rem, 12vh, 7.5rem) 0; } .mp-t { display: grid; grid-template-columns: 6fr 5fr; gap: 1.5rem 6vw; align-items: end; } .mp { display: grid; margin-top: clamp(2rem, 6vh, 4rem); -webkit-mask: linear-gradient(transparent, #000 14%, #000 80%, transparent); mask: linear-gradient(transparent, #000 14%, #000 80%, transparent); } .mp svg { grid-area: 1 / 1; will-change: transform; width: 100%; height: min(52vw, 92svh); min-height: 28rem; }
+  .ln { fill: none; stroke: #0a6b55; stroke-width: 2.2; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: calc(1 - clamp(0, var(--p) * 3 - 1.2 - var(--i) * .2, 1)); } .ln.concorrente { stroke: #1c1b18; } .ln.cliente { stroke: #4fa68b; } .pt { fill: #0a6b55; stroke: #fffdf4; stroke-width: 2; } .pt.concorrente { fill: #1c1b18; } .pt.cliente { fill: #4fa68b; } .io { fill: #1c1b18; stroke: #fffdf4; stroke-width: 2.5; } .al { fill: none; stroke: #1c1b18; stroke-width: 1.3; opacity: .5; }
+  .mp text { font-family: 'Geist Variable', 'Geist ripiego', sans-serif; font-size: 13px; font-weight: 620; fill: #1c1b18; paint-order: stroke; stroke: #f6f5ee; stroke-width: 4px; stroke-linejoin: round; letter-spacing: -.01em; } .mp .k { font-weight: 450; fill: #57534a; } .mp .me { font-size: 16px; }
+
+  .dom { padding-block: clamp(6rem, 15vh, 9rem) clamp(4rem, 10vh, 6rem); } .dom .lead { margin-top: 1.5rem; } .qa { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 2.5rem 6vw; margin-top: clamp(3rem, 8vh, 5.5rem); align-items: start; } .qa [role=tab] { display: block; width: 100%; text-align: left; background: none; border: 0; border-top: 1px solid var(--line); padding: 1.2rem 0; font-size: var(--t-3); line-height: 1.3; color: var(--soft); transition: color .3s, padding .5s var(--out); } .qa [role=tab]:hover { color: var(--ink); } .qa [aria-selected='true'] { color: var(--menta); padding-left: 1.25rem; font-weight: 600; }
+  .ri { min-height: 17rem; } .ri p { font-size: clamp(1.35rem, 2.3vw, 2.2rem); line-height: 1.36; letter-spacing: -.02em; font-weight: 460; animation: su .6s var(--out); } .ri :global(sup) { color: var(--menta); font-size: .62em; line-height: 0; margin-left: .1em; } .fg :global(sup) { color: #0a6b55; font-size: .72em; line-height: 0; } @keyframes su { from { opacity: 0; transform: translateY(18px); } }
+  .manca { padding-block: clamp(4rem, 10vh, 6rem); } .mn-in { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 2rem 6vw; } .manca ul { list-style: none; padding: 0; margin-top: 2.25rem; } .manca li { border-top: 1px dashed rgb(247 252 250 / .45); padding: 1.15rem 0; } .manca li b { display: block; font-size: var(--t-3); font-weight: 600; } .manca li span, .nt { color: var(--soft); } .nt { margin-top: .75rem; font-size: 1rem; }
+  .fine { min-height: 62svh; display: flex; align-items: center; text-align: center; padding-block: clamp(4.5rem, 12vh, 7rem); } .fine h2 { max-width: 13em; margin-inline: auto; } .fine .actions { justify-content: center; margin-top: 2.25rem; }
+  @media (max-width: 760px) { .fo li { transform: none; } .fo button { padding-right: .5rem; } .hero { align-items: flex-start; } .hero .wrap { padding-top: 6.75rem; } }
+  @media (max-width: 900px) {
+    .cap-in, .num-in, .mp-t, .qa, .mn-in { grid-template-columns: minmax(0, 1fr); } .cap-in { padding-top: 4.5rem; gap: 1.1rem; align-content: center; } .cap h2 { font-size: 1.9rem; } .cap .lead { display: none; } .cap ol { margin-top: .6rem; } .cap ol li:not(:has([aria-current])) { display: none; } .cap ol button { font-size: 1.35rem; } .carta { height: 62svh; } .fg section { padding-top: 1.1rem; } .fg h3 { font-size: 1.4rem; margin-bottom: .6rem; } .fg dl div { grid-template-columns: 1fr; gap: 0; padding: .5rem 0; } .fg section { font-size: 1rem; } .ex li { grid-template-columns: 7rem 1fr 2.6rem; gap: .6rem; } figcaption { font-size: .95rem; margin-top: 1.5rem; } .mp svg { height: 30rem; } .ri { min-height: 19rem; }
+  }
+  @media (max-width: 760px) { .fine { min-height: 56svh; } }
+  @media (max-width: 760px) { .carta { grid-template-columns: minmax(0, 1fr); } .lato, .rp, .fg .dq { display: none; } .fg .kp { grid-template-columns: 1fr 1fr; padding-bottom: .7rem; margin-bottom: .8rem; } .foglio { margin: .4rem; } .foglio header { padding: .75rem 1rem; } .foglio header b { font-size: 1.2rem; } .foglio mark { display: inline-block; } }
+  @media (prefers-reduced-motion: reduce), (scripting: none) { .cap { height: auto; padding-block: 6rem; } .stage { position: static; height: auto; } .carta { height: auto; } .fg section, .fg section.via { position: static; opacity: 1; visibility: visible; transform: none; } .bars i, .ex i { transform: none; } .cap ol { display: none; } }
+</style>

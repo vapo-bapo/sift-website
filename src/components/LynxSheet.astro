@@ -1,0 +1,47 @@
+---
+import '@fontsource-variable/geist/wght.css';
+import { DOSSIER as d } from '../demo/lynx-data.js';
+const max = Math.max(...d.revenue.map((r) => r.v));
+---
+<figure class="sheet">
+  <div class="paper">
+    <header><span class="mono">{d.initials}</span><div><h3>{d.name}</h3><p>P.IVA {d.vat} <mark>confermata dal registro</mark></p><p>{d.city}, {d.sector}</p></div></header>
+    <dl class="kpi">
+      <div><dt>Fatturato</dt><dd>{d.kpi[0].v}<sup>[1]</sup></dd></div>
+      <div><dt>Dipendenti</dt><dd>{d.kpi[1].v}<sup>[1]</sup></dd></div>
+      <div><dt>Vendite all’estero</dt><dd>{d.kpi[2].v}<sup>[3]</sup></dd></div>
+    </dl>
+    <section><h4><span>01</span> In breve</h4><p>{d.brief}<sup>[2]</sup></p></section>
+    <section data-progress="enter"><h4><span>04</span> Numeri</h4>
+      <div class="chart" role="img" aria-label={`Fatturato: ${d.revenue.map((r) => `${r.y} ${r.v} milioni`).join(', ')}`}>
+        {d.revenue.map((r, i) => <div style={`--v:${r.v / max};--i:${i}`}><b>{String(r.v).replace('.', ',')}</b><i></i><small>{r.y}</small></div>)}
+      </div>
+      <p class="cap">Fatturato in milioni di euro<sup>[1]</sup></p>
+    </section>
+    <section><h4><span>09</span> Segnali</h4><ul>{d.signals.slice(0, 3).map((s) => <li><time>{s.d}</time><span>{s.t}<sup>[{s.n}]</sup></span></li>)}</ul></section>
+    <section class="miss"><h4>Cosa manca</h4><p>{d.missing[0]}</p></section>
+  </div>
+  <figcaption>Dossier di Lynx ricreato con un’azienda inventata.</figcaption>
+</figure>
+<style>
+  .paper { font-family: 'Geist Variable', 'Geist ripiego', sans-serif; background: #fffefb; border: 1px solid #e3ddcf; border-radius: 18px; padding: clamp(1.4rem, 3vw, 2.75rem); box-shadow: 0 60px 90px -60px rgb(80 70 40 / .5); font-size: 1.0625rem; line-height: 1.55; font-weight: 400; color: #1c1b18; }
+  header { display: flex; gap: 1.1rem; align-items: center; } header p { color: #6b675e; }
+  .mono { flex: none; display: grid; place-items: center; width: 4rem; height: 4rem; border-radius: 50%; background: #e3eee6; color: #0a4a3a; font-weight: 600; font-size: 1.15rem; }
+  mark { background: #d9f3e4; color: #11573f; border-radius: 5px; padding: .05rem .45rem; white-space: nowrap; }
+  h3 { font-family: inherit; font-stretch: 100%; font-size: clamp(1.6rem, 2.4vw, 2.2rem); font-weight: 650; letter-spacing: -.035em; line-height: 1.1; }
+  .kpi { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 1rem; margin-top: 1.75rem; padding-block: 1.35rem; border-block: 1px solid #e8e2d5; }
+  dt { color: #6b675e; font-size: .95rem; } dd { margin: 0; font-size: clamp(1.3rem, 2vw, 1.8rem); font-weight: 620; letter-spacing: -.03em; }
+  sup { color: #0a6b55; font-size: .72em; font-weight: 500; letter-spacing: 0; margin-left: .1em; line-height: 0; }
+  section { margin-top: 2.4rem; } h4 { font-size: 1.3rem; font-weight: 620; letter-spacing: -.02em; margin-bottom: .6rem; } h4 span { font-size: .85rem; color: #6b675e; font-weight: 500; margin-right: .3rem; letter-spacing: 0; }
+  .chart { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8%; align-items: end; height: 13rem; margin-top: 1.25rem; }
+  .chart div { height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: .4rem; }
+  .chart div { --k: clamp(.02, var(--p) * 2.4 - var(--i) * .2, 1); }
+  .chart b { transform: translateY(calc((1 - var(--k)) * var(--v) * 9rem)); font-weight: 600; font-variant-numeric: tabular-nums; } .chart small { color: #6b675e; font-size: .9rem; }
+  .chart i { width: 100%; height: calc(var(--v) * 9rem); background: #cfdfd3; border-radius: 6px 6px 0 0; transform-origin: bottom; transform: scaleY(var(--k)); }
+  .chart div:last-child i { background: #0a6b55; }
+  .cap { color: #6b675e; font-size: .95rem; margin-top: .75rem; }
+  ul { list-style: none; padding: 0; } li { display: grid; grid-template-columns: 7rem 1fr; gap: 1rem; padding: .7rem 0; border-top: 1px solid #ece7db; } time { color: #6b675e; }
+  .miss { background: #f1ede0; border-radius: 12px; padding: 1.1rem 1.3rem; } .miss h4 { font-size: 1.05rem; margin-bottom: .2rem; }
+  figcaption { margin-top: 1rem; font-size: .95rem; color: var(--soft); }
+  @media (max-width: 520px) { .kpi { grid-template-columns: 1fr 1fr; } li { grid-template-columns: 1fr; gap: 0; } .chart { gap: 5%; } }
+</style>

@@ -1,0 +1,46 @@
+---
+// Ogni affermazione porta alla sua fonte: si tocca la frase, si apre la prova.
+const fonti = [
+  { n: 1, t: 'Registro imprese', d: 'Bilancio depositato il 30 settembre 2026', q: 'Ricavi delle vendite: 32.140.000 €' },
+  { n: 2, t: 'Annuncio di lavoro', d: 'Pubblicato il 4 dicembre 2026', q: 'Cerchiamo quattro tecnici per la linea di confezionamento.' },
+  { n: 3, t: 'Albo pretorio', d: 'Permesso rilasciato il 18 novembre 2026', q: 'Ampliamento del reparto produttivo, 1.900 m².' },
+];
+---
+<section class="tone tone-chiaro fonti" data-scene="carta" data-tone="chiaro">
+  <div class="wrap">
+    <h2>Di ogni frase puoi vedere la fonte</h2>
+    <p class="lead">Tocca una frase qui sotto e guarda da dove viene.</p>
+    <div class="prova">
+      <p class="testo">Molino del Sile <span role="button" tabindex="0" data-f="0" aria-pressed="true">fattura 32 milioni di euro</span>, <span role="button" tabindex="0" data-f="1" aria-pressed="false">sta cercando quattro tecnici di linea</span> e <span role="button" tabindex="0" data-f="2" aria-pressed="false">ha il permesso per un nuovo reparto</span>.</p>
+      <div class="fonte" aria-live="polite">
+        {fonti.map((f, i) => <div class="f" data-i={i} hidden={i !== 0}><strong>{f.t}</strong><q>{f.q}</q><span>{f.d}</span></div>)}
+      </div>
+    </div>
+    <p class="soft nota">Esempio con dati inventati. Se una fonte non basta, Argus scrive “da verificare” e Lynx lo mette sotto “Cosa manca”.</p>
+  </div>
+</section>
+<script>
+  document.addEventListener('astro:page-load', () => {
+    const box = document.querySelector('.fonti'); if (!box) return;
+    const btns = [...box.querySelectorAll<HTMLElement>('[data-f]')];
+    btns.forEach((b) => b.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); b.click(); } }));
+    btns.forEach((b) => b.addEventListener('click', () => {
+      btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      box.querySelectorAll<HTMLElement>('.f').forEach((f) => { f.hidden = f.dataset.i !== b.dataset.f; });
+    }));
+  });
+</script>
+<style>
+  .fonti { padding-block: clamp(5.5rem, 13vh, 8rem) clamp(4.5rem, 11vh, 7rem); }
+  .lead { margin-top: 1.5rem; }
+  .prova { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: 2.5rem 5vw; margin-top: clamp(2.25rem, 6vh, 4rem); align-items: start; }
+  .testo { font-size: clamp(1.6rem, 3.5vw, 3.4rem); line-height: 1.28; letter-spacing: -.026em; font-weight: 480; font-stretch: 108%; text-wrap: wrap; }
+  .testo [role=button] { cursor: pointer; -webkit-box-decoration-break: clone; box-decoration-break: clone; background: linear-gradient(#bfeedd, #bfeedd) 0 100% / 100% .12em no-repeat; border: 0; padding: 0 .08em; font: inherit; letter-spacing: inherit; text-align: left; transition: background-size .45s var(--out); border-radius: 4px; }
+  .testo [role=button]:hover { background-size: 100% .3em; } .testo [role=button][aria-pressed='true'] { background-size: 100% 100%; }
+  .fonte { min-height: 13rem; border-top: 2px solid var(--ink); padding-top: 1.25rem; }
+  .f:not([hidden]) { display: flex; flex-direction: column; gap: .8rem; animation: su .5s var(--out); }
+  .f strong { font-size: var(--t-3); font-weight: 600; } .f q { font-size: 1.2rem; line-height: 1.45; quotes: '“' '”'; } .f span { color: var(--soft); }
+  @keyframes su { from { opacity: 0; transform: translateY(14px); } }
+  .nota { margin-top: 2.5rem; font-size: 1rem; max-width: 42em; }
+  @media (max-width: 900px) { .prova { grid-template-columns: 1fr; } .fonte { min-height: 11rem; } }
+</style>

@@ -1,0 +1,33 @@
+---
+import Base from '../../layouts/Base.astro';
+import DiveIn from '../../demo/DiveIn.jsx';
+import urbanist from '@fontsource-variable/urbanist/files/urbanist-latin-wght-normal.woff2?url';
+---
+<Base title="Dive in: prova Argus e Lynx | SIFT" description="Prova Argus e Lynx nel browser con dati inventati: scrivi una ricerca, apri un dossier, controlla le fonti. Senza registrazione." preload={[urbanist]}>
+  <section class="tone dive" data-scene="divein" data-tone="abete">
+    <div class="wrap">
+      <div class="top"><h1>Dive in</h1><p class="lead">Prova Argus e Lynx qui, senza registrarti. Aziende, numeri e fonti sono inventati.</p></div>
+      <DiveIn client:load />
+    </div>
+  </section>
+  <section class="tone poi" data-scene="finale" data-tone="abete">
+    <div class="wrap"><h2>Vuoi vederlo sul tuo mercato?</h2><p class="lead">Scrivici: ti facciamo vedere Argus e Lynx dal vivo. Poi le ricerche le fai tu, quando ti servono.</p><div class="actions"><a class="btn" href="/contatti/">Parla con noi</a></div></div>
+  </section>
+</Base>
+<style>
+  h1 { font-size: var(--t-1); line-height: 1; letter-spacing: -.038em; }
+  /* Computer: una schermata sola. La demo prende tutto lo spazio che resta sotto ai comandi */
+  @media (min-width: 761px) and (min-height: 501px) {
+    .dive { height: 100svh; min-height: 32rem; padding-block: 5.5rem calc(1.5rem + var(--ck, 0px)); }
+    .dive .wrap { height: 100%; display: grid; grid-template: 'titolo testo tabs' auto 'guida guida guida' auto 'demo demo demo' minmax(0, 62rem) / auto minmax(0, 1fr) auto; gap: .7rem 2.25rem; align-items: center; align-content: center; }
+    .top { display: contents; } h1 { grid-area: titolo; font-size: clamp(2.2rem, 3.6vw, 3.6rem); white-space: nowrap; } .top .lead { grid-area: testo; font-size: 1.125rem; line-height: 1.35; max-width: 27em; }
+  }
+  @media (min-width: 761px) and (max-width: 1080px) and (min-height: 501px) { .dive .wrap { grid-template: 'titolo tabs' auto 'testo testo' auto 'guida guida' auto 'demo demo' minmax(0, 62rem) / 1fr auto; } .top .lead { max-width: none; } }
+  .poi { min-height: 58svh; display: flex; align-items: center; text-align: center; padding-block: clamp(4.5rem, 12vh, 7rem); } .poi .lead { margin: 1.25rem auto 2rem; } .poi .actions { justify-content: center; } h2 { max-width: 16em; margin-inline: auto; }
+  /* Telefono: la testata scorre via, così i comandi della demo non finiscono mai sotto */
+  @media (max-width: 760px), (max-height: 500px) {
+    :global(html:not(.menu-open) .head) { position: absolute; } :global(html:not(.menu-open) .head [data-veil]) { opacity: 0 !important; }
+    .dive { padding-top: 6.25rem; padding-bottom: 0; } .top { display: flex; align-items: baseline; flex-wrap: wrap; margin-bottom: 1.25rem; gap: .75rem; } .top .lead { flex: 1; min-width: min(22rem, 100%); }
+    .poi { min-height: 56svh; padding-block: 4.5rem; }
+  }
+</style>

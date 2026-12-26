@@ -1,0 +1,32 @@
+---
+import Base from '../../layouts/Base.astro';
+const passi = [['Scarica', 'Scegli la versione per il tuo computer.'], ['Installa', 'Su Mac trascina l’app in Applicazioni. Su Windows avvia il file e segui l’installazione.'], ['Accedi', 'Entra con il tuo account.']];
+---
+<Base title="Scarica Collab | SIFT" description="Scarica Collab per Mac e Windows." tone="chiaro">
+  <section class="tone tone-chiaro dl" data-scene="nudo" data-tone="chiaro"><div class="wrap">
+    <h1>Scarica Collab</h1>
+    <p class="lead">Per entrare serve l’account che ricevi da noi.<span data-tel hidden> Si installa su computer: apri questa pagina dal tuo Mac o PC.</span></p>
+    <div class="due">
+      <article data-os="mac"><h2>Collab per Mac</h2><p>Apple Silicon e Intel, .dmg</p><p>Versione 0.1.7, 13,7 MB</p><a class="btn" href="https://www.sifttechnology.com/downloads/SIFT-0.1.7-stable-macos-universal.dmg" rel="noopener" download>Scarica per Mac</a></article>
+      <article data-os="win"><h2>Collab per Windows</h2><p>Windows 10 e 11, 64 bit, .exe</p><p>Versione 0.1.7, 3,8 MB</p><a class="btn" href="https://platform.52-211-127-75.sslip.io/platform-updates/0.1.7/SIFT-0.1.7-stable-windows-x86_64.exe" rel="noopener" download>Scarica per Windows</a></article>
+    </div>
+    <ol>{passi.map(([t, d]) => <li><b>{t}</b>{d}</li>)}</ol>
+    <details><summary>Il computer mostra un avviso di sicurezza?</summary><p><strong>Mac:</strong> apri Impostazioni di Sistema, poi Privacy e sicurezza, scorri fino al messaggio sull’app e scegli “Apri comunque”.</p><p><strong>Windows:</strong> se compare SmartScreen, scegli “Ulteriori informazioni” e poi “Esegui comunque”.</p></details>
+    <details><summary>Controlla il file (facoltativo)</summary><p>Confronta lo SHA-256 del file scaricato con questo valore.</p><p><code>Mac 0.1.7: 5ae6785d75e77284f38d46e01ccfae65140d4501602d4cf3ed59cc140baf246f</code></p><p><code>Windows 0.1.7: adb8b65166bf71bbddd49a091bb491de115b2632ea3a5ab775b36eca180a95d9</code></p></details>
+    <p class="aiuto">Serve una mano? Scrivi a <a href="mailto:general@sifttechnology.com">general@sifttechnology.com</a></p>
+  </div></section>
+</Base>
+<script>
+  document.addEventListener('astro:page-load', () => {
+    const box = document.querySelector('.dl'); if (!box) return; const u = navigator.userAgent, tel = /iphone|ipad|android/i.test(u);
+    box.querySelector<HTMLElement>('[data-tel]')!.hidden = !tel;
+    if (!tel) box.querySelector(`[data-os=${/windows/i.test(u) ? 'win' : 'mac'}]`)!.classList.add('mio');
+  });
+</script>
+<style>
+  .dl { padding-block: 8.5rem 5rem; } h1 { font-size: clamp(2.7rem, 6vw, 5.8rem); line-height: 1; letter-spacing: -.04em; font-weight: 590; } .lead { margin-top: 1.1rem; }
+  .due { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: clamp(2.25rem, 6vh, 3.5rem); } article { padding: clamp(1.5rem, 2.8vw, 2.5rem); border: 1.5px solid var(--line); border-radius: 22px; background: #fff; } .mio { border-color: var(--smeraldo); box-shadow: 0 0 0 1px var(--smeraldo); } h2 { font-size: var(--t-2); } article p { margin-top: .4rem; color: var(--soft); } .btn { margin-top: 1.5rem; }
+  ol { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem 3vw; margin-block: clamp(2.5rem, 6vh, 4rem); } li { border-top: 1px solid var(--line); padding-top: 1rem; color: var(--soft); } li b { display: block; font-size: var(--t-3); color: var(--ink); margin-bottom: .3rem; font-weight: 600; }
+  details { border-top: 1px solid var(--line); max-width: 52rem; } summary { cursor: pointer; padding: 1rem 0; font-weight: 600; } details p { padding-bottom: .9rem; color: var(--soft); } code { overflow-wrap: anywhere; font-size: .95rem; } .aiuto { margin-top: 1.5rem; color: var(--soft); }
+  @media (max-width: 760px) { .dl { padding-top: 7rem; } .due, ol { grid-template-columns: 1fr; } .btn { white-space: normal; } }
+</style>

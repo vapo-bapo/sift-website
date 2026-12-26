@@ -1,0 +1,104 @@
+---
+import '../styles/global.css';
+import { ClientRouter } from 'astro:transitions';
+import monaUrl from '@fontsource-variable/mona-sans/files/mona-sans-latin-wdth-normal.woff2?url';
+import Logo from '../components/Logo.astro';
+import lingua from '../scripts/lingua.js?raw';
+const { title, description, tone = 'abete', footer = true, preload = [], sceltaLingua = true } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const path = `/${Astro.url.pathname.slice(base.length)}`;
+const anteprima = !!process.env.SITO_BASE;
+// Il sito esiste due volte: in italiano alla radice, in inglese sotto /en/ (vedi scripts/costruisci.mjs)
+const inglese = process.env.SITO_LINGUA === 'en';
+const radice = inglese ? base.replace(/en\/$/, '') : base;
+const versione = (en) => new URL(`${radice}${en ? 'en/' : ''}${path.slice(1)}`, Astro.site).href;
+const links = [['/argus/', 'Argus'], ['/lynx/', 'Lynx'], ['/contatti/', 'Contatti']];
+const url = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang={inglese ? 'en' : 'it'} data-tone={tone}>
+  <head>
+    <meta charset="utf-8" />
+    {sceltaLingua && <script is:inline set:html={lingua.replace('__RADICE__', radice)} />}
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={url} />
+    {sceltaLingua && <><link rel="alternate" hreflang="it" href={versione(false)} /><link rel="alternate" hreflang="en" href={versione(true)} /><link rel="alternate" hreflang="x-default" href={versione(false)} /></>}
+    {anteprima && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content="#085141" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content={inglese ? 'en_GB' : 'it_IT'} />
+    <meta property="og:site_name" content="SIFT" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={new URL(`${radice}og.png`, Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href={monaUrl} as="font" type="font/woff2" crossorigin />
+    {preload.map((f) => <link rel="preload" href={f} as="font" type="font/woff2" crossorigin />)}
+    {/* Il tasto indietro passa prima dalla demo di Dive in, poi dal cambio pagina */}
+    <script is:inline>if (!window.siftPop) { window.siftPop = 1; addEventListener('popstate', (e) => window.siftIndietro && window.siftIndietro(e), true); }</script>
+    <ClientRouter />
+  </head>
+  <body>
+    <a class="skip" href="#contenuto">Vai al contenuto</a>
+    <div class="ground" transition:persist="ground" transition:name="ground"></div>
+    <canvas class="ambient" transition:persist="ambient" transition:name="ambient" aria-hidden="true"></canvas>
+    <header class="head" transition:name="head">
+      <div data-veil></div>
+      <div class="head-in">
+        <a class="logo" href="/" aria-label="SIFT, pagina iniziale"><Logo height={38} /></a>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+        <nav class="nav" id="nav" aria-label="Principale">
+          {links.map(([href, label]) => <a href={href} aria-current={path.startsWith(href) ? 'page' : undefined}>{label}</a>)}
+          <a class="nav-cta" href="/dive-in/" aria-current={path.startsWith('/dive-in') ? 'page' : undefined}>Dive in</a>
+        </nav>
+      </div>
+    </header>
+    <div transition:name="main">
+      <main id="contenuto"><slot /></main>
+      {footer && (
+        <footer class:list={["tone tone-fondo foot", { "foot-solido": tone === "chiaro" }]} data-scene={tone === "chiaro" ? undefined : "fondo"} data-tone="fondo">
+          <div class="wrap">
+            <div class="foot-top">
+              <div>
+                <Logo height={52} />
+                <p>Informazioni ufficiali e affidabili sulle aziende, per le tue scelte strategiche e commerciali.</p>
+              </div>
+              <div>
+                <h2>Prodotti</h2>
+                <ul><li><a href="/argus/">Argus</a></li><li><a href="/lynx/">Lynx</a></li><li><a href="/dive-in/">Dive in, la demo</a></li><li><a href="/collab/">Collab</a></li><li><a href="/download/">Scarica Collab</a></li></ul>
+              </div>
+              <div>
+                <h2>Contatti</h2>
+                <ul><li><a href="/contatti/">Scrivici</a></li><li><a href="mailto:general@sifttechnology.com">general@sifttechnology.com</a></li><li><a href="https://www.linkedin.com/company/sift-aicompany/" target="_blank" rel="noopener">LinkedIn</a></li></ul>
+              </div>
+              <div>
+                <h2>Informazioni</h2>
+                <ul><li><a href="/domande/">Domande frequenti</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/cookie/">Cookie</a></li></ul>
+              </div>
+            </div>
+            <div class="foot-legal">© 2026 SIFT Technology S.r.l. · P.IVA / VAT 05822140280 · Via Duca degli Abruzzi 5, 35122 Padova (PD) · <button class="linkish" type="button" data-cookie>Preferenze cookie</button></div>
+          </div>
+        </footer>
+      )}
+    </div>
+    <dialog class="cookie" aria-labelledby="ck-t" data-lenis-prevent>
+      <h2 id="ck-t">Preferenze cookie</h2>
+      <p>Usiamo Google Analytics per capire quali pagine servono e quali no, solo se lo accetti. Senza, il sito funziona uguale.</p>
+      <dl>
+        <div><dt>Strumenti tecnici</dt><dd>Sempre attivi</dd></div>
+        <div><dt>Statistiche</dt><dd data-stato data-si="Accettate" data-no="Non attive">Non attive</dd></div>
+        <div><dt>Marketing</dt><dd>Non usato</dd></div>
+      </dl>
+      <form method="dialog" class="tone tone-chiaro actions" style="background:none"><button class="btn" value="granted">Accetta le statistiche</button><button class="btn" value="denied">Rifiuta</button><a class="btn btn-line" href="/cookie/">Cookie policy</a></form>
+    </dialog>
+    <aside class="consenso tone tone-chiaro" aria-label="Avviso sui cookie" hidden>
+      <p>Usiamo Google Analytics solo se lo accetti. <span>Senza, il sito funziona uguale.</span> <a href="/cookie/">Cookie policy</a></p>
+      <div><button type="button" data-ck="denied">Rifiuta</button><button type="button" data-ck="granted">Accetta</button></div>
+    </aside>
+    <script>import '../scripts/site.js';</script>
+  </body>
+</html>

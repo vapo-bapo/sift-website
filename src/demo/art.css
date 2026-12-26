@@ -1,0 +1,4 @@
+.art { display: block; width: 100%; height: auto; overflow: visible; stroke-linecap: round; stroke-linejoin: round; --art-bg: var(--abete); }
+  .a-dot { fill: var(--art-bg); stroke: currentColor; stroke-opacity: .4; stroke-width: 1.2; } .a-ink { fill: currentColor; } .a-paper { fill: var(--art-bg); stroke: currentColor; stroke-width: 1.5; } .a-line { fill: none; stroke: currentColor; stroke-width: 1.5; } .a-link { stroke: currentColor; stroke-opacity: .5; stroke-width: 1.2; stroke-dasharray: 3 3; animation: scorri 1.6s linear infinite; } .a-base { stroke: currentColor; stroke-opacity: .4; stroke-width: 1.2; } .a-check { fill: none; stroke: var(--art-bg); stroke-width: 2; } .a-hole { fill: var(--art-bg); }
+  @keyframes scorri { to { stroke-dashoffset: -12; } }
+.ax .art { --art-bg: #e6f4ee; }

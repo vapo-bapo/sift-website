@@ -1,0 +1,182 @@
+---
+import Base from '../layouts/Base.astro';
+const azienda = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'WebSite', name: 'SIFT', alternateName: 'SIFT Technology', url: 'https://www.sifttechnology.com/' },
+    {
+      '@type': 'Organization', name: 'SIFT Technology', legalName: 'SIFT Technology S.r.l.', url: 'https://www.sifttechnology.com/',
+      logo: 'https://www.sifttechnology.com/assets/favicon.png', email: 'general@sifttechnology.com', vatID: 'IT05822140280',
+      address: { '@type': 'PostalAddress', streetAddress: 'Via Duca degli Abruzzi 5', postalCode: '35122', addressLocality: 'Padova', addressRegion: 'PD', addressCountry: 'IT' },
+      sameAs: ['https://www.linkedin.com/company/sift-aicompany/'],
+    },
+  ],
+};
+import Partenze from '../components/Partenze.astro';
+import Fonti from '../components/Fonti.astro';
+import ArgusPeek from '../components/ArgusPeek.astro';
+import LynxSheet from '../components/LynxSheet.astro';
+import Ore from '../components/Ore.astro';
+
+const motto = ['We build', 'intelligence'];
+let n = 0;
+const tracce = [
+  { src: 'Annuncio di lavoro', pre: 'Cerca ', hot: 'quattro tecnici di linea', post: ' per il turno di notte' },
+  { src: 'Albo pretorio', pre: 'Permesso per ', hot: 'un nuovo reparto', post: ' da 1.900 metri quadri' },
+  { src: 'Stampa locale', pre: 'Nominato ', hot: 'il direttore di stabilimento', post: '' },
+  { src: 'Bilancio 2025', pre: 'Investimenti in macchinari ', hot: 'raddoppiati', post: ' in un anno' },
+];
+const cambi = [
+  { what: 'Business intelligence', before: 'Dati cercati a mano, con le sole fonti disponibili.', after: 'SIFT raccoglie i dati, li verifica e li collega.' },
+  { what: 'Semplicità d’uso', before: 'Cruscotti pieni di numeri da interpretare.', after: 'Una risposta in parole chiare, e una chat a cui fare domande.' },
+  { what: 'Lead generation', before: 'Tanti contatti, senza un criterio.', after: 'Solo aziende vicine a quello che hai chiesto, con il motivo.' },
+];
+---
+<Base title="SIFT | We build intelligence" description="SIFT porta alla luce informazioni ufficiali e affidabili sulle aziende, per le tue scelte strategiche e commerciali. Con Argus trovi le aziende, con Lynx le conosci a fondo.">
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(azienda)} />
+  <section class="tone hero" data-scene="hero" data-tone="abete">
+    <div class="wrap hero-in">
+      <h1 aria-label="We build intelligence">
+        {motto.map((w) => <span class="w" aria-hidden="true">{[...w].map((c) => c === ' ' ? ' ' : <span class="c" style={`--i:${n++}`}>{c}</span>)}</span>)}
+      </h1>
+      <div class="hero-foot">
+        <p class="lead">Portiamo alla luce informazioni ufficiali e affidabili, anche le più difficili da trovare, per le tue scelte strategiche e commerciali.</p>
+        <div class="actions"><a class="btn" href="/dive-in/">Prova i prodotti</a><a class="btn btn-line" href="/contatti/">Parla con noi</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tone tracce" data-scene="frammenti" data-tone="abete" data-progress="pin">
+    <div class="tracce-stage">
+      <div class="wrap tracce-in">
+        <h2>I dati ci sono già. Il difficile è leggerli.</h2>
+        <div class="tracce-body">
+          <ul>
+            {tracce.map((t, i) => <li style={`--i:${i}`}><small>{t.src}</small><span>{t.pre}<mark>{t.hot}</mark>{t.post}</span></li>)}
+          </ul>
+          <p class="lettura">Sta ampliando la produzione. Nei prossimi mesi sceglierà nuovi fornitori.</p>
+          <p class="nota">Esempio illustrativo. Prese da sole, quattro notizie qualsiasi. Lette insieme, un motivo per chiamare.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tone tone-chiaro cambi" data-scene="righe" data-tone="chiaro">
+    <div class="wrap">
+      <div class="cambi-top">
+        <h2>Un altro modo di fare intelligence</h2>
+        <p class="lead">Lavoriamo sulle aziende, non sulle persone, e non vendiamo liste di contatti.</p>
+      </div>
+      <dl>
+        {cambi.map((c) => (
+          <div class="cambio" data-progress="enter">
+            <dt>{c.what}</dt>
+            <dd><p class="prima"><span class="sr">Prima: </span><s>{c.before}</s></p><p class="dopo"><span class="sr">Con SIFT: </span>{c.after}</p></dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <section class="tone tone-chiaro tone-argus p-argus" data-scene="argusQuiet" data-tone="chiaro">
+    <div class="wrap">
+      <div class="p-text">
+        <img src="/argus-logo.webp" width="64" height="64" loading="lazy" decoding="async" alt="" />
+        <h2>Argus trova le aziende</h2>
+        <p class="lead">Scrivi chi cerchi come lo diresti a un collega: clienti, fornitori, distributori o altri profili. Argus seleziona le aziende più vicine alla tua richiesta e ti dice perché.</p>
+        <div class="actions"><a class="btn" href="/argus/">Scopri Argus</a><a class="btn btn-line" href="/dive-in/#argus">Provalo ora</a></div>
+      </div>
+      <ArgusPeek />
+    </div>
+  </section>
+
+  <section class="tone tone-avorio p-lynx" data-scene="lynxQuiet" data-tone="avorio">
+    <div class="wrap p-lynx-in">
+      <div class="p-lynx-text">
+        <img src="/lynx-logo.webp" width="64" height="64" loading="lazy" decoding="async" alt="" />
+        <h2>Lynx le legge a fondo</h2>
+        <p class="lead">Parti da un’azienda trovata con Argus o da un nome che hai già. Numeri, mercato, segnali, relazioni e commercio estero in un solo dossier, con una chat a cui fare domande.</p>
+        <div class="actions"><a class="btn" href="/lynx/">Scopri Lynx</a><a class="btn btn-line" href="/dive-in/#lynx">Provalo ora</a></div>
+      </div>
+      <LynxSheet />
+    </div>
+  </section>
+
+  <Fonti />
+  <Partenze />
+  <Ore />
+
+  <section class="tone fine" data-scene="finale" data-tone="abete">
+    <div class="wrap">
+      <h2>Conosci il mercato prima di decidere</h2>
+      <div class="actions"><a class="btn" href="/dive-in/">Prova i prodotti</a><a class="btn btn-line" href="/contatti/">Parla con noi</a></div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { min-height: 100svh; display: flex; align-items: flex-end; }
+  .hero-in { width: 100%; padding-top: 7rem; padding-bottom: calc(clamp(1.75rem, 4.5vh, 3.5rem) + var(--ck, 0px)); }
+  h1 { font-size: var(--t-motto); line-height: .9; letter-spacing: -.045em; font-weight: 600; font-stretch: 116%; margin-left: -.05em; }
+  .w { display: block; white-space: nowrap; }
+  .c { display: inline-block; animation: setaccia 1.5s calc(var(--i) * 42ms + 80ms) var(--out) both; }
+  /* Solo trasformazioni: le lettere partono strette e si allargano senza ricalcolare la pagina */
+  @keyframes setaccia { from { opacity: 0; transform: translate(calc((9 - var(--i)) * -.09em), .5em) rotate(calc((var(--i) - 9) * 3deg)) scaleX(.68); } 35% { opacity: 1; } }
+  /* Telefono: le lettere salgono e basta, senza ricalcolare le larghezze a ogni fotogramma */
+  @media (max-width: 760px) { .c { animation: sale .9s calc(var(--i) * 28ms) var(--out) both; } }
+  @keyframes sale { from { opacity: 0; transform: translateY(.45em); } }
+  .hero-foot { display: flex; justify-content: space-between; align-items: flex-end; gap: 1.75rem 4rem; flex-wrap: wrap; margin-top: clamp(1.5rem, 4vh, 2.75rem); }
+  .hero-foot .lead { max-width: 31em; color: #cfeee3; }
+
+  .tracce { height: 250vh; }
+  .tracce-stage { position: sticky; top: 0; height: 100vh; height: 100svh; padding-block: 6.5rem 2rem; display: flex; align-items: safe center; overflow: clip; }
+  .tracce-in { width: 100%; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 2rem 5vw; align-items: start; }
+/* Le notizie stanno ferme al loro posto: si leggono una dopo l'altra, poi arriva la conclusione */
+  .tracce { --k: clamp(0, (var(--p) - .7) / .16, 1); }
+  .tracce ul { list-style: none; padding: 0; }
+  .tracce li { --t: clamp(0, (var(--p) - var(--i) * .17 + .05) / .14, 1); display: grid; grid-template-columns: 10.5rem 1fr; gap: 1rem; align-items: baseline; padding: .95rem 0; border-top: 1px solid rgb(247 252 250 / .22); font-size: var(--t-3); line-height: 1.35; }
+  .tracce li > * { opacity: calc(.42 + var(--t) * .58); }
+  .tracce small { font-size: .95rem; color: var(--soft); }
+  .tracce mark { color: inherit; background: linear-gradient(var(--menta), var(--menta)) 0 92% / calc(var(--t) * 100%) 2px no-repeat; padding-bottom: .1em; }
+  .lettura { font-size: var(--t-2); line-height: 1.1; letter-spacing: -.026em; font-weight: 560; font-stretch: 112%; color: var(--menta); margin-top: clamp(1.25rem, 3.5vh, 2.5rem); opacity: var(--k); text-wrap: balance; }
+  .nota { margin-top: 1.1rem; color: var(--soft); font-size: 1rem; opacity: var(--k); max-width: 36em; }
+
+  .cambi { padding-block: clamp(6rem, 15vh, 9rem) clamp(4.5rem, 11vh, 7rem); }
+  .cambi-top { display: grid; grid-template-columns: 7fr 5fr; gap: 2rem 5vw; align-items: end; }
+  .cambi dl { margin-top: clamp(2.5rem, 7vh, 5rem); }
+  .cambio { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: 1rem 3vw; padding-block: clamp(2rem, 4.5vw, 4rem); border-top: 1px solid var(--line); }
+  .cambio dt { font-size: var(--t-3); font-weight: 600; padding-top: .3rem; }
+  .cambio dd { margin: 0; }
+  .prima { font-size: var(--t-3); color: var(--soft); }
+  .prima s { text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 58% / calc(clamp(0, var(--p) * 1.7 - .35, 1) * 100%) 1.5px no-repeat; }
+  .dopo { font-size: var(--t-2); line-height: 1.1; letter-spacing: -.026em; font-weight: 560; font-stretch: 112%; margin-top: .9rem; text-wrap: balance; max-width: 19em; --s: clamp(0, var(--p) * 1.8 - .8, 1); opacity: calc(.12 + var(--s) * .88); transform: translateY(calc((1 - var(--s)) * .55em)); }
+
+  .p-argus { padding-block: clamp(5.5rem, 13vh, 8rem) clamp(4.5rem, 11vh, 7rem); }
+  .p-text { display: flex; flex-direction: column; align-items: center; text-align: center; } .p-text .lead { max-width: 33em; }
+  .p-text img, .p-lynx-text img { border-radius: 15px; margin-bottom: 1.75rem; }
+  .p-text .lead, .p-lynx-text .lead { margin-block: 1.5rem 2rem; }
+
+  .p-lynx { padding-block: clamp(5.5rem, 13vh, 8rem); }
+  .p-lynx-in { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 3rem 6vw; align-items: start; }
+  .p-lynx-text { position: sticky; top: 22vh; }
+
+  .fine { min-height: 62svh; display: flex; align-items: center; text-align: center; padding-block: clamp(4.5rem, 12vh, 7rem); }
+  .fine h2 { max-width: 15em; margin-inline: auto; }
+  .fine .actions { justify-content: center; margin-top: 2.25rem; }
+
+  @media (max-width: 900px) {
+    .tracce-in, .cambi-top, .p-lynx-in { grid-template-columns: minmax(0, 1fr); }
+    .p-lynx-text { position: static; }
+    .tracce-in { gap: 1.5rem; }
+    .tracce h2 { font-size: 2rem; }
+    .tracce li { grid-template-columns: 1fr; gap: .1rem; padding: .6rem 0; font-size: 1.1rem; }
+    .cambio { grid-template-columns: 1fr; }
+    .hero-foot .actions { width: 100%; }
+  }
+  @media (max-width: 480px) { .hero-foot .btn { flex: 1; padding-inline: 1rem; } }
+  /* Schermi bassi: la sezione fissata deve starci intera */
+  @media (max-height: 740px) { .tracce-stage { padding-block: 5.25rem 1rem; } .tracce li { padding: .5rem 0; font-size: 1.05rem; } .tracce .lettura { font-size: 1.5rem; margin-top: 1rem; } .tracce .nota { margin-top: .6rem; font-size: .95rem; } }
+  @media (max-height: 680px) and (max-width: 900px) { .tracce-in { gap: .9rem; } .tracce h2 { font-size: 1.6rem; } .tracce li { padding: .35rem 0; font-size: 1rem; line-height: 1.3; } .tracce small { font-size: .85rem; } .tracce .lettura { font-size: 1.3rem; margin-top: .7rem; } .tracce .nota { font-size: .9rem; line-height: 1.35; } }
+  @media (max-width: 760px) { .fine { min-height: 56svh; } }
+  @media (prefers-reduced-motion: reduce), (scripting: none) { .tracce { height: auto; } .tracce-stage { position: static; height: auto; padding-block: 6rem; } }
+</style>
